@@ -1,0 +1,1259 @@
+
+/* ==============================================
+   PANDA PAGES — EDITORIAL ARTICLE SYSTEM
+   Three-column magazine layout
+   Shared across all journal articles
+   ============================================== */
+
+:root {
+  --ar-paper: #f7f5f0;
+  --ar-ink: #302f29;
+  --ar-muted: #77736b;
+  --ar-bronze: #988264;
+  --ar-rule: #d9d4c9;
+  --ar-soft: #ebe8df;
+  --ar-serif: "Cormorant Garamond", Georgia, serif;
+  --ar-sans: "Manrope", Arial, sans-serif;
+}
+
+body {
+  background: var(--ar-paper);
+  color: var(--ar-ink);
+}
+
+.ar-wide {
+  width: min(92%, 1320px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ar-wide *,
+.ar-page-grid *,
+.ar-wide *::before,
+.ar-wide *::after,
+.ar-page-grid *::before,
+.ar-page-grid *::after {
+  box-sizing: border-box;
+}
+
+.ar-page-grid a,
+.ar-wide a {
+  text-decoration: none;
+}
+
+.ar-page-grid a:focus-visible,
+.ar-wide a:focus-visible {
+  outline: 2px solid var(--ar-bronze);
+  outline-offset: 4px;
+}
+
+/* ==============================================
+   01 — SHARED HERO
+   Matches About and Blog hero dimensions
+   ============================================== */
+
+.ar-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 430px;
+  height: 56svh;
+  max-height: 600px;
+  overflow: hidden;
+  background: #292822 url("../images/hero.webp") center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+}
+
+.ar-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(25,22,19,.43),
+    rgba(25,22,19,.18) 50%,
+    rgba(25,22,19,.43)
+  );
+}
+
+.ar-hero-content {
+  width: min(88%, 780px);
+  padding: 75px 0 25px;
+}
+
+.ar-hero-kicker {
+  margin: 0 0 20px;
+  color: #d0c0a5;
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .22em;
+}
+
+.ar-hero h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--ar-serif);
+  font-size: clamp(39px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.ar-hero-subtitle {
+  max-width: 440px;
+  margin: 24px auto 0;
+  color: rgba(255,255,255,.83);
+  font-family: var(--ar-sans);
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: .035em;
+  text-wrap: pretty;
+}
+
+.ar-hero-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,.75);
+  font-family: var(--ar-sans);
+  font-size: 7px;
+  letter-spacing: .17em;
+}
+
+.ar-hero-line {
+  width: 24px;
+  height: 1px;
+  background: var(--ar-bronze);
+}
+
+/* ==============================================
+   02 — ARTICLE BREADCRUMB
+   ============================================== */
+
+.ar-header {
+  padding-top: 30px;
+}
+
+.ar-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--ar-ink);
+  border-bottom: 1px solid var(--ar-rule);
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.ar-breadcrumb a {
+  color: var(--ar-muted);
+}
+
+.ar-breadcrumb a:hover {
+  color: var(--ar-bronze);
+}
+
+.ar-breadcrumb span:last-child {
+  color: var(--ar-bronze);
+}
+
+/* ==============================================
+   03 — REFINED ARTICLE HEADING
+   Smaller, subtle, balanced typography
+   ============================================== */
+
+.ar-heading {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 42px 0 38px;
+  text-align: center;
+}
+
+.ar-kicker {
+  margin: 0 0 15px;
+  color: var(--ar-bronze);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.6;
+}
+
+.ar-heading h1 {
+  max-width: 730px;
+  margin: 0 auto;
+  color: var(--ar-ink);
+  font-family: var(--ar-serif);
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.ar-heading h1 em {
+  color: var(--ar-bronze);
+  font-weight: 400;
+}
+
+.ar-deck {
+  max-width: 530px;
+  margin: 17px auto 0;
+  color: #68645d;
+  font-family: var(--ar-serif);
+  font-size: clamp(18px, 1.9vw, 23px);
+  font-weight: 400;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.ar-byline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.ar-byline-mark {
+  color: var(--ar-bronze);
+  font-size: 15px;
+}
+
+/* ==============================================
+   04 — MAIN EDITORIAL PHOTOGRAPH
+   ============================================== */
+
+.ar-lead-image {
+  box-sizing: border-box;
+  width: min(92%, 1320px);
+  max-width: 100%;
+  margin: 0 auto clamp(36px, 5vw, 70px);
+}
+
+.ar-lead-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep alpha-channel banners completely transparent, even when the
+   site's master stylesheet assigns a background to images or figures.
+   This is scoped to article lead images only. */
+figure.ar-lead-image,
+figure.ar-lead-image img {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+figure.ar-lead-image::before,
+figure.ar-lead-image::after {
+  content: none !important;
+}
+
+.ar-lead-image figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  color: #8d8679;
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+
+/* ==============================================
+   05 — THREE-COLUMN LAYOUT
+   ============================================== */
+
+.ar-page-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 220px)
+    minmax(0, 700px)
+    minmax(0, 220px);
+  justify-content: center;
+  align-items: start;
+  gap: clamp(22px, 2.6vw, 42px);
+  width: min(94%, 1320px);
+  margin: 0 auto;
+}
+
+.ar-left-sidebar,
+.ar-right-sidebar {
+  min-width: 0;
+}
+
+.ar-article {
+  min-width: 0;
+  padding-bottom: 55px;
+}
+
+.ar-left-sidebar {
+  padding-right: 18px;
+  border-right: 1px solid var(--ar-rule);
+}
+
+.ar-right-sidebar {
+  padding-left: 18px;
+  border-left: 1px solid var(--ar-rule);
+}
+
+/* ==============================================
+   06 — SIDEBAR SECTION HEADINGS
+   ============================================== */
+
+.ar-side-section {
+  margin-bottom: 38px;
+}
+
+.ar-side-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ar-ink);
+  color: var(--ar-ink);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.ar-side-heading span:first-child {
+  text-wrap: balance;
+}
+
+.ar-side-heading span:last-child {
+  color: var(--ar-bronze);
+  font-size: 16px;
+}
+
+/* ==============================================
+   07 — RELATED ARTICLE CARDS
+   ============================================== */
+
+.ar-related-card {
+  display: block;
+  padding: 19px 0 21px;
+  border-bottom: 1px solid var(--ar-rule);
+  color: var(--ar-ink);
+}
+
+.ar-related-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5 / 1;
+  object-fit: cover;
+  margin-bottom: 14px;
+  background: var(--ar-soft);
+}
+
+.ar-related-category {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ar-bronze);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.ar-related-card strong {
+  display: block;
+  font-family: var(--ar-serif);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+  transition: color .2s ease;
+}
+
+.ar-related-card:hover strong {
+  color: var(--ar-bronze);
+}
+
+.ar-related-action {
+  display: block;
+  margin-top: 13px;
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.ar-side-all {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--ar-ink);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.ar-side-all:hover {
+  color: var(--ar-bronze);
+}
+
+/* ==============================================
+   08 — LEFT PROMOTIONAL PANEL
+   ============================================== */
+
+.ar-side-promo {
+  margin-bottom: 38px;
+  padding: 27px 21px;
+  background: #eae5da;
+}
+
+.ar-promo-eyebrow {
+  margin: 0 0 15px;
+  color: var(--ar-bronze);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.ar-promo-ornament {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--ar-bronze);
+  font-size: 23px;
+}
+
+.ar-side-promo h2,
+.ar-book-promo h2 {
+  margin: 0 0 13px;
+  font-family: var(--ar-serif);
+  font-size: 33px;
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.ar-side-promo h2 em,
+.ar-book-promo h2 em {
+  color: var(--ar-bronze);
+  font-weight: 400;
+}
+
+.ar-side-promo > p:not(.ar-promo-eyebrow),
+.ar-book-promo > p:not(.ar-promo-eyebrow) {
+  margin: 0 0 18px;
+  color: #69655c;
+  font-family: var(--ar-sans);
+  font-size: 10px;
+  line-height: 1.85;
+}
+
+.ar-side-promo a,
+.ar-book-promo a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #cfc5b5;
+  color: var(--ar-ink);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.ar-side-promo a:hover,
+.ar-book-promo a:hover {
+  color: var(--ar-bronze);
+}
+
+/* ==============================================
+   09 — ADDITIONAL SIDEBAR LINKS
+   ============================================== */
+
+.ar-side-links > a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--ar-rule);
+  color: var(--ar-ink);
+  font-family: var(--ar-sans);
+  font-size: 10px;
+}
+
+.ar-side-links > a:hover {
+  color: var(--ar-bronze);
+}
+
+/* ==============================================
+   10 — MAIN READING TYPOGRAPHY
+   ============================================== */
+
+.ar-article > section > p,
+.ar-introduction > p {
+  margin: 0 0 24px;
+  color: #4d4b45;
+  font-family: var(--ar-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.05;
+}
+
+.ar-introduction {
+  padding-bottom: 36px;
+}
+
+.ar-introduction > .ar-opening {
+  margin-bottom: 29px;
+  color: var(--ar-ink);
+  font-family: var(--ar-serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ar-opening::first-letter {
+  float: left;
+  margin: 3px 9px 0 0;
+  color: var(--ar-bronze);
+  font-family: var(--ar-serif);
+  font-size: 75px;
+  line-height: .8;
+}
+
+/* ==============================================
+   11 — ARTICLE SECTION HEADINGS
+   Balanced line wrapping
+   ============================================== */
+
+.ar-chapter,
+.ar-conclusion {
+  padding: 50px 0 18px;
+  border-top: 1px solid var(--ar-rule);
+  scroll-margin-top: 30px;
+}
+
+.ar-chapter-kicker {
+  margin: 0 0 17px !important;
+  color: var(--ar-bronze) !important;
+  font-family: var(--ar-sans) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: .18em;
+  line-height: 1.5 !important;
+}
+
+.ar-chapter h2,
+.ar-conclusion h2 {
+  max-width: 620px;
+  margin: 0 0 29px;
+  color: var(--ar-ink);
+  font-family: var(--ar-serif);
+  font-size: clamp(34px, 3vw, 46px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.ar-chapter h2 em,
+.ar-conclusion h2 em {
+  color: var(--ar-bronze);
+  font-weight: 400;
+}
+
+/* ==============================================
+   12 — INLINE EDITORIAL IMAGES
+   ============================================== */
+
+.ar-inline-image {
+  margin: 38px 0 45px;
+}
+
+.ar-inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5 / 1;
+  object-fit: cover;
+  background: var(--ar-soft);
+}
+
+.ar-inline-image figcaption {
+  padding-top: 12px;
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* ==============================================
+   13 — CONCLUSION
+   ============================================== */
+
+.ar-conclusion .ar-final-thought {
+  margin-top: 27px;
+  color: var(--ar-ink);
+  font-family: var(--ar-serif);
+  font-size: 27px;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+/* ==============================================
+   14 — IN-CONTENT ADVERTISEMENTS
+   ============================================== */
+
+.ar-inline-ad {
+  margin: 35px 0 60px;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.ar-ad-label {
+  display: block;
+  margin: 0 0 10px;
+  color: #969086;
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .17em;
+  text-align: center;
+}
+
+.ar-inline-ad img,
+.ar-sidebar-ad img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.ar-inline-ad a,
+.ar-sidebar-ad a {
+  display: block;
+}
+
+/* Hide an entire ad placement if its creative has not been uploaded. */
+[data-article-ad][hidden] {
+  display: none !important;
+}
+
+/* ==============================================
+   15 — RIGHT SIDEBAR
+   ============================================== */
+
+.ar-right-sticky {
+  position: sticky;
+  top: 24px;
+}
+
+.ar-sidebar-ad {
+  padding-top: 16px;
+}
+
+.ar-sidebar-ad img {
+  background: var(--ar-soft);
+}
+
+.ar-book-promo {
+  margin: 30px 0 35px;
+  padding: 26px 20px;
+  background: #eae5da;
+}
+
+.ar-book-promo h2 {
+  font-size: 32px;
+}
+
+.ar-side-contents nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.ar-side-contents nav a {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ar-rule);
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ar-side-contents nav a:hover {
+  color: var(--ar-bronze);
+}
+
+/* ==============================================
+   16 — ARTICLE SIGNATURE
+   ============================================== */
+
+.ar-article-end {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0 40px;
+}
+
+.ar-article-end span:first-child,
+.ar-article-end span:last-child {
+  width: 45px;
+  height: 1px;
+  background: var(--ar-rule);
+}
+
+.ar-article-end span:nth-child(2) {
+  color: var(--ar-bronze);
+  font-size: 22px;
+}
+
+.ar-author {
+  padding-top: 30px;
+  border-top: 1px solid var(--ar-ink);
+}
+
+.ar-author > p {
+  margin: 0 0 13px;
+  color: var(--ar-bronze);
+  font-family: var(--ar-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.ar-author h2 {
+  margin: 0 0 12px;
+  font-family: var(--ar-serif);
+  font-size: 35px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.ar-author > span {
+  display: block;
+  max-width: 500px;
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* ==============================================
+   17 — FULL-WIDTH BOTTOM PROMOTION
+   ============================================== */
+
+.ar-bottom-promo {
+  padding: 70px 0 85px;
+  background: #eae7df;
+}
+
+.ar-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.ar-bottom-promo h2 {
+  margin: 0 0 15px;
+  font-family: var(--ar-serif);
+  font-size: clamp(43px, 4.8vw, 65px);
+  font-weight: 400;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.ar-bottom-promo h2 em {
+  color: var(--ar-bronze);
+  font-weight: 400;
+}
+
+.ar-bottom-promo p:not(.ar-kicker) {
+  max-width: 430px;
+  margin: 0;
+  color: var(--ar-muted);
+  font-family: var(--ar-sans);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.ar-bottom-links {
+  border-top: 1px solid var(--ar-rule);
+}
+
+.ar-bottom-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--ar-rule);
+  color: var(--ar-ink);
+  font-family: var(--ar-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.ar-bottom-links a:hover {
+  color: var(--ar-bronze);
+}
+
+/* ==============================================
+   18 — SHARED FOOTER
+   ============================================== */
+
+.site-footer {
+  width: 100%;
+  padding: 0 7%;
+  border-top: 1px solid rgba(169,149,118,.2);
+  background: #252621;
+  color: #f5f3ee;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 38px 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-brand img {
+  display: block;
+  width: 155px;
+  max-width: 100%;
+  height: auto;
+  max-height: 55px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.footer-links a {
+  color: rgba(245,243,238,.7);
+  font-family: var(--ar-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #c5ae8c;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: rgba(245,243,238,.48);
+  font-family: var(--ar-sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer-bottom .affiliate-disclosure {
+  color: rgba(245,243,238,.55);
+  font-size: 9px;
+  letter-spacing: .02em;
+}
+
+/* ==============================================
+   19 — MEDIUM DESKTOP
+   ============================================== */
+
+@media (max-width: 1150px) {
+
+  .ar-page-grid {
+    grid-template-columns:
+      minmax(0, 180px)
+      minmax(0, 1fr)
+      minmax(0, 180px);
+    gap: 20px;
+  }
+
+  .ar-left-sidebar {
+    padding-right: 12px;
+  }
+
+  .ar-right-sidebar {
+    padding-left: 12px;
+  }
+
+  .ar-related-card strong {
+    font-size: 24px;
+  }
+
+  .ar-side-promo,
+  .ar-book-promo {
+    padding: 22px 15px;
+  }
+}
+
+/* ==============================================
+   20 — TABLET
+   ============================================== */
+
+@media (max-width: 900px) {
+
+  .ar-page-grid {
+    grid-template-columns: minmax(0, 1fr) 205px;
+    gap: 30px;
+    width: min(92%, 900px);
+  }
+
+  .ar-article {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ar-right-sidebar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ar-left-sidebar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 30px 0 0;
+    border-right: 0;
+    border-top: 1px solid var(--ar-rule);
+  }
+
+  .ar-left-sidebar > .ar-side-section:first-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ar-left-sidebar > .ar-side-section:first-child
+  .ar-side-heading,
+  .ar-left-sidebar > .ar-side-section:first-child
+  .ar-side-all {
+    grid-column: 1 / -1;
+  }
+
+  .ar-left-sidebar > .ar-side-section:first-child
+  .ar-related-card {
+    padding-top: 0;
+  }
+
+  .ar-side-promo {
+    max-width: none;
+  }
+
+  .ar-heading {
+    padding: 38px 0 34px;
+  }
+
+  .ar-heading h1 {
+    font-size: clamp(38px, 5vw, 50px);
+  }
+
+  .ar-chapter h2,
+  .ar-conclusion h2 {
+    font-size: clamp(34px, 4vw, 42px);
+  }
+}
+
+/* ==============================================
+   21 — MOBILE
+   ============================================== */
+
+@media (max-width: 700px) {
+
+  .ar-hero {
+    min-height: 370px;
+    height: 49svh;
+    max-height: 480px;
+  }
+
+  .ar-hero-content {
+    padding: 65px 0 15px;
+  }
+
+  .ar-hero h2 {
+    font-size: clamp(35px, 8vw, 48px);
+  }
+
+  .ar-hero-subtitle {
+    max-width: 320px;
+  }
+
+  .ar-header {
+    padding-top: 20px;
+  }
+
+  .ar-breadcrumb {
+    font-size: 7px;
+  }
+
+  .ar-heading {
+    padding: 32px 0 30px;
+  }
+
+  .ar-heading h1 {
+    max-width: 95%;
+    font-size: clamp(35px, 8vw, 45px);
+    line-height: 1.1;
+  }
+
+  .ar-deck {
+    max-width: 92%;
+    margin-top: 15px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .ar-byline {
+    gap: 10px;
+    font-size: 7px;
+  }
+
+  .ar-lead-image figcaption {
+    font-size: 7px;
+  }
+
+  .ar-page-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: min(88%, 700px);
+  }
+
+  .ar-article {
+    order: 1;
+    width: 100%;
+  }
+
+  .ar-left-sidebar {
+    order: 2;
+    width: 100%;
+    padding: 35px 0 0;
+    border-top: 1px solid var(--ar-rule);
+  }
+
+  .ar-right-sidebar {
+    order: 3;
+    width: 100%;
+    padding: 30px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--ar-rule);
+  }
+
+  .ar-right-sticky {
+    position: static;
+  }
+
+  .ar-article > section > p,
+  .ar-introduction > p {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+
+  .ar-introduction > .ar-opening {
+    font-size: 29px;
+  }
+
+  .ar-chapter,
+  .ar-conclusion {
+    padding-top: 42px;
+  }
+
+  .ar-chapter h2,
+  .ar-conclusion h2 {
+    font-size: clamp(33px, 7.5vw, 40px);
+    line-height: 1.13;
+  }
+
+  .ar-inline-image {
+    margin: 30px 0 40px;
+  }
+
+  .ar-related-card strong {
+    font-size: 25px;
+  }
+
+  .ar-bottom-promo {
+    padding: 55px 0;
+    margin-top: 50px;
+  }
+
+  .ar-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .ar-bottom-promo h2 {
+    font-size: 48px;
+  }
+
+  .site-footer {
+    padding: 0 6%;
+  }
+
+  .footer-inner {
+    padding: 32px 0 27px;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .footer-brand img {
+    width: 145px;
+    object-position: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: 14px 22px;
+  }
+
+  .footer-links a {
+    font-size: 8px;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    padding: 17px 0 21px;
+  }
+
+  .footer-bottom p {
+    font-size: 8px;
+  }
+}
+
+/* ==============================================
+   22 — SMALL PHONES
+   ============================================== */
+
+@media (max-width: 450px) {
+
+  .ar-heading h1 {
+    font-size: clamp(34px, 8vw, 42px);
+  }
+
+  .ar-chapter h2,
+  .ar-conclusion h2 {
+    font-size: clamp(32px, 7.5vw, 38px);
+  }
+
+  .ar-left-sidebar > .ar-side-section:first-child {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .ar-left-sidebar > .ar-side-section:first-child
+  .ar-related-card:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .ar-related-card strong {
+    font-size: 23px;
+  }
+
+  .footer-links {
+    gap: 12px 15px;
+  }
+
+  .footer-links a {
+    font-size: 7px;
+  }
+
+  .footer-brand img {
+    width: 130px;
+  }
+}
+
+@media (max-width: 390px) {
+
+  .ar-heading h1 {
+    font-size: 34px;
+  }
+
+  .ar-deck {
+    font-size: 17px;
+  }
+
+  .ar-chapter h2,
+  .ar-conclusion h2 {
+    font-size: 32px;
+  }
+}
+
+/* ==============================================
+   23 — REDUCED MOTION
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ar-wide *,
+  .ar-page-grid *,
+  .ar-bottom-promo * {
+    transition: none !important;
+  }
+}
