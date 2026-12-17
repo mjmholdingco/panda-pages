@@ -2,9 +2,21 @@ name: Generate Sitemap
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.html'
+      - 'generate-sitemap.py'
+      - '.github/workflows/sitemap.yml'
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
+
+concurrency:
+  group: sitemap-update
+  cancel-in-progress: false
 
 jobs:
   sitemap:
@@ -12,10 +24,27 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Generate sitemap
         run: python3 generate-sitemap.py
 
-      - name: Display sitemap
-        run: cat sitemap.xml
+      - name: Commit sitemap if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+
+          if git diff --cached --quiet; then
+            echo "Sitemap is already up to date."
+          else
+            git commit -m "Automatically update sitemap"
+            git push origin main
+          fi
+
+      - name: Request GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
