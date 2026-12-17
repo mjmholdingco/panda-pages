@@ -1,0 +1,21 @@
+name: Generate Sitemap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap
+        run: python3 generate-sitemap.py
+
+      - name: Display sitemap
+        run: cat sitemap.xml
