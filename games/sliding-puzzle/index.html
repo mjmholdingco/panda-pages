@@ -1,0 +1,1724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sliding Puzzle | Panda Pages</title>
+<meta name="description" content="Unlock 100 levels of Sliding Puzzle at Panda Pages. Solve mystical number puzzles, earn stars, and discover the golden key.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+
+<style>
+:root {
+  --sp-ink: #263b30;
+  --sp-green: #426a51;
+  --sp-deep: #183d32;
+  --sp-gold: #c9a25e;
+  --sp-pale: #f7f8f3;
+  --sp-line: #dfe7dd;
+}
+
+.sp-section {
+  padding: 78px 20px 100px;
+  background: #f8f9f6;
+  font-family: Manrope, sans-serif;
+  color: var(--sp-ink);
+}
+
+.sp-container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.sp-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+
+.sp-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: #78927c;
+  margin: 0 0 13px;
+}
+
+.sp-intro h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 6vw, 65px);
+  line-height: 1;
+  font-weight: 500;
+  margin: 0;
+}
+
+.sp-intro h2 em {
+  color: #78937c;
+  font-weight: 400;
+}
+
+.sp-description {
+  max-width: 325px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #728276;
+  margin: 0;
+}
+
+.sp-game {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.sp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.sp-stat {
+  padding: 15px 8px;
+  text-align: center;
+  border: 1px solid var(--sp-line);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.sp-stat-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #87968a;
+}
+
+.sp-stat-value {
+  display: block;
+  margin-top: 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: #345840;
+  line-height: 1.1;
+}
+
+.sp-stagebar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  padding: 12px 3px;
+  color: #718676;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.sp-stagebar span:last-child {
+  text-align: right;
+  color: #9ba99e;
+}
+
+.sp-shell {
+  position: relative;
+  overflow: hidden;
+  min-height: 510px;
+  padding: 32px 18px 28px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(221,196,126,.15), transparent 42%),
+    radial-gradient(ellipse at 90% 90%, rgba(107,158,125,.17), transparent 42%),
+    linear-gradient(145deg, #153b31, #0c251f);
+  box-shadow: 0 18px 45px rgba(30,60,42,.13);
+  border: 1px solid #365d4a;
+  isolation: isolate;
+}
+
+.sp-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(circle at 15% 18%, #e7ce91 1px, transparent 2px),
+    radial-gradient(circle at 78% 32%, #e7ce91 1px, transparent 2px),
+    radial-gradient(circle at 63% 83%, #e7ce91 1px, transparent 2px),
+    radial-gradient(circle at 28% 73%, #e7ce91 1px, transparent 2px);
+  background-size: 170px 145px;
+}
+
+.sp-shell::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(222,194,126,.16);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.sp-shell-top {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #d4bc85;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  margin-bottom: 17px;
+}
+
+.sp-board-frame {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 395px);
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid rgba(222,194,126,.45);
+  border-radius: 15px;
+  background: rgba(6,26,21,.5);
+  box-shadow:
+    0 0 0 5px rgba(222,194,126,.055),
+    0 15px 35px rgba(0,0,0,.16),
+    inset 0 0 20px rgba(0,0,0,.14);
+}
+
+.sp-board {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.sp-tile {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #c9d6c8;
+  border-bottom: 4px solid #aebfac;
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, #fffef7, #e7eee2);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 5vw, 47px);
+  font-weight: 600;
+  color: #3c6249;
+  cursor: pointer;
+  transition: transform .13s, background .15s, box-shadow .15s;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.sp-tile:hover:not(:disabled) {
+  background: #fffdf0;
+  box-shadow: 0 0 12px rgba(234,207,145,.25);
+}
+
+.sp-tile:active:not(:disabled) {
+  transform: scale(.96);
+}
+
+.sp-tile:focus-visible {
+  outline: 3px solid #e7c879;
+  outline-offset: -3px;
+}
+
+.sp-tile.sp-empty {
+  border: 1px dashed rgba(225,201,143,.12);
+  background: rgba(0,0,0,.11);
+  box-shadow: inset 0 0 16px rgba(0,0,0,.1);
+  cursor: default;
+}
+
+.sp-tile.sp-movable {
+  border-color: #e2d4a5;
+}
+
+.sp-board[data-size="5"] .sp-tile {
+  font-size: clamp(19px, 4vw, 34px);
+}
+
+.sp-shell-bottom {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #b4c6b8;
+  font-size: 10px;
+  letter-spacing: .5px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.sp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.sp-btn {
+  appearance: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  border: 1px solid #d5e0d5;
+  background: #fff;
+  color: #496b52;
+  font: 700 10px Manrope, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.sp-btn:hover:not(:disabled) {
+  background: #eff4ec;
+  transform: translateY(-1px);
+}
+
+.sp-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sp-btn-primary {
+  background: #466e51;
+  color: #fff;
+  border-color: #466e51;
+}
+
+.sp-btn-primary:hover:not(:disabled) {
+  background: #34583e;
+}
+
+.sp-section-heading {
+  margin: 37px 0 17px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sp-levels-wrap {
+  border: 1px solid #e1e8df;
+  background: #fff;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.sp-levels-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 10px;
+  color: #839386;
+  letter-spacing: 1px;
+}
+
+.sp-levels {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0,1fr));
+  gap: 7px;
+}
+
+.sp-level {
+  appearance: none;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid #e1e8df;
+  border-radius: 7px;
+  background: #f7f9f5;
+  color: #66806d;
+  font: 700 11px Manrope, sans-serif;
+  cursor: pointer;
+  position: relative;
+}
+
+.sp-level:hover:not(:disabled) {
+  border-color: #a9c3ab;
+  background: #eaf1e8;
+}
+
+.sp-level.current {
+  border-color: #be9c59;
+  background: #f7efd9;
+  color: #80602b;
+}
+
+.sp-level.completed {
+  background: #e8f0e6;
+  color: #426e4d;
+}
+
+.sp-level:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.sp-level-stars {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  font-size: 7px;
+  letter-spacing: -1px;
+  color: #b98e3b;
+}
+
+.sp-levels-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #87988b;
+  font-size: 10px;
+}
+
+.sp-endless {
+  text-align: center;
+  border: 1px solid #e2e8df;
+  background: #fff;
+  border-radius: 12px;
+  padding: 23px;
+  margin-top: 18px;
+}
+
+.sp-endless h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 29px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.sp-endless p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #819084;
+  margin: 0 0 15px;
+}
+
+.sp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(8,26,21,.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.sp-overlay[hidden] {
+  display: none;
+}
+
+.sp-win-card {
+  width: min(370px, 100%);
+  padding: 28px 20px;
+  text-align: center;
+  border-radius: 15px;
+  border: 1px solid rgba(222,194,126,.55);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(219,181,99,.16), transparent 45%),
+    linear-gradient(160deg,#1b4336,#102b24);
+  color: #f4efe1;
+  box-shadow: 0 0 55px rgba(221,180,94,.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-key {
+  display: block;
+  font-size: 69px;
+  line-height: 1.3;
+  filter: drop-shadow(0 0 20px rgba(245,206,116,.55));
+  animation: sp-key-float 2.4s ease-in-out infinite;
+}
+
+@keyframes sp-key-float {
+  0%,100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.sp-win-eyebrow {
+  margin: 7px 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #d4b779;
+}
+
+.sp-win-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 45px;
+  font-weight: 500;
+  margin: 5px 0 10px;
+}
+
+.sp-win-stars {
+  font-size: 30px;
+  letter-spacing: 5px;
+  color: #e4bf71;
+}
+
+.sp-win-message {
+  color: #c0d0c1;
+  font-size: 11px;
+  line-height: 1.9;
+  margin: 13px 0 20px;
+}
+
+.sp-win-card .sp-btn-primary {
+  background: #d3ad68;
+  color: #213a2d;
+  border-color: #d3ad68;
+}
+
+.sp-win-card .sp-btn-primary:hover {
+  background: #e7c78b;
+}
+
+.sp-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sp-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #f5d58b;
+  border-radius: 50%;
+  animation: sp-sparkle 2s ease-out infinite;
+}
+
+@keyframes sp-sparkle {
+  0% { opacity: 0; transform: translateY(25px) scale(.2); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-65px) scale(1); }
+}
+
+.sp-note {
+  margin-top: 23px;
+  text-align: center;
+  color: #98a69a;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .sp-section {
+    padding: 48px 12px 70px;
+  }
+
+  .sp-intro {
+    display: block;
+  }
+
+  .sp-description {
+    margin-top: 15px;
+  }
+
+  .sp-stats {
+    gap: 6px;
+  }
+
+  .sp-stat {
+    padding: 12px 3px;
+  }
+
+  .sp-stat-label {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .sp-stat-value {
+    font-size: 27px;
+  }
+
+  .sp-shell {
+    min-height: 0;
+    padding: 24px 14px;
+  }
+
+  .sp-board-frame {
+    padding: 8px;
+  }
+
+  .sp-board {
+    gap: 4px;
+  }
+
+  .sp-tile {
+    border-radius: 5px;
+    border-bottom-width: 3px;
+  }
+
+  .sp-levels-wrap {
+    padding: 13px;
+  }
+
+  .sp-levels {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+  }
+
+  .sp-level {
+    font-size: 12px;
+  }
+
+  .sp-win-card h3 {
+    font-size: 37px;
+  }
+
+  .sp-key {
+    font-size: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-key,
+  .sp-sparkle {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body class="game-interface">
+
+<header class="site-header">
+
+    <a href="../../" class="brand" aria-label="Home">
+      <img src="../../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../../">HOME</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../free-stuff/">FREE STUFF</a>
+      <a href="../" class="active" aria-current="page">GAMES</a>
+      <a href="../../blog/">BLOG</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+<main>
+
+<section class="pg-hero">
+  <div class="pg-hero-image"></div>
+  <div class="pg-hero-shade"></div>
+
+  <div class="pg-hero-content">
+    <p class="pg-hero-kicker">THINK • SOLVE • UNLOCK</p>
+    <h1>SLIDING PUZZLE</h1>
+    <p class="pg-hero-subtitle">
+      Every move brings you closer to the key.
+    </p>
+  </div>
+
+  <div class="pg-hero-bottom">
+    <span>DISCOVER</span>
+    <span class="pg-hero-bottom-line"></span>
+    <span>PLAY &amp; ENJOY</span>
+  </div>
+</section>
+
+<section class="sp-section game-section">
+  <div class="sp-container game-container">
+
+    <a href="../" class="game-back"><span aria-hidden="true">←</span> BACK TO ALL GAMES</a>
+
+    <div class="sp-intro game-intro">
+      <div>
+        <p class="sp-eyebrow game-eyebrow">01 / THE GAME COLLECTION</p>
+        <h2>Find the <em>Key.</em></h2>
+      </div>
+
+      <p class="sp-description game-intro-copy">
+        Slide the numbered tiles into order, unlock golden keys,
+        and journey through 100 increasingly challenging puzzles.
+      </p>
+    </div>
+
+    <div class="sp-game">
+
+      <div class="sp-stats game-dashboard">
+        <div class="sp-stat game-stat">
+          <span class="sp-stat-label game-stat-label">LEVEL</span>
+          <strong class="sp-stat-value game-stat-value" id="sp-level-stat">1</strong>
+        </div>
+
+        <div class="sp-stat game-stat">
+          <span class="sp-stat-label game-stat-label">MOVES</span>
+          <strong class="sp-stat-value game-stat-value" id="sp-moves">0</strong>
+        </div>
+
+        <div class="sp-stat game-stat">
+          <span class="sp-stat-label game-stat-label">TIME</span>
+          <strong class="sp-stat-value game-stat-value" id="sp-time">0:00</strong>
+        </div>
+
+        <div class="sp-stat game-stat">
+          <span class="sp-stat-label game-stat-label">KEYS</span>
+          <strong class="sp-stat-value game-stat-value" id="sp-keys">0</strong>
+        </div>
+      </div>
+
+      <div class="sp-stagebar">
+        <span id="sp-stage-name">BEGINNER / 3×3</span>
+        <span id="sp-stage-progress">LEVEL 1 OF 100</span>
+      </div>
+
+      <div class="sp-shell">
+
+        <div class="sp-shell-top">
+          ✦ THE CHAMBER OF NUMBERS ✦
+        </div>
+
+        <div class="sp-board-frame">
+          <div class="sp-board" id="sp-board"
+            role="group"
+            aria-label="Sliding number puzzle"></div>
+        </div>
+
+        <div class="sp-shell-bottom" id="sp-instruction">
+          Slide a tile into the empty space to restore the numbers.
+        </div>
+
+        <div class="sp-overlay" id="sp-overlay" hidden>
+          <div class="sp-win-card">
+
+            <div class="sp-sparkles" id="sp-sparkles"></div>
+
+            <span class="sp-key" aria-hidden="true">🗝️</span>
+
+            <p class="sp-win-eyebrow">
+              CHAMBER UNLOCKED
+            </p>
+
+            <h3 id="sp-win-title">A key is yours.</h3>
+
+            <div class="sp-win-stars" id="sp-win-stars">
+              ★★★
+            </div>
+
+            <p class="sp-win-message" id="sp-win-message"></p>
+
+            <button class="sp-btn sp-btn-primary"
+              id="sp-next" type="button">
+              NEXT LEVEL
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sp-controls">
+        <button class="sp-btn" id="sp-restart" type="button">
+          RESTART LEVEL
+        </button>
+
+        <button class="sp-btn" id="sp-new" type="button">
+          NEW SCRAMBLE
+        </button>
+
+        <button class="sp-btn" id="sp-sound" type="button">
+          SOUND ON
+        </button>
+      </div>
+
+      <h2 class="sp-section-heading">Choose your chamber</h2>
+
+      <div class="sp-levels-wrap">
+        <div class="sp-levels-heading">
+          <span>100 LEVELS TO UNLOCK</span>
+          <span id="sp-unlocked-label">1 / 100 UNLOCKED</span>
+        </div>
+
+        <div class="sp-levels" id="sp-levels"></div>
+
+        <div class="sp-levels-footer">
+          <span>★ Completed levels earn stars</span>
+          <span>🔒 Locked chambers</span>
+        </div>
+      </div>
+
+      <div class="sp-endless">
+        <h3>✦ The Endless Chamber ✦</h3>
+        <p id="sp-endless-description">
+          Complete all 100 levels to unlock endless puzzles.
+        </p>
+
+        <button class="sp-btn sp-btn-primary"
+          id="sp-endless" type="button" disabled>
+          🔒 LOCKED
+        </button>
+      </div>
+
+      <p class="sp-note">
+        Your unlocked levels, earned keys, and best stars
+        are saved automatically in this browser.
+        There is no time limit.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../../reading-challenges/">READING CHALLENGES</a>
+        <a href="../../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+<script>
+(() => {
+"use strict";
+
+/* =========================================
+   SITE NAVIGATION
+   ========================================= */
+
+const menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
+
+if (menu && nav) {
+  menu.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(open));
+  });
+
+  nav.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+document.getElementById("current-year").textContent =
+  new Date().getFullYear();
+
+/* =========================================
+   SETTINGS
+   ========================================= */
+
+const TOTAL_LEVELS = 100;
+
+const SAVE_KEY = "pandapages-slidingpuzzle-v1";
+const SOUND_KEY = "pandapages-slidingpuzzle-sound-v1";
+
+/*
+  Progression:
+  Levels 1–40: 3x3
+  Levels 41–80: 4x4
+  Levels 81–100: 5x5
+
+  Each stage starts with gentler scrambles.
+*/
+
+const STAGES = [
+  { from: 1,  to: 10,  size: 3, name: "VERY EASY",    min: 2,   max: 12 },
+  { from: 11, to: 20,  size: 3, name: "EASY",         min: 12,  max: 25 },
+  { from: 21, to: 30,  size: 3, name: "MEDIUM",       min: 25,  max: 45 },
+  { from: 31, to: 40,  size: 3, name: "CHALLENGING",  min: 45,  max: 75 },
+  { from: 41, to: 50,  size: 4, name: "EASY",         min: 8,   max: 28 },
+  { from: 51, to: 60,  size: 4, name: "MEDIUM",       min: 28,  max: 60 },
+  { from: 61, to: 70,  size: 4, name: "CHALLENGING",  min: 60,  max: 95 },
+  { from: 71, to: 80,  size: 4, name: "HARD",         min: 95,  max: 145 },
+  { from: 81, to: 90,  size: 5, name: "ADVANCED",     min: 25,  max: 85 },
+  { from: 91, to: 100, size: 5, name: "EXPERT",       min: 85,  max: 180 }
+];
+
+/* =========================================
+   ELEMENTS
+   ========================================= */
+
+const boardEl = document.getElementById("sp-board");
+const levelsEl = document.getElementById("sp-levels");
+
+const levelStat = document.getElementById("sp-level-stat");
+const movesStat = document.getElementById("sp-moves");
+const timeStat = document.getElementById("sp-time");
+const keysStat = document.getElementById("sp-keys");
+
+const stageName = document.getElementById("sp-stage-name");
+const stageProgress = document.getElementById("sp-stage-progress");
+const unlockedLabel = document.getElementById("sp-unlocked-label");
+
+const overlay = document.getElementById("sp-overlay");
+const winTitle = document.getElementById("sp-win-title");
+const winStars = document.getElementById("sp-win-stars");
+const winMessage = document.getElementById("sp-win-message");
+const sparklesEl = document.getElementById("sp-sparkles");
+
+const nextBtn = document.getElementById("sp-next");
+const restartBtn = document.getElementById("sp-restart");
+const newBtn = document.getElementById("sp-new");
+const soundBtn = document.getElementById("sp-sound");
+
+const endlessBtn = document.getElementById("sp-endless");
+const endlessDescription =
+  document.getElementById("sp-endless-description");
+
+/* =========================================
+   SAVED PROGRESS
+   ========================================= */
+
+let saved = {
+  unlocked: 1,
+  stars: {},
+  bestMoves: {},
+  bestTimes: {},
+  completed: {}
+};
+
+try {
+  const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
+
+  if (raw && typeof raw === "object") {
+    saved = {
+      ...saved,
+      ...raw
+    };
+  }
+} catch (e) {}
+
+saved.unlocked = Math.max(
+  1,
+  Math.min(
+    TOTAL_LEVELS + 1,
+    Number(saved.unlocked) || 1
+  )
+);
+
+for (const key of ["stars","bestMoves","bestTimes","completed"]) {
+  if (
+    !saved[key] ||
+    typeof saved[key] !== "object" ||
+    Array.isArray(saved[key])
+  ) {
+    saved[key] = {};
+  }
+}
+
+let sound = true;
+
+try {
+  sound =
+    localStorage.getItem(SOUND_KEY) !== "off";
+} catch (e) {}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(saved)
+    );
+  } catch (e) {}
+}
+
+/* =========================================
+   AUDIO
+   ========================================= */
+
+let audioContext = null;
+
+function playTone(freq, duration = .09, volume = .025) {
+  if (!sound) return;
+
+  try {
+    const AC =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AC) return;
+
+    audioContext = audioContext || new AC();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    const now = audioContext.currentTime;
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      now + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + duration + .01);
+  } catch (e) {}
+}
+
+function playWinSound() {
+  if (!sound) return;
+
+  playTone(440, .22, .035);
+  setTimeout(() => playTone(554, .22, .035), 120);
+  setTimeout(() => playTone(659, .24, .035), 240);
+  setTimeout(() => playTone(880, .5, .035), 380);
+}
+
+function updateSoundButton() {
+  soundBtn.textContent =
+    sound ? "SOUND ON" : "SOUND OFF";
+}
+
+soundBtn.addEventListener("click", () => {
+  sound = !sound;
+  updateSoundButton();
+
+  try {
+    localStorage.setItem(
+      SOUND_KEY,
+      sound ? "on" : "off"
+    );
+  } catch (e) {}
+});
+
+updateSoundButton();
+
+/* =========================================
+   GAME STATE
+   ========================================= */
+
+let currentLevel = 1;
+let endless = false;
+let endlessCount = 0;
+
+let size = 3;
+let board = [];
+let initialBoard = [];
+
+let moves = 0;
+let seconds = 0;
+let startedAt = null;
+let elapsedBeforePause = 0;
+let timerId = null;
+let completed = false;
+let busy = false;
+
+let scrambleDepth = 2;
+
+/* =========================================
+   HELPERS
+   ========================================= */
+
+function getStage(level) {
+  return STAGES.find(stage =>
+    level >= stage.from &&
+    level <= stage.to
+  ) || STAGES[STAGES.length - 1];
+}
+
+function getScrambleDepth(level) {
+  const stage = getStage(level);
+
+  const fraction =
+    (level - stage.from) /
+    Math.max(1, stage.to - stage.from);
+
+  return Math.round(
+    stage.min +
+    (stage.max - stage.min) * fraction
+  );
+}
+
+function solvedBoard(n) {
+  return Array.from(
+    { length: n*n },
+    (_,i) => (i+1) % (n*n)
+  );
+}
+
+function isSolved(arr) {
+  return arr.every(
+    (value,i) =>
+      value === (i+1) % arr.length
+  );
+}
+
+function neighbors(index,n) {
+  const row = Math.floor(index/n);
+  const col = index % n;
+
+  const result = [];
+
+  if (row > 0) result.push(index-n);
+  if (row < n-1) result.push(index+n);
+  if (col > 0) result.push(index-1);
+  if (col < n-1) result.push(index+1);
+
+  return result;
+}
+
+function randomChoice(items) {
+  return items[
+    Math.floor(Math.random()*items.length)
+  ];
+}
+
+/*
+  Scramble using legal moves.
+
+  This guarantees every generated puzzle
+  is solvable. Avoid immediate reversals
+  so scrambles tend to move farther from
+  the completed arrangement.
+*/
+
+function generatePuzzle(n,depth) {
+  let result = solvedBoard(n);
+  let previousBlank = -1;
+
+  for (let i=0; i<depth; i++) {
+    const blank = result.indexOf(0);
+
+    let options = neighbors(blank,n).filter(
+      index => index !== previousBlank
+    );
+
+    if (!options.length) {
+      options = neighbors(blank,n);
+    }
+
+    const next = randomChoice(options);
+
+    [result[blank],result[next]] =
+      [result[next],result[blank]];
+
+    previousBlank = blank;
+  }
+
+  if (isSolved(result)) {
+    return generatePuzzle(n,depth+1);
+  }
+
+  return result;
+}
+
+function formatTime(value) {
+  const mins = Math.floor(value/60);
+  const secs = value%60;
+
+  return mins + ":" + String(secs).padStart(2,"0");
+}
+
+function completedCount() {
+  return Object.keys(saved.completed).filter(
+    key =>
+      Number(key)>=1 &&
+      Number(key)<=100 &&
+      saved.completed[key]
+  ).length;
+}
+
+/* =========================================
+   TIMER
+   ========================================= */
+
+function stopTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function updateTimer() {
+  if (startedAt === null) return;
+
+  seconds = Math.floor(
+    (performance.now() - startedAt) / 1000
+  );
+
+  timeStat.textContent = formatTime(seconds);
+}
+
+function startTimer() {
+  if (startedAt !== null) return;
+
+  startedAt = performance.now();
+  timerId = setInterval(updateTimer,250);
+}
+
+/* =========================================
+   RENDER BOARD
+   ========================================= */
+
+function renderBoard() {
+  boardEl.innerHTML = "";
+  boardEl.dataset.size = String(size);
+  boardEl.style.gridTemplateColumns =
+    `repeat(${size},minmax(0,1fr))`;
+
+  const blank = board.indexOf(0);
+  const allowed = neighbors(blank,size);
+
+  board.forEach((value,index) => {
+    const tile = document.createElement("button");
+
+    tile.type = "button";
+    tile.className = "sp-tile";
+
+    if (value === 0) {
+      tile.classList.add("sp-empty");
+      tile.disabled = true;
+      tile.setAttribute("aria-label","Empty space");
+    } else {
+      tile.textContent = String(value);
+      tile.setAttribute(
+        "aria-label",
+        "Move tile " + value
+      );
+
+      if (allowed.includes(index)) {
+        tile.classList.add("sp-movable");
+      }
+
+      tile.disabled =
+        !allowed.includes(index) ||
+        completed ||
+        busy;
+
+      tile.addEventListener("click", () => {
+        moveTile(index);
+      });
+    }
+
+    boardEl.appendChild(tile);
+  });
+}
+
+/* =========================================
+   MOVE LOGIC
+   ========================================= */
+
+function moveTile(index) {
+  if (completed || busy) return;
+
+  const blank = board.indexOf(0);
+
+  if (!neighbors(blank,size).includes(index)) {
+    return;
+  }
+
+  startTimer();
+
+  [board[blank],board[index]] =
+    [board[index],board[blank]];
+
+  moves++;
+  movesStat.textContent = moves;
+
+  playTone(360, .045, .012);
+
+  renderBoard();
+
+  if (isSolved(board)) {
+    finishPuzzle();
+  }
+}
+
+/* =========================================
+   STARS
+   ========================================= */
+
+/*
+  Scramble depth is an upper bound on the
+  number of moves needed to solve the puzzle,
+  not necessarily the shortest solution.
+
+  These star thresholds reward efficiency
+  without blocking level progression.
+*/
+
+function calculateStars() {
+  if (moves <= scrambleDepth * 1.15) {
+    return 3;
+  }
+
+  if (moves <= scrambleDepth * 1.8) {
+    return 2;
+  }
+
+  return 1;
+}
+
+/* =========================================
+   MYSTICAL KEY CELEBRATION
+   ========================================= */
+
+function createSparkles() {
+  sparklesEl.innerHTML = "";
+
+  for (let i=0; i<28; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "sp-sparkle";
+    particle.style.left = Math.random()*100 + "%";
+    particle.style.top = 35 + Math.random()*65 + "%";
+    particle.style.animationDelay =
+      Math.random()*2 + "s";
+
+    particle.style.width =
+      2 + Math.random()*5 + "px";
+
+    particle.style.height =
+      particle.style.width;
+
+    sparklesEl.appendChild(particle);
+  }
+}
+
+function finishPuzzle() {
+  if (completed) return;
+
+  completed = true;
+  busy = true;
+
+  updateTimer();
+  stopTimer();
+
+  const stars = calculateStars();
+
+  if (!endless) {
+    const key = String(currentLevel);
+
+    saved.completed[key] = true;
+
+    saved.stars[key] = Math.max(
+      Number(saved.stars[key]) || 0,
+      stars
+    );
+
+    const previousBestMoves =
+      Number(saved.bestMoves[key]);
+
+    if (
+      !previousBestMoves ||
+      moves < previousBestMoves
+    ) {
+      saved.bestMoves[key] = moves;
+    }
+
+    const previousBestTime =
+      Number(saved.bestTimes[key]);
+
+    if (
+      !previousBestTime ||
+      seconds < previousBestTime
+    ) {
+      saved.bestTimes[key] = seconds;
+    }
+
+    if (currentLevel >= saved.unlocked) {
+      saved.unlocked = Math.min(
+        TOTAL_LEVELS + 1,
+        currentLevel + 1
+      );
+    }
+
+    saveProgress();
+  }
+
+  playWinSound();
+  updateStats();
+  renderLevels();
+  updateEndless();
+
+  createSparkles();
+
+  winStars.textContent =
+    "★".repeat(stars) +
+    "☆".repeat(3-stars);
+
+  if (endless) {
+    winTitle.textContent = "Another key found.";
+    winMessage.textContent =
+      "Endless puzzle completed in " +
+      moves + " moves and " +
+      formatTime(seconds) +
+      ". The next chamber awaits.";
+
+    nextBtn.textContent = "NEXT ENDLESS PUZZLE";
+  } else if (currentLevel === TOTAL_LEVELS) {
+    winTitle.textContent = "The final key.";
+    winMessage.textContent =
+      "You've completed all 100 chambers! " +
+      "The Endless Chamber is now unlocked.";
+
+    nextBtn.textContent = "ENTER ENDLESS MODE";
+  } else {
+    winTitle.textContent = "A key is yours.";
+    winMessage.textContent =
+      "Level " + currentLevel +
+      " completed in " + moves +
+      " moves and " + formatTime(seconds) +
+      ". A new chamber has opened.";
+
+    nextBtn.textContent = "NEXT LEVEL";
+  }
+
+  setTimeout(() => {
+    overlay.hidden = false;
+    busy = false;
+  }, 320);
+}
+
+/* =========================================
+   LEVEL LOADING
+   ========================================= */
+
+function loadLevel(level, isEndless=false) {
+  stopTimer();
+
+  endless = isEndless;
+
+  if (!endless) {
+    currentLevel = Math.max(
+      1,
+      Math.min(TOTAL_LEVELS,level)
+    );
+  }
+
+  const stage = endless
+    ? { size: 5, name: "ENDLESS" }
+    : getStage(currentLevel);
+
+  size = stage.size;
+
+  scrambleDepth = endless
+    ? 110 + Math.min(endlessCount*8,100)
+    : getScrambleDepth(currentLevel);
+
+  board = generatePuzzle(
+    size,
+    scrambleDepth
+  );
+
+  initialBoard = [...board];
+
+  moves = 0;
+  seconds = 0;
+  startedAt = null;
+  elapsedBeforePause = 0;
+  completed = false;
+  busy = false;
+
+  overlay.hidden = true;
+
+  movesStat.textContent = "0";
+  timeStat.textContent = "0:00";
+
+  stageName.textContent =
+    stage.name + " / " + size + "×" + size;
+
+  stageProgress.textContent = endless
+    ? "ENDLESS CHAMBER " + (endlessCount+1)
+    : "LEVEL " + currentLevel + " OF 100";
+
+  levelStat.textContent = endless
+    ? "∞"
+    : String(currentLevel);
+
+  document.getElementById("sp-instruction").textContent =
+    "Slide a tile into the empty space to restore the numbers.";
+
+  updateStats();
+  renderBoard();
+  renderLevels();
+}
+
+/* =========================================
+   RESTART & NEW SCRAMBLE
+   ========================================= */
+
+function restartLevel() {
+  stopTimer();
+
+  board = [...initialBoard];
+
+  moves = 0;
+  seconds = 0;
+  startedAt = null;
+  completed = false;
+  busy = false;
+
+  movesStat.textContent = "0";
+  timeStat.textContent = "0:00";
+
+  overlay.hidden = true;
+
+  renderBoard();
+}
+
+restartBtn.addEventListener("click",restartLevel);
+
+newBtn.addEventListener("click",() => {
+  loadLevel(currentLevel,endless);
+});
+
+/* =========================================
+   NEXT LEVEL
+   ========================================= */
+
+nextBtn.addEventListener("click",() => {
+  if (endless) {
+    endlessCount++;
+    loadLevel(currentLevel,true);
+    return;
+  }
+
+  if (currentLevel >= TOTAL_LEVELS) {
+    endlessCount = 0;
+    loadLevel(currentLevel,true);
+    return;
+  }
+
+  loadLevel(currentLevel+1);
+});
+
+/* =========================================
+   LEVEL SELECTION
+   ========================================= */
+
+function renderLevels() {
+  levelsEl.innerHTML = "";
+
+  for (let level=1; level<=TOTAL_LEVELS; level++) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "sp-level";
+
+    const unlocked =
+      level <= saved.unlocked;
+
+    const done =
+      !!saved.completed[String(level)];
+
+    if (done) {
+      button.classList.add("completed");
+    }
+
+    if (!endless && level === currentLevel) {
+      button.classList.add("current");
+    }
+
+    button.disabled = !unlocked;
+
+    const label = document.createElement("span");
+    label.textContent = unlocked
+      ? String(level)
+      : "🔒";
+
+    button.appendChild(label);
+
+    if (done) {
+      const stars =
+        Number(saved.stars[String(level)]) || 1;
+
+      const starEl = document.createElement("span");
+      starEl.className = "sp-level-stars";
+      starEl.textContent = "★".repeat(stars);
+      button.appendChild(starEl);
+    }
+
+    button.setAttribute(
+      "aria-label",
+      "Level " + level +
+      (unlocked ? "" : ", locked")
+    );
+
+    if (unlocked) {
+      button.addEventListener("click",() => {
+        loadLevel(level);
+      });
+    }
+
+    levelsEl.appendChild(button);
+  }
+
+  unlockedLabel.textContent =
+    Math.min(saved.unlocked,100) +
+    " / 100 UNLOCKED";
+}
+
+/* =========================================
+   ENDLESS MODE
+   ========================================= */
+
+function updateEndless() {
+  const unlocked =
+    saved.unlocked > TOTAL_LEVELS;
+
+  endlessBtn.disabled = !unlocked;
+
+  endlessBtn.textContent = unlocked
+    ? "ENTER ENDLESS MODE"
+    : "🔒 LOCKED";
+
+  endlessDescription.textContent = unlocked
+    ? "The final door is open. Continue solving new puzzles for as long as you like."
+    : "Complete all 100 levels to unlock endless puzzles.";
+}
+
+endlessBtn.addEventListener("click",() => {
+  if (saved.unlocked <= TOTAL_LEVELS) return;
+
+  endlessCount = 0;
+  loadLevel(currentLevel,true);
+});
+
+/* =========================================
+   STATISTICS
+   ========================================= */
+
+function updateStats() {
+  keysStat.textContent =
+    completedCount();
+
+  if (!endless) {
+    levelStat.textContent =
+      String(currentLevel);
+  }
+}
+
+/* =========================================
+   KEYBOARD SUPPORT
+   ========================================= */
+
+document.addEventListener("keydown",e => {
+  if (completed || busy) return;
+
+  if (
+    e.target &&
+    ["INPUT","TEXTAREA","SELECT"]
+      .includes(e.target.tagName)
+  ) return;
+
+  const blank = board.indexOf(0);
+  const row = Math.floor(blank/size);
+  const col = blank%size;
+
+  let index = -1;
+
+  // Arrow directions indicate tile movement.
+  if (e.key === "ArrowLeft" && col<size-1) {
+    index = blank+1;
+  }
+
+  if (e.key === "ArrowRight" && col>0) {
+    index = blank-1;
+  }
+
+  if (e.key === "ArrowUp" && row<size-1) {
+    index = blank+size;
+  }
+
+  if (e.key === "ArrowDown" && row>0) {
+    index = blank-size;
+  }
+
+  if (index !== -1) {
+    e.preventDefault();
+    moveTile(index);
+  }
+});
+
+/* =========================================
+   INITIAL LOAD
+   ========================================= */
+
+updateEndless();
+
+const firstUnfinished =
+  Array.from(
+    {length:TOTAL_LEVELS},
+    (_,i)=>i+1
+  ).find(level =>
+    level<=saved.unlocked &&
+    !saved.completed[String(level)]
+  );
+
+loadLevel(
+  firstUnfinished ||
+  Math.min(saved.unlocked,TOTAL_LEVELS)
+);
+
+})();
+</script>
+
+</body>
+</html>

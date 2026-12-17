@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Panda Pages | Journal of Books, History & Ideas</title>
+  <meta name="description" content="Explore the Panda Pages Journal: timeless articles on books, reading, history, philosophy, learning, and ideas worth discovering.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f5f3ed">
+  <link rel="canonical" href="https://pandapages.org/blog/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Panda Pages">
+  <meta property="og:title" content="Panda Pages | The Journal">
+  <meta property="og:description" content="Stories, discoveries, and ideas for curious minds.">
+  <meta property="og:url" content="https://pandapages.org/blog/">
+  <meta property="og:image" content="https://pandapages.org/assets/images/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/blog.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+
+  <style>
+    /* The quotation itself forms a subtle subtitle beneath Journal, without a rule. */
+    .jr-masthead h2 {
+      margin-bottom: 8px !important;
+    }
+    .jr-masthead .jr-journal-word {
+      white-space: nowrap;
+    }
+    .jr-masthead .jr-masthead-subtitle {
+      display: block;
+      position: relative;
+      left: var(--jr-subtitle-shift, 0px);
+      width: fit-content;
+      max-width: 94%;
+      margin: 9px auto 0 !important;
+      padding: 0;
+      border: 0 !important;
+      color: #77736a;
+      font: 400 clamp(10px, 1.05vw, 12px)/1.4 'Manrope', sans-serif !important;
+      letter-spacing: .015em !important;
+      text-transform: none !important;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .jr-masthead-subtitle cite {
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    /* Balanced feature headline, preserving the original heading typography. */
+    .jr-cover-story h2,
+    .jr-cover-story h2 a {
+      text-wrap: balance;
+    }
+
+    /* A small brand illustration balances the space below the cover story. */
+    .jr-cover-story .jr-cover-logo {
+      display: block;
+      width: min(65%, 225px);
+      max-width: 100%;
+      max-height: 225px;
+      height: auto;
+      object-fit: contain;
+      margin: clamp(24px, 3vw, 42px) auto 0;
+    }
+
+    /* Clean, responsive editorial quotation panel. No background image. */
+    .jr-quote-section {
+      background: transparent !important;
+    }
+    .jr-quote-banner {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding: clamp(27px, 4vw, 48px) clamp(16px, 4vw, 48px);
+      background: #161616 !important;
+      color: #fff;
+      text-align: center;
+    }
+    .jr-quote-banner .jr-quote-banner-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .jr-quote-banner blockquote {
+      margin: 0;
+      font: 400 clamp(17px, 2.2vw, 25px)/1.4 'Cormorant Garamond', serif;
+      color: #fff;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .jr-quote-banner blockquote p {
+      margin: 0;
+      max-width: none;
+      font: inherit;
+      color: inherit;
+    }
+    .jr-quote-banner cite {
+      display: block;
+      margin-top: 10px;
+      color: #fff;
+      font: 500 11px/1.4 'Manrope', sans-serif;
+      letter-spacing: .08em;
+      font-style: normal;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .jr-masthead .jr-masthead-subtitle { margin-top: 7px !important; }
+      .jr-cover-story .jr-cover-logo {
+        width: min(60%, 185px);
+        max-height: 185px;
+        margin-top: 24px;
+      }
+      .jr-quote-banner {
+        padding: 26px 18px;
+      }
+      .jr-quote-banner blockquote { font-size: clamp(16px, 4vw, 20px); }
+      .jr-quote-banner cite { margin-top: 9px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Panda Pages Journal",
+    "url": "https://pandapages.org/blog/",
+    "description": "A timeless collection of articles about books, history, philosophy, learning, and ideas.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Panda Pages",
+      "url": "https://pandapages.org/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Panda Pages",
+      "url": "https://pandapages.org/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       SHARED SITE HEADER
+       ========================================== -->
+
+  <header class="site-header">
+    <a href="../" class="brand" aria-label="Home">
+      <img src="../assets/images/logo.svg" alt="Panda Pages">
+    </a>
+
+    <button class="menu-toggle" type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="../">HOME</a>
+      <a href="../reading-challenges/">READING CHALLENGES</a>
+      <a href="../free-stuff/">FREE STUFF</a>
+      <a href="../games/">GAMES</a>
+      <a href="../blog/" class="active" aria-current="page">BLOG</a>
+      <a href="../about/">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ==========================================
+         01 — HERO
+         SAME IMAGE AND DIMENSIONS AS ABOUT PAGE
+         ========================================== -->
+
+    <section class="jr-hero" aria-labelledby="jr-title">
+      <div class="jr-hero-content">
+        <p class="jr-hero-kicker">THE JOURNAL</p>
+
+        <h1 id="jr-title">PANDA PAGES</h1>
+
+        <p class="jr-hero-subtitle">
+          Exploring books, history, ideas, and the
+          endless pursuit of knowledge.
+        </p>
+      </div>
+
+      <div class="jr-hero-bottom">
+        <span>READ</span>
+        <span class="jr-hero-line"></span>
+        <span>EXPLORE</span>
+        <span class="jr-hero-line"></span>
+        <span>DISCOVER</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02 — NEWSPAPER MASTHEAD
+         NO DATES
+         ========================================== -->
+
+    <section class="jr-paper" aria-label="Panda Pages publication">
+      <div class="jr-container">
+
+        <div class="jr-edition">
+          <span>AN INDEPENDENT JOURNAL OF CURIOSITY</span>
+          <span>BOOKS · HISTORY · IDEAS · DISCOVERY</span>
+          <span>READ · EXPLORE · DISCOVER</span>
+        </div>
+
+        <div class="jr-masthead">
+          <p>THE PANDA PAGES PUBLICATION</p>
+
+          <h2>
+            The <span class="jr-journal-word">Journal<span class="jr-masthead-period">.</span></span>
+          </h2>
+
+          <p class="jr-masthead-subtitle">
+            “The unexamined life is not worth living.” <cite>— Socrates</cite>
+          </p>
+        </div>
+
+        <div class="jr-double-rule"></div>
+
+        <div class="jr-topicbar">
+          <span class="jr-topicbar-label">IN THIS COLLECTION</span>
+          <span>THE ART OF READING</span>
+          <span>THROUGH HISTORY</span>
+          <span>THE THINKING MIND</span>
+          <span>IDEAS & DISCOVERIES</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03 — NEWSPAPER FRONT PAGE
+         ========================================== -->
+
+    <section class="jr-frontpage">
+      <div class="jr-container">
+
+        <div class="jr-section-label">
+          <span>01 / THE FRONT PAGE</span>
+          <span>FEATURED STORIES</span>
+        </div>
+
+        <div class="jr-front-grid">
+
+          <!-- LEFT NEWSPAPER COLUMN -->
+
+          <aside class="jr-front-left">
+            <p class="jr-eyebrow">FROM THE COLLECTION</p>
+            <div id="front-secondary"></div>
+          </aside>
+
+          <!-- MAIN COVER STORY -->
+
+          <div class="jr-front-main" id="front-feature">
+          </div>
+
+          <!-- RIGHT NEWSPAPER COLUMN -->
+
+          <aside class="jr-front-right">
+
+            <div class="jr-side-heading">
+              <span>THE READING DESK</span>
+              <span aria-hidden="true">✳</span>
+            </div>
+
+            <div id="front-briefs"></div>
+
+ 
+<!-- SMALL ADVERTISEMENT -->
+
+<div class="jr-small-ad" aria-label="Advertisement">
+  <span class="jr-ad-label">ADVERTISEMENT</span>
+
+  <div class="jr-small-ad-content">
+    <a
+      href="https://www.amazon.com/dp/B0H9FJ9TZB"
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      style="display: block;"
+    >
+      <img
+        src="../assets/images/blog-square-ad.webp"
+        alt="Advertisement"
+        style="display: block; width: 100%; height: auto;"
+        loading="lazy"
+      >
+    </a>
+  </div>
+</div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04 — EDITORIAL STATEMENT
+         ========================================== -->
+
+    <section class="jr-quote-section" aria-label="A quotation by Mark Twain">
+      <div class="jr-container">
+        <div class="jr-quote-banner">
+          <div class="jr-quote-banner-inner">
+            <blockquote>
+              <p>“Good friends, good books and a sleepy conscience: this is the ideal life.”</p>
+              <cite>— Mark Twain</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         05 — COMPLETE ARTICLE COLLECTION
+         ========================================== -->
+
+    <section class="jr-archive" id="archive">
+      <div class="jr-container">
+
+        <div class="jr-section-label">
+          <span>02 / THE COLLECTION</span>
+          <span>THE COMPLETE JOURNAL</span>
+        </div>
+
+        <div class="jr-archive-title">
+
+          <div>
+            <p class="jr-eyebrow">THE PANDA PAGES ARCHIVE</p>
+            <h2>Explore the <em>stories.</em></h2>
+          </div>
+
+          <p>
+            A growing collection of articles about books,
+            ideas, history, and the world around us.
+          </p>
+
+        </div>
+
+        <!-- CATEGORY FILTERS AND SEARCH -->
+
+        <div class="jr-archive-tools">
+
+          <div class="jr-categories" id="category-filters">
+            <button type="button" class="jr-category active"
+              data-category="All" aria-pressed="true">ALL</button>
+
+            <button type="button" class="jr-category"
+              data-category="Books" aria-pressed="false">BOOKS</button>
+
+            <button type="button" class="jr-category"
+              data-category="Reading" aria-pressed="false">READING</button>
+
+            <button type="button" class="jr-category"
+              data-category="History" aria-pressed="false">HISTORY</button>
+
+            <button type="button" class="jr-category"
+              data-category="Philosophy" aria-pressed="false">PHILOSOPHY</button>
+
+            <button type="button" class="jr-category"
+              data-category="Learning" aria-pressed="false">LEARNING</button>
+
+            <button type="button" class="jr-category"
+              data-category="Ideas" aria-pressed="false">IDEAS</button>
+          </div>
+
+          <label class="jr-search">
+            <span class="jr-visually-hidden">Search articles</span>
+
+            <input type="search" id="article-search"
+              placeholder="Search the journal...">
+
+            <span aria-hidden="true">⌕</span>
+          </label>
+
+        </div>
+
+        <p class="jr-count" id="article-count"
+          role="status" aria-live="polite"></p>
+
+        <!-- ARTICLES ARE INSERTED AUTOMATICALLY -->
+
+        <div class="jr-archive-grid" id="article-grid"></div>
+
+        <div class="jr-empty" id="empty-state" hidden>
+          <h3>No stories found.</h3>
+          <p>
+            Try another search or explore a different topic.
+          </p>
+          <button type="button" id="clear-filters">
+            VIEW ALL STORIES
+          </button>
+        </div>
+
+        <div class="jr-load-wrap" id="load-wrap">
+          <button type="button" class="jr-load" id="load-more">
+            EXPLORE MORE STORIES
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+<!-- ==========================================
+     06 — BANNER ADVERTISEMENT
+     ========================================== -->
+
+<section class="jr-container jr-ad-section">
+  <div class="jr-banner-ad" aria-label="Advertisement">
+
+    <span class="jr-ad-label">ADVERTISEMENT</span>
+
+    <a
+      href="https://liveultimate.com/discount/9h?afmc=9h&redirect=%2F%3Fafmc%3D9h"
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      aria-label="Visit Live Ultimate"
+      class="jr-banner-link"
+    >
+      <picture>
+        <source
+          media="(max-width: 700px)"
+          srcset="../assets/images/blog-banner-mobile.webp"
+        >
+        <img
+          src="../assets/images/blog-banner-ad.webp"
+          alt="Live Ultimate Advertisement"
+          class="jr-banner-image"
+          loading="lazy"
+        >
+      </picture>
+    </a>
+
+  </div>
+</section>
+
+
+    <!-- ==========================================
+         07 — CLOSING
+         ========================================== -->
+
+    <section class="jr-closing">
+      <div class="jr-container jr-closing-grid">
+
+        <div>
+          <p class="jr-eyebrow">BEYOND THE JOURNAL</p>
+          <h2>
+            There is always more
+            <em>to discover.</em>
+          </h2>
+        </div>
+
+        <div>
+          <p>
+            A good story can open a door to an entirely new world.
+            Continue exploring the ideas, books, and questions
+            that make learning a lifelong adventure.
+          </p>
+
+          <a href="../" class="jr-button">
+            EXPLORE THE BOOK COLLECTION
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       SHARED FOOTER
+       ========================================== -->
+
+  <footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../" class="footer-brand"
+        aria-label="Book Collection Home">
+        <img src="../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../reading-challenges/">READING CHALLENGES</a>
+        <a href="../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+    </div>
+
+  </footer>
+
+  <script>
+  /*
+  ==========================================================
+  PANDA PAGES — ARTICLE MANAGEMENT
+  ==========================================================
+
+  This is an EVERGREEN article collection.
+
+  There are NO publication dates.
+
+  ADDING A NEW ARTICLE:
+
+  1. Create the article's folder under blog/ with an index.html page.
+  2. Add its WebP image to your assets/images/ folder.
+  3. Copy an article entry below.
+  4. Update its title, category, image, description, URL.
+  5. Choose its order number.
+
+  ORDER:
+  Lower numbers appear first in the archive.
+
+  FEATURED:
+  featured: true makes an article eligible for the
+  large center cover-story position.
+
+  If multiple articles are featured, the one with
+  the lowest order number becomes the cover story.
+
+  The other articles appear in the newspaper columns
+  and the searchable article archive.
+
+  IMPORTANT:
+  These example articles are placeholders.
+  Their individual HTML pages must be created
+  before their links will work.
+  ==========================================================
+  */
+
+  const articles = [
+
+    {
+  id: "health-benefits-of-reading",
+  title: "The Remarkable Health Benefits of Reading",
+  category: "Reading",
+  order: 1,
+  image: "../assets/images/journal-feature.webp",
+  imageAlt: "An open book in warm natural light",
+  caption: "FIG. 01 / THE BENEFITS OF READING",
+  excerpt: "Discover how reading can support mental well-being, reduce stress, strengthen the mind, and contribute to a healthier life.",
+  url: "./health-benefits-of-reading/",
+  featured: true
+},
+
+    {
+      id: "seven-hermetic-principles",
+      title: "The Seven Hermetic Principles: The Philosophy of The Kybalion",
+      category: "Philosophy",
+      order: 2,
+      image: "../assets/images/seven-hermetic-principles.webp",
+      imageAlt: "An atmospheric illustration of ancient Hermetic philosophy and the seven principles",
+      caption: "FIG. 02 / THE SEVEN HERMETIC PRINCIPLES",
+      excerpt: "Explore the seven principles of The Kybalion, from Mentalism and Correspondence to Rhythm and Cause and Effect, and discover an influential framework for thinking about existence.",
+      url: "./seven-hermetic-principles/",
+      featured: false
+    },
+
+    
+{
+  id: "philosophy-overview",
+  title: "A Bird's-Eye View of Philosophy: Five Questions That Shape How We Think",
+  category: "Philosophy",
+  order: 3,
+  image: "../assets/images/philosophy-overview.webp",
+  imageAlt: "A visual representation of philosophy and the five major branches of philosophical thought",
+  caption: "FIG. 03 / EXPLORING PHILOSOPHY",
+  excerpt: "What makes an argument valid? How do we know what is true? What is real, how should we live, and what makes something beautiful? Explore the five fundamental branches of philosophy and the questions at the heart of human understanding.",
+  url: "./philosophy-overview/",
+  featured: false
+},
+
+
+{
+  id: "models-of-the-mind",
+  title: "Models of the Mind: Understanding How We Think",
+  category: "Philosophy",
+  order: 5,
+  image: "../assets/images/models-of-the-mind.webp",
+  imageAlt: "An artistic representation of the human mind and consciousness",
+  caption: "FIG. 05 / EXPLORING THE HUMAN MIND",
+  excerpt: "From ancient philosophy to modern neuroscience, explore the different ways thinkers have explained consciousness, emotion, reason, and the inner workings of the human mind.",
+  url: "./models-of-the-mind/",
+  featured: false
+},
+
+   
+{
+  id: "science-of-breathing",
+  title: "The Science of Breathing: The Power of Every Breath",
+  category: "Learning",
+  order: 7,
+  image: "../assets/images/science-of-breathing.webp",
+  imageAlt: "A peaceful natural scene representing mindful breathing",
+  caption: "FIG. 07 / THE SCIENCE OF BREATH",
+  excerpt: "Discover what happens inside your body with every breath, how different traditions approach breathing, and why mindful breathing may benefit your health and well-being.",
+  url: "./science-of-breathing/",
+  featured: false
+},
+
+
+{
+  id: "top-50-best-selling-books",
+  title: "The 50 Best-Selling Books of All Time",
+  category: "Books",
+  order: 3,
+  image: "../assets/images/top-50-best-selling-books.webp",
+  imageAlt: "A collection of bestselling books and literary classics",
+  caption: "FIG. 03 / THE WORLD'S MOST POPULAR BOOKS",
+  excerpt: "From timeless literary classics to modern global phenomena, explore 50 of the best-selling books in history and discover the stories that have captivated generations of readers.",
+  url: "./top-50-best-selling-books/",
+  featured: false
+},
+
+    {
+      id: "reading-habit",
+      title: "How to Build a Reading Habit That Lasts",
+      category: "Reading",
+      order: 7,
+      image: "../assets/images/journal-reading.webp",
+      imageAlt: "An open book and a cup of tea beside a window",
+      caption: "FIG. 07 / THE DAILY RITUAL",
+      excerpt: "Simple ways to read more consistently, discover books you enjoy, and make reading part of everyday life.",
+      url: "./reading-habit/",
+      featured: false
+    }
+
+  ];
+
+  /*
+  ==========================================================
+  AUTOMATIC ARTICLE RENDERING
+  NO NEED TO EDIT BELOW THIS LINE
+  ==========================================================
+  */
+
+  const $ = selector => document.querySelector(selector);
+
+  const sorted = [...articles].sort((a, b) =>
+    (a.order ?? 9999) - (b.order ?? 9999)
+  );
+
+  let category = "All";
+  let visibleCount = 6;
+
+  const pageSize = 6;
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
+  }
+
+  function imageHTML(article, className, priority = false) {
+    return `
+      <figure class="${className}">
+        <a href="${esc(article.url)}"
+           tabindex="-1"
+           aria-hidden="true">
+
+          <img
+            src="${esc(article.image)}"
+            alt="${esc(article.imageAlt)}"
+            width="800"
+            height="500"
+            decoding="async"
+            ${priority
+              ? 'fetchpriority="high"'
+              : 'loading="lazy"'
+            }>
+
+        </a>
+
+        <figcaption>
+          ${esc(article.caption || "")}
+        </figcaption>
+      </figure>
+    `;
+  }
+
+  function metaHTML(article) {
+    return `
+      <div class="jr-story-meta">
+        <span>${esc(article.category)}</span>
+      </div>
+    `;
+  }
+
+  function renderFrontPage() {
+
+    const cover =
+      sorted.find(article => article.featured) || sorted[0];
+
+    if (!cover) {
+      $(".jr-frontpage").hidden = true;
+      return;
+    }
+
+    $("#front-feature").innerHTML = `
+      <article class="jr-cover-story">
+
+        <p class="jr-eyebrow">THE COVER STORY</p>
+
+        <h2>
+          <a href="${esc(cover.url)}">
+            ${cover.id === "health-benefits-of-reading"
+              ? esc(cover.title).replace(/of Reading$/, "of&nbsp;Reading")
+              : esc(cover.title)}
+          </a>
+        </h2>
+
+        ${metaHTML(cover)}
+
+        ${imageHTML(cover, "jr-cover-image", true)}
+
+        <p class="jr-cover-excerpt">
+          ${esc(cover.excerpt)}
+        </p>
+
+        <a href="${esc(cover.url)}" class="jr-text-link">
+          CONTINUE READING
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <img class="jr-cover-logo" src="../assets/images/logo2.webp"
+          alt="Panda Pages logo" loading="lazy" decoding="async">
+
+      </article>
+    `;
+
+    const others = sorted.filter(
+      article => article.id !== cover.id
+    );
+
+    $("#front-secondary").innerHTML =
+      others.slice(0, 2).map((article, index) => `
+        <article class="jr-side-story">
+
+          ${index === 0
+            ? imageHTML(article, "jr-side-image")
+            : ""
+          }
+
+          ${metaHTML(article)}
+
+          <h3>
+            <a href="${esc(article.url)}">
+              ${esc(article.title)}
+            </a>
+          </h3>
+
+          <p>${esc(article.excerpt)}</p>
+
+          <a href="${esc(article.url)}" class="jr-text-link">
+            READ STORY
+            <span aria-hidden="true">↗</span>
+          </a>
+
+        </article>
+      `).join("");
+
+    $("#front-briefs").innerHTML =
+      others.slice(2, 5).map((article, index) => `
+        <article class="jr-brief">
+
+          <span class="jr-brief-number">
+            0${index + 1}
+          </span>
+
+          ${metaHTML(article)}
+
+          <h3>
+            <a href="${esc(article.url)}">
+              ${esc(article.title)}
+            </a>
+          </h3>
+
+        </article>
+      `).join("");
+  }
+
+  function archiveCard(article) {
+    return `
+      <article class="jr-archive-story">
+
+        ${imageHTML(article, "jr-archive-image")}
+
+        <div class="jr-archive-story-body">
+
+          ${metaHTML(article)}
+
+          <h3>
+            <a href="${esc(article.url)}">
+              ${esc(article.title)}
+            </a>
+          </h3>
+
+          <p>${esc(article.excerpt)}</p>
+
+          <a class="jr-text-link" href="${esc(article.url)}">
+            READ ARTICLE
+            <span aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+
+      </article>
+    `;
+  }
+
+  function renderArchive() {
+
+    const query = $("#article-search").value
+      .trim()
+      .toLowerCase();
+
+    const filtered = sorted.filter(article => {
+
+      const categoryMatch =
+        category === "All" ||
+        article.category === category;
+
+      const searchMatch = [
+        article.title,
+        article.category,
+        article.excerpt
+      ].join(" ").toLowerCase().includes(query);
+
+      return categoryMatch && searchMatch;
+    });
+
+    const visible = filtered.slice(0, visibleCount);
+
+    $("#article-grid").innerHTML =
+      visible.map(archiveCard).join("");
+
+    $("#article-count").textContent =
+      `${filtered.length} ${
+        filtered.length === 1 ? "STORY" : "STORIES"
+      } IN THIS COLLECTION`;
+
+    $("#empty-state").hidden = filtered.length > 0;
+
+    $("#load-wrap").hidden =
+      visible.length >= filtered.length;
+  }
+
+  function setCategory(next) {
+
+    category = next;
+    visibleCount = pageSize;
+
+    document.querySelectorAll(".jr-category").forEach(button => {
+
+      const active = button.dataset.category === next;
+
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+
+    });
+
+    renderArchive();
+  }
+
+  document.querySelectorAll(".jr-category").forEach(button => {
+
+    button.addEventListener("click", () => {
+      setCategory(button.dataset.category);
+    });
+
+  });
+
+  $("#article-search").addEventListener("input", () => {
+    visibleCount = pageSize;
+    renderArchive();
+  });
+
+  $("#load-more").addEventListener("click", () => {
+    visibleCount += pageSize;
+    renderArchive();
+  });
+
+  $("#clear-filters").addEventListener("click", () => {
+    $("#article-search").value = "";
+    setCategory("All");
+  });
+
+  // MOBILE NAVIGATION
+
+  const menuToggle = $(".menu-toggle");
+  const mainNav = $(".main-nav");
+
+  if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+      );
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+
+    });
+  }
+
+  // FOOTER COPYRIGHT YEAR ONLY
+  // ARTICLE PUBLICATION DATES ARE NOT DISPLAYED
+
+  $("#current-year").textContent =
+    new Date().getFullYear();
+
+  renderFrontPage();
+  renderArchive();
+
+  // Center the small quote beneath the right portion of Journal, avoiding
+  // the descending J, while keeping the whole quote inside the masthead.
+  const journalWord = $(".jr-journal-word");
+  const journalSubtitle = $(".jr-masthead-subtitle");
+  const journalMasthead = $(".jr-masthead");
+  function alignJournalSubtitle() {
+    if (!journalWord || !journalSubtitle || !journalMasthead) return;
+    journalSubtitle.style.setProperty("--jr-subtitle-shift", "0px");
+    const word = journalWord.getBoundingClientRect();
+    const subtitle = journalSubtitle.getBoundingClientRect();
+    const masthead = journalMasthead.getBoundingClientRect();
+    if (!word.width || !subtitle.width) return;
+    const desired = word.left + word.width * .57;
+    const half = subtitle.width / 2;
+    const center = Math.max(masthead.left + half,
+      Math.min(masthead.right - half, desired));
+    const shift = center - (subtitle.left + half);
+    journalSubtitle.style.setProperty("--jr-subtitle-shift", shift + "px");
+  }
+  alignJournalSubtitle();
+  window.addEventListener("resize", alignJournalSubtitle);
+
+  if (document.fonts) document.fonts.ready.then(alignJournalSubtitle);
+
+  </script>
+
+</body>
+</html>

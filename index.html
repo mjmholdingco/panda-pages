@@ -1,0 +1,5921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Book Collection | Discover Your Next Great Read</title>
+
+  <meta
+    name="description"
+    content="Explore fiction, non-fiction, children's books, and activity books in the Book Collection."
+  >
+
+  <!-- GOOGLE FONTS -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- WEBSITE STYLES -->
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+</head>
+
+
+<body>
+
+
+  <!-- ==========================================
+       01 — HEADER
+       ========================================== -->
+
+  <header class="site-header">
+
+    <a href="./" class="brand" aria-label="Home">
+      <img src="assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav">
+
+      <a href="./" class="active">HOME</a>
+      <a href="reading-challenges/">READING CHALLENGES</a>
+      <a href="free-stuff/">FREE STUFF</a>
+      <a href="games/">GAMES</a>
+      <a href="blog/">BLOG</a>
+      <a href="about/">ABOUT</a>
+
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+
+    <!-- ==========================================
+         02 — HERO SECTION
+         ========================================== -->
+
+    <section class="hero" id="home">
+
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content">
+
+        <p class="hero-kicker">
+          A WORLD OF WORDS &amp; IDEAS
+        </p>
+
+        <h1>
+          <span>FIND YOUR NEXT</span><br>
+          <span>GREAT READ.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Choose your genre.
+        </p>
+
+      </div>
+
+      <div class="hero-side-note">
+        LITERATURE • KNOWLEDGE • DISCOVERY
+      </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         03 — MAIN BOOK CATEGORIES
+         ========================================== -->
+
+    <section
+      class="browse-section"
+      id="browse"
+      aria-label="Browse book categories"
+    >
+
+      <div class="main-categories">
+
+
+        <!-- FICTION -->
+
+        <button
+          class="main-category"
+          type="button"
+          data-category="fiction"
+          aria-label="Browse fiction books"
+          aria-pressed="false"
+        >
+          <img src="assets/images/fiction.webp" alt="Fiction">
+        </button>
+
+
+        <!-- NON-FICTION -->
+
+        <button
+          class="main-category"
+          type="button"
+          data-category="non-fiction"
+          aria-label="Browse non-fiction books"
+          aria-pressed="false"
+        >
+          <img src="assets/images/non-fiction.webp" alt="Non-Fiction">
+        </button>
+
+
+        <!-- KIDS' BOOKS -->
+
+        <button
+          class="main-category"
+          type="button"
+          data-category="kids"
+          aria-label="Browse kids' books"
+          aria-pressed="false"
+        >
+          <img src="assets/images/kidsbooks.webp" alt="Kids' Books">
+        </button>
+
+
+        <!-- ACTIVITY BOOKS -->
+
+        <button
+          class="main-category"
+          type="button"
+          data-category="activity"
+          aria-label="Browse activity books"
+          aria-pressed="false"
+        >
+          <img src="assets/images/activity.webp" alt="Activity">
+        </button>
+
+      </div>
+
+
+
+      <!-- SUBCATEGORY FILTER AREA -->
+
+      <div
+        class="subcategory-area"
+        id="subcategory-area"
+        hidden
+      >
+
+        <div class="subcategory-heading">
+
+          <span
+            class="subcategory-label"
+            id="subcategory-label"
+          >
+            EXPLORE FICTION
+          </span>
+
+          <button
+            class="clear-filter"
+            id="clear-filter"
+            type="button"
+          >
+            VIEW ALL BOOKS
+          </button>
+
+        </div>
+
+        <div
+          class="subcategory-list"
+          id="subcategory-list"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         04 — BOOK COLLECTION
+         ========================================== -->
+
+    <section
+      class="book-collection section-light"
+      id="book-collection"
+    >
+
+      <div class="collection-heading">
+
+        <div>
+
+          <p class="eyebrow">
+            01 / THE COLLECTION
+          </p>
+
+          <h2>
+            Books worth <em>discovering.</em>
+          </h2>
+
+        </div>
+
+        <p class="collection-description">
+          Explore a collection of meaningful reads,
+          timeless literature, and ideas that invite
+          a closer look.
+        </p>
+
+      </div>
+
+
+
+      <!-- COLLECTION TOOLBAR -->
+
+      <div class="collection-toolbar">
+
+        <span
+          class="collection-label"
+          id="collection-label"
+        >
+          EXPLORE ALL BOOKS
+        </span>
+
+        <span
+          class="book-count"
+          id="book-count"
+        >
+          0 BOOKS
+        </span>
+
+      </div>
+
+
+
+      <!-- BOOK CARDS ARE GENERATED AUTOMATICALLY -->
+
+      <div
+        class="book-grid"
+        id="book-grid"
+      ></div>
+
+
+
+      <!-- EMPTY COLLECTION MESSAGE -->
+
+      <p
+        class="empty-message"
+        id="empty-message"
+        hidden
+      >
+        No books found in this collection yet.
+      </p>
+
+
+
+      <!-- LOAD MORE BUTTON -->
+
+      <div class="load-more-container">
+
+        <button
+          type="button"
+          class="load-more-button"
+          id="load-more"
+          hidden
+        >
+          LOAD MORE BOOKS
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         05 — FOOTER
+         ========================================== -->
+
+    <footer class="site-footer">
+
+      <div class="footer-inner">
+
+        <a
+          href="./"
+          class="footer-brand"
+          aria-label="Book Collection Home"
+        >
+          <img src="assets/images/logo.svg" alt="Book Collection">
+        </a>
+
+
+        <nav
+          class="footer-links"
+          aria-label="Footer navigation"
+        >
+
+          <a href="./">HOME</a>
+          <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+          <a href="reading-challenges/">READING CHALLENGES</a>
+          <a href="about/">ABOUT</a>
+
+        </nav>
+
+      </div>
+
+
+
+      <div class="footer-bottom">
+
+        <p>
+          © <span id="current-year"></span>
+          BOOK COLLECTION. ALL RIGHTS RESERVED.
+        </p>
+
+        <p class="affiliate-disclosure">
+          As an Amazon Associate I earn from qualifying purchases.
+        </p>
+
+      </div>
+
+    </footer>
+
+
+  </main>
+
+
+
+  <!-- ==========================================
+       06 — JAVASCRIPT
+       ========================================== -->
+
+  <script>
+
+    "use strict";
+
+
+    /* ==========================================
+       BOOK COLLECTION SETTINGS
+       ========================================== */
+
+    const DEFAULT_BOOK_COVER = "assets/images/bookcover.webp";
+
+    // Number of books displayed before Load More
+    const BOOKS_PER_PAGE = 20;
+
+
+
+    /* ==========================================
+       BOOK MANAGEMENT
+       ==========================================
+
+       IMAGE:
+       Use a local WebP cover path starting with assets/images/.
+       Missing covers display a placeholder.
+
+       LINK:
+       Paste any complete URL.
+
+       The website uses your exact link
+       without modifying it.
+
+       AFFILIATE:
+       true  = affiliate / sponsored link
+       false = ordinary link
+
+       VISIBLE:
+       true  = show the book
+       false = hide the book
+
+       CATEGORY:
+       fiction
+       non-fiction
+       kids
+       activity
+
+       SUBGENRE:
+       Determines which filter displays
+       the book.
+
+       To reorder books, move their entries.
+
+       To add a book, copy an existing
+       entry and change its information.
+
+       AMAZON LINKS:
+       Direct product links identify an
+       individual Amazon listing.
+
+       Search links are temporary and
+       should eventually be replaced
+       with links to verified editions.
+
+       ========================================== */
+
+
+    const books = [
+
+
+
+      /* ========================================
+         FICTION
+         ======================================== */
+
+
+
+      /* ----------------------------------------
+         LITERARY FICTION
+         ---------------------------------------- */
+
+
+      {
+        id: "the-great-gatsby",
+
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+
+        category: "fiction",
+        subgenre: "literary-fiction",
+        genreLabel: "LITERARY FICTION",
+
+        description:
+          "A portrait of ambition, wealth, and the American Dream set against the glamour and excess of the Jazz Age.",
+
+        image: "assets/images/thegreatgatsby.webp",
+
+        link: "https://www.amazon.com/dp/0743273567?tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-picture-of-dorian-gray",
+
+        title: "The Picture of Dorian Gray",
+        author: "Oscar Wilde",
+
+        category: "fiction",
+        subgenre: "literary-fiction",
+        genreLabel: "LITERARY FICTION",
+
+        description:
+          "An exploration of beauty, vanity, morality, and the consequences of a life devoted to pleasure.",
+
+        image: "assets/images/thepictureofdoriangray.webp",
+
+        link: "https://www.amazon.com/s?k=The+Picture+of+Dorian+Gray+Oscar+Wilde&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-odyssey",
+
+        title: "The Odyssey",
+        author: "Homer",
+
+        category: "fiction",
+        subgenre: "literary-fiction",
+        genreLabel: "LITERARY FICTION",
+
+        description:
+          "An epic journey of adventure, perseverance, and homecoming following Odysseus after the Trojan War.",
+
+        image: "assets/images/theodyssey.webp",
+
+        link: "https://www.amazon.com/s?k=The+Odyssey+Homer&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "to-kill-a-mockingbird",
+
+        title: "To Kill a Mockingbird",
+        author: "Harper Lee",
+
+        category: "fiction",
+        subgenre: "literary-fiction",
+        genreLabel: "LITERARY FICTION",
+
+        description:
+          "A powerful novel exploring justice, prejudice, compassion, and moral courage in the American South.",
+
+        image: "assets/images/tokillamockingbird.webp",
+
+        link: "https://www.amazon.com/s?k=To+Kill+a+Mockingbird+Harper+Lee&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "little-women",
+
+        title: "Little Women",
+        author: "Louisa May Alcott",
+
+        category: "fiction",
+        subgenre: "literary-fiction",
+        genreLabel: "LITERARY FICTION",
+
+        description:
+          "The enduring story of four sisters navigating family, friendship, ambition, and growing up during the American Civil War.",
+
+        image: "assets/images/littlewomen.webp",
+
+        link: "https://www.amazon.com/s?k=Little+Women+Louisa+May+Alcott&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         FANTASY
+         ---------------------------------------- */
+
+
+      {
+        id: "the-hobbit",
+
+        title: "The Hobbit",
+        author: "J.R.R. Tolkien",
+
+        category: "fiction",
+        subgenre: "fantasy",
+        genreLabel: "FANTASY",
+
+        description:
+          "Bilbo Baggins leaves his quiet home for an extraordinary adventure filled with dragons, treasure, courage, and friendship.",
+
+        image: "assets/images/thehobbit.webp",
+
+        link: "https://www.amazon.com/s?k=The+Hobbit+JRR+Tolkien&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-fellowship-of-the-ring",
+
+        title: "The Fellowship of the Ring",
+        author: "J.R.R. Tolkien",
+
+        category: "fiction",
+        subgenre: "fantasy",
+        genreLabel: "FANTASY",
+
+        description:
+          "Frodo Baggins begins a perilous journey to protect Middle-earth from the growing power of the One Ring.",
+
+        image: "assets/images/thefellowshipofthering.webp",
+
+        link: "https://www.amazon.com/s?k=The+Fellowship+of+the+Ring+JRR+Tolkien&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "a-game-of-thrones",
+
+        title: "A Game of Thrones",
+        author: "George R.R. Martin",
+
+        category: "fiction",
+        subgenre: "fantasy",
+        genreLabel: "FANTASY",
+
+        description:
+          "Noble families struggle for power in a sprawling fantasy world of political intrigue, ancient rivalries, and approaching danger.",
+
+        image: "assets/images/agameofthrones.webp",
+
+        link: "https://www.amazon.com/s?k=A+Game+of+Thrones+George+RR+Martin&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-name-of-the-wind",
+
+        title: "The Name of the Wind",
+        author: "Patrick Rothfuss",
+
+        category: "fiction",
+        subgenre: "fantasy",
+        genreLabel: "FANTASY",
+
+        description:
+          "A gifted young musician recounts his remarkable life, from childhood tragedy to his search for knowledge and magic.",
+
+        image: "assets/images/thenameofthewind.webp",
+
+        link: "https://www.amazon.com/s?k=The+Name+of+the+Wind+Patrick+Rothfuss&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-lion-the-witch-and-the-wardrobe",
+
+        title: "The Lion, the Witch and the Wardrobe",
+        author: "C.S. Lewis",
+
+        category: "fiction",
+        subgenre: "fantasy",
+        genreLabel: "FANTASY",
+
+        description:
+          "Four siblings discover a magical world beyond a wardrobe and become part of an extraordinary struggle between good and evil.",
+
+        image: "assets/images/thelionthewitchandthewardrobe.webp",
+
+        link: "https://www.amazon.com/s?k=The+Lion+the+Witch+and+the+Wardrobe+CS+Lewis&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         SCIENCE FICTION
+         ---------------------------------------- */
+
+
+      {
+        id: "1984",
+
+        title: "1984",
+        author: "George Orwell",
+
+        category: "fiction",
+        subgenre: "science-fiction",
+        genreLabel: "SCIENCE FICTION",
+
+        description:
+          "A chilling dystopian novel about surveillance, propaganda, freedom, and the struggle to preserve independent thought.",
+
+        image: "assets/images/1984.webp",
+
+        link: "https://www.amazon.com/s?k=1984+George+Orwell&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "dune",
+
+        title: "Dune",
+        author: "Frank Herbert",
+
+        category: "fiction",
+        subgenre: "science-fiction",
+        genreLabel: "SCIENCE FICTION",
+
+        description:
+          "An epic science-fiction novel of politics, ecology, destiny, and survival on the desert planet Arrakis.",
+
+        image: "assets/images/dune.webp",
+
+        link: "https://www.amazon.com/s?k=Dune+Frank+Herbert&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "fahrenheit-451",
+
+        title: "Fahrenheit 451",
+        author: "Ray Bradbury",
+
+        category: "fiction",
+        subgenre: "science-fiction",
+        genreLabel: "SCIENCE FICTION",
+
+        description:
+          "A thought-provoking dystopian story about censorship, conformity, and the importance of books and independent thinking.",
+
+        image: "assets/images/fahrenheit451.webp",
+
+        link: "https://www.amazon.com/s?k=Fahrenheit+451+Ray+Bradbury&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "project-hail-mary",
+
+        title: "Project Hail Mary",
+        author: "Andy Weir",
+
+        category: "fiction",
+        subgenre: "science-fiction",
+        genreLabel: "SCIENCE FICTION",
+
+        description:
+          "An astronaut awakens alone in deep space and must use science, ingenuity, and unexpected friendship to confront a cosmic threat.",
+
+        image: "assets/images/projecthailmary.webp",
+
+        link: "https://www.amazon.com/s?k=Project+Hail+Mary+Andy+Weir&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-martian",
+
+        title: "The Martian",
+        author: "Andy Weir",
+
+        category: "fiction",
+        subgenre: "science-fiction",
+        genreLabel: "SCIENCE FICTION",
+
+        description:
+          "Stranded on Mars, an astronaut relies on resourcefulness, humor, and scientific problem-solving to survive.",
+
+        image: "assets/images/themartian.webp",
+
+        link: "https://www.amazon.com/s?k=The+Martian+Andy+Weir&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         THRILLER
+         ---------------------------------------- */
+
+
+      {
+        id: "the-silent-patient",
+
+        title: "The Silent Patient",
+        author: "Alex Michaelides",
+
+        category: "fiction",
+        subgenre: "thriller",
+        genreLabel: "THRILLER",
+
+        description:
+          "A psychological thriller about a woman who stops speaking after a shocking crime and the therapist determined to uncover her story.",
+
+        image: "assets/images/thesilentpatient.webp",
+
+        link: "https://www.amazon.com/s?k=The+Silent+Patient+Alex+Michaelides&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-girl-on-the-train",
+
+        title: "The Girl on the Train",
+        author: "Paula Hawkins",
+
+        category: "fiction",
+        subgenre: "thriller",
+        genreLabel: "THRILLER",
+
+        description:
+          "A suspenseful mystery involving unreliable memories, hidden secrets, and a disappearance witnessed from a commuter train.",
+
+        image: "assets/images/thegirlonthetrain.webp",
+
+        link: "https://www.amazon.com/s?k=The+Girl+on+the+Train+Paula+Hawkins&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-housemaid",
+
+        title: "The Housemaid",
+        author: "Freida McFadden",
+
+        category: "fiction",
+        subgenre: "thriller",
+        genreLabel: "THRILLER",
+
+        description:
+          "A gripping psychological thriller about a woman whose new job in a wealthy household hides unsettling secrets.",
+
+        image: "assets/images/thehousemaid.webp",
+
+        link: "https://www.amazon.com/s?k=The+Housemaid+Freida+McFadden&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-da-vinci-code",
+
+        title: "The Da Vinci Code",
+        author: "Dan Brown",
+
+        category: "fiction",
+        subgenre: "thriller",
+        genreLabel: "THRILLER",
+
+        description:
+          "A fast-paced mystery that follows a symbologist through a dangerous trail of historical clues, puzzles, and secrets.",
+
+        image: "assets/images/thedavincicode.webp",
+
+        link: "https://www.amazon.com/s?k=The+Da+Vinci+Code+Dan+Brown&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-woman-in-the-window",
+
+        title: "The Woman in the Window",
+        author: "A.J. Finn",
+
+        category: "fiction",
+        subgenre: "thriller",
+        genreLabel: "THRILLER",
+
+        description:
+          "An isolated woman believes she has witnessed a disturbing crime, but uncertainty surrounds everything she has seen.",
+
+        image: "assets/images/thewomaninthewindow.webp",
+
+        link: "https://www.amazon.com/s?k=The+Woman+in+the+Window+AJ+Finn&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+
+
+      /* ----------------------------------------
+         MYSTERY
+         ---------------------------------------- */
+
+
+      {
+        id: "and-then-there-were-none",
+
+        title: "And Then There Were None",
+        author: "Agatha Christie",
+
+        category: "fiction",
+        subgenre: "mystery",
+        genreLabel: "MYSTERY",
+
+        description:
+          "Ten strangers gather on an isolated island, where a series of mysterious deaths reveals that someone among them is hiding a deadly secret.",
+
+        image: "assets/images/andthentherewerenone.webp",
+
+        link: "https://www.amazon.com/s?k=And+Then+There+Were+None+Agatha+Christie&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-moonstone",
+
+        title: "The Moonstone",
+        author: "Wilkie Collins",
+
+        category: "fiction",
+        subgenre: "mystery",
+        genreLabel: "MYSTERY",
+
+        description:
+          "A stolen diamond sets off a mystery told through multiple perspectives, revealing secrets, suspicion, and deception.",
+
+        image: "assets/images/themoonstone.webp",
+
+        link: "https://www.amazon.com/s?k=The+Moonstone+Wilkie+Collins&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-hound-of-the-baskervilles",
+
+        title: "The Hound of the Baskervilles",
+        author: "Arthur Conan Doyle",
+
+        category: "fiction",
+        subgenre: "mystery",
+        genreLabel: "MYSTERY",
+
+        description:
+          "Sherlock Holmes investigates a terrifying legend surrounding a mysterious death on the misty English moors.",
+
+        image: "assets/images/thehoundofthebaskervilles.webp",
+
+        link: "https://www.amazon.com/s?k=The+Hound+of+the+Baskervilles+Arthur+Conan+Doyle&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-name-of-the-rose",
+
+        title: "The Name of the Rose",
+        author: "Umberto Eco",
+
+        category: "fiction",
+        subgenre: "mystery",
+        genreLabel: "MYSTERY",
+
+        description:
+          "A Franciscan friar investigates mysterious deaths at a medieval Italian abbey, uncovering secrets involving knowledge, faith, and power.",
+
+        image: "assets/images/thenameoftherose.webp",
+
+        link: "https://www.amazon.com/s?k=The+Name+of+the+Rose+Umberto+Eco&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-guest-list",
+
+        title: "The Guest List",
+        author: "Lucy Foley",
+
+        category: "fiction",
+        subgenre: "mystery",
+        genreLabel: "MYSTERY",
+
+        description:
+          "A glamorous wedding on a remote island turns deadly as hidden resentments and long-buried secrets come to light.",
+
+        image: "assets/images/theguestlist.webp",
+
+        link: "https://www.amazon.com/s?k=The+Guest+List+Lucy+Foley&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         ROMANCE
+         ---------------------------------------- */
+
+
+      {
+        id: "pride-and-prejudice",
+
+        title: "Pride and Prejudice",
+        author: "Jane Austen",
+
+        category: "fiction",
+        subgenre: "romance",
+        genreLabel: "ROMANCE",
+
+        description:
+          "Elizabeth Bennet and Mr. Darcy navigate misunderstandings, social expectations, and the gradual discovery of love.",
+
+        image: "assets/images/prideandprejudice.webp",
+
+        link: "https://www.amazon.com/s?k=Pride+and+Prejudice+Jane+Austen&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "jane-eyre",
+
+        title: "Jane Eyre",
+        author: "Charlotte Brontë",
+
+        category: "fiction",
+        subgenre: "romance",
+        genreLabel: "ROMANCE",
+
+        description:
+          "A young governess seeks independence, belonging, and love while confronting the secrets of a mysterious English estate.",
+
+        image: "assets/images/janeeyre.webp",
+
+        link: "https://www.amazon.com/s?k=Jane+Eyre+Charlotte+Bronte&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-notebook",
+
+        title: "The Notebook",
+        author: "Nicholas Sparks",
+
+        category: "fiction",
+        subgenre: "romance",
+        genreLabel: "ROMANCE",
+
+        description:
+          "A moving love story about two people whose connection endures through separation, changing circumstances, and the passage of time.",
+
+        image: "assets/images/thenotebook.webp",
+
+        link: "https://www.amazon.com/s?k=The+Notebook+Nicholas+Sparks&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "me-before-you",
+
+        title: "Me Before You",
+        author: "Jojo Moyes",
+
+        category: "fiction",
+        subgenre: "romance",
+        genreLabel: "ROMANCE",
+
+        description:
+          "An unexpected relationship transforms the lives of two people facing difficult choices about love, independence, and the future.",
+
+        image: "assets/images/mebeforeyou.webp",
+
+        link: "https://www.amazon.com/s?k=Me+Before+You+Jojo+Moyes&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-seven-husbands-of-evelyn-hugo",
+
+        title: "The Seven Husbands of Evelyn Hugo",
+        author: "Taylor Jenkins Reid",
+
+        category: "fiction",
+        subgenre: "romance",
+        genreLabel: "ROMANCE",
+
+        description:
+          "An aging Hollywood star reveals the truth behind her extraordinary career, complicated relationships, and greatest love.",
+
+        image: "assets/images/thesevenhusbandsofevelynhugo.webp",
+
+        link: "https://www.amazon.com/s?k=The+Seven+Husbands+of+Evelyn+Hugo+Taylor+Jenkins+Reid&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         HISTORICAL FICTION
+         ---------------------------------------- */
+
+
+      {
+        id: "the-book-thief",
+
+        title: "The Book Thief",
+        author: "Markus Zusak",
+
+        category: "fiction",
+        subgenre: "historical-fiction",
+        genreLabel: "HISTORICAL FICTION",
+
+        description:
+          "A young girl living in Nazi Germany discovers the power of books, friendship, and compassion during a time of immense hardship.",
+
+        image: "assets/images/thebookthief.webp",
+
+        link: "https://www.amazon.com/s?k=The+Book+Thief+Markus+Zusak&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "all-the-light-we-cannot-see",
+
+        title: "All the Light We Cannot See",
+        author: "Anthony Doerr",
+
+        category: "fiction",
+        subgenre: "historical-fiction",
+        genreLabel: "HISTORICAL FICTION",
+
+        description:
+          "The lives of a blind French girl and a young German soldier intersect against the devastating backdrop of World War II.",
+
+        image: "assets/images/allthelightwecannotsee.webp",
+
+        link: "https://www.amazon.com/s?k=All+the+Light+We+Cannot+See+Anthony+Doerr&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-nightingale",
+
+        title: "The Nightingale",
+        author: "Kristin Hannah",
+
+        category: "fiction",
+        subgenre: "historical-fiction",
+        genreLabel: "HISTORICAL FICTION",
+
+        description:
+          "Two sisters in occupied France face extraordinary challenges and make courageous choices during World War II.",
+
+        image: "assets/images/thenightingale.webp",
+
+        link: "https://www.amazon.com/s?k=The+Nightingale+Kristin+Hannah&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-pillars-of-the-earth",
+
+        title: "The Pillars of the Earth",
+        author: "Ken Follett",
+
+        category: "fiction",
+        subgenre: "historical-fiction",
+        genreLabel: "HISTORICAL FICTION",
+
+        description:
+          "An epic tale of ambition, faith, conflict, and perseverance surrounding the construction of a cathedral in medieval England.",
+
+        image: "assets/images/thepillarsoftheearth.webp",
+
+        link: "https://www.amazon.com/s?k=The+Pillars+of+the+Earth+Ken+Follett&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-help",
+
+        title: "The Help",
+        author: "Kathryn Stockett",
+
+        category: "fiction",
+        subgenre: "historical-fiction",
+        genreLabel: "HISTORICAL FICTION",
+
+        description:
+          "Three women challenge social expectations and racial injustice in 1960s Mississippi through an unlikely collaboration.",
+
+        image: "assets/images/thehelp.webp",
+
+        link: "https://www.amazon.com/s?k=The+Help+Kathryn+Stockett&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         HORROR
+         ---------------------------------------- */
+
+
+      {
+        id: "dracula",
+
+        title: "Dracula",
+        author: "Bram Stoker",
+
+        category: "fiction",
+        subgenre: "horror",
+        genreLabel: "HORROR",
+
+        description:
+          "A Gothic horror classic about a mysterious Transylvanian count whose arrival in England unleashes an ancient evil.",
+
+        image: "assets/images/dracula.webp",
+
+        link: "https://www.amazon.com/s?k=Dracula+Bram+Stoker&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "frankenstein",
+
+        title: "Frankenstein",
+        author: "Mary Shelley",
+
+        category: "fiction",
+        subgenre: "horror",
+        genreLabel: "HORROR",
+
+        description:
+          "A scientist's attempt to create life leads to a haunting exploration of ambition, responsibility, isolation, and humanity.",
+
+        image: "assets/images/frankenstein.webp",
+
+        link: "https://www.amazon.com/s?k=Frankenstein+Mary+Shelley&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-shining",
+
+        title: "The Shining",
+        author: "Stephen King",
+
+        category: "fiction",
+        subgenre: "horror",
+        genreLabel: "HORROR",
+
+        description:
+          "A family becomes isolated in a remote hotel where supernatural forces threaten to unravel their lives.",
+
+        image: "assets/images/theshining.webp",
+
+        link: "https://www.amazon.com/s?k=The+Shining+Stephen+King&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-turn-of-the-screw",
+
+        title: "The Turn of the Screw",
+        author: "Henry James",
+
+        category: "fiction",
+        subgenre: "horror",
+        genreLabel: "HORROR",
+
+        description:
+          "A governess caring for two children at an isolated country estate becomes convinced that sinister supernatural forces threaten them.",
+
+        image: "assets/images/theturnofthescrew.webp",
+
+        link: "https://www.amazon.com/s?k=The+Turn+of+the+Screw+Henry+James&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-haunting-of-hill-house",
+
+        title: "The Haunting of Hill House",
+        author: "Shirley Jackson",
+
+        category: "fiction",
+        subgenre: "horror",
+        genreLabel: "HORROR",
+
+        description:
+          "A group investigating paranormal activity enters an unsettling mansion where fear and psychological uncertainty grow.",
+
+        image: "assets/images/thehauntingofhillhouse.webp",
+
+        link: "https://www.amazon.com/s?k=The+Haunting+of+Hill+House+Shirley+Jackson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         ADVENTURE
+         ---------------------------------------- */
+
+
+      {
+        id: "treasure-island",
+
+        title: "Treasure Island",
+        author: "Robert Louis Stevenson",
+
+        category: "fiction",
+        subgenre: "adventure",
+        genreLabel: "ADVENTURE",
+
+        description:
+          "A young boy discovers a treasure map and embarks on a dangerous voyage filled with pirates, betrayal, and hidden riches.",
+
+        image: "assets/images/treasureisland.webp",
+
+        link: "https://www.amazon.com/s?k=Treasure+Island+Robert+Louis+Stevenson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-count-of-monte-cristo",
+
+        title: "The Count of Monte Cristo",
+        author: "Alexandre Dumas",
+
+        category: "fiction",
+        subgenre: "adventure",
+        genreLabel: "ADVENTURE",
+
+        description:
+          "A man unjustly imprisoned escapes and devises an elaborate plan involving revenge, justice, and redemption.",
+
+        image: "assets/images/thecountofmontecristo.webp",
+
+        link: "https://www.amazon.com/s?k=The+Count+of+Monte+Cristo+Alexandre+Dumas&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-call-of-the-wild",
+
+        title: "The Call of the Wild",
+        author: "Jack London",
+
+        category: "fiction",
+        subgenre: "adventure",
+        genreLabel: "ADVENTURE",
+
+        description:
+          "A domesticated dog is thrust into the harsh wilderness of the Yukon and discovers his strength and natural instincts.",
+
+        image: "assets/images/thecallofthewild.webp",
+
+        link: "https://www.amazon.com/s?k=The+Call+of+the+Wild+Jack+London&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "journey-to-the-center-of-the-earth",
+
+        title: "Journey to the Center of the Earth",
+        author: "Jules Verne",
+
+        category: "fiction",
+        subgenre: "adventure",
+        genreLabel: "ADVENTURE",
+
+        description:
+          "An eccentric professor leads an extraordinary expedition beneath Earth's surface into a mysterious prehistoric world.",
+
+        image: "assets/images/journeytothecenteroftheearth.webp",
+
+        link: "https://www.amazon.com/s?k=Journey+to+the+Center+of+the+Earth+Jules+Verne&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-three-musketeers",
+
+        title: "The Three Musketeers",
+        author: "Alexandre Dumas",
+
+        category: "fiction",
+        subgenre: "adventure",
+        genreLabel: "ADVENTURE",
+
+        description:
+          "A young adventurer joins three musketeers in a tale of friendship, intrigue, loyalty, and daring exploits in seventeenth-century France.",
+
+        image: "assets/images/thethreemusketeers.webp",
+
+        link: "https://www.amazon.com/s?k=The+Three+Musketeers+Alexandre+Dumas&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+
+
+      /* ========================================
+         NON-FICTION
+         ======================================== */
+
+
+
+      /* ----------------------------------------
+         BIOGRAPHY & MEMOIR
+         ---------------------------------------- */
+
+
+      {
+        id: "the-glass-castle",
+
+        title: "The Glass Castle",
+        author: "Jeannette Walls",
+
+        category: "non-fiction",
+        subgenre: "biography-memoir",
+        genreLabel: "BIOGRAPHY & MEMOIR",
+
+        description: "A memoir about an unconventional childhood, family loyalty, and building an independent life.",
+
+        image: "assets/images/theglasscastle.webp",
+
+        link: "https://www.amazon.com/s?k=The+Glass+Castle+Jeannette+Walls&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "educated",
+
+        title: "Educated",
+        author: "Tara Westover",
+
+        category: "non-fiction",
+        subgenre: "biography-memoir",
+        genreLabel: "BIOGRAPHY & MEMOIR",
+
+        description:
+          "A remarkable memoir about a young woman's pursuit of education and independence after growing up in an isolated household.",
+
+        image: "assets/images/educated.webp",
+
+        link: "https://www.amazon.com/s?k=Educated+Tara+Westover&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-diary-of-a-young-girl",
+
+        title: "The Diary of a Young Girl",
+        author: "Anne Frank",
+
+        category: "non-fiction",
+        subgenre: "biography-memoir",
+        genreLabel: "BIOGRAPHY & MEMOIR",
+
+        description:
+          "The deeply moving diary of a Jewish teenager documenting her thoughts, fears, and hopes while hiding during World War II.",
+
+        image: "assets/images/thediaryofayounggirl.webp",
+
+        link: "https://www.amazon.com/s?k=The+Diary+of+a+Young+Girl+Anne+Frank&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "when-breath-becomes-air",
+
+        title: "When Breath Becomes Air",
+        author: "Paul Kalanithi",
+
+        category: "non-fiction",
+        subgenre: "biography-memoir",
+        genreLabel: "BIOGRAPHY & MEMOIR",
+
+        description: "A neurosurgeon reflects on mortality, medicine, and what makes life meaningful.",
+
+        image: "assets/images/whenbreathbecomesair.webp",
+
+        link: "https://www.amazon.com/s?k=When+Breath+Becomes+Air+Paul+Kalanithi&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "steve-jobs",
+
+        title: "Steve Jobs",
+        author: "Walter Isaacson",
+
+        category: "non-fiction",
+        subgenre: "biography-memoir",
+        genreLabel: "BIOGRAPHY & MEMOIR",
+
+        description:
+          "A detailed biography exploring the life, creativity, leadership, and complicated personality of Apple's co-founder.",
+
+        image: "assets/images/stevejobs.webp",
+
+        link: "https://www.amazon.com/s?k=Steve+Jobs+Walter+Isaacson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         HISTORY
+         ---------------------------------------- */
+
+
+      {
+        id: "sapiens",
+
+        title: "Sapiens",
+        author: "Yuval Noah Harari",
+
+        category: "non-fiction",
+        subgenre: "history",
+        genreLabel: "HISTORY",
+
+        description:
+          "An exploration of humanity's history, from early human societies to the development of agriculture, civilizations, and modern institutions.",
+
+        image: "assets/images/sapiens.webp",
+
+        link: "https://www.amazon.com/s?k=Sapiens+Yuval+Noah+Harari&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "guns-germs-and-steel",
+
+        title: "Guns, Germs, and Steel",
+        author: "Jared Diamond",
+
+        category: "non-fiction",
+        subgenre: "history",
+        genreLabel: "HISTORY",
+
+        description:
+          "An influential examination of geography, agriculture, and environmental factors in the development of human societies.",
+
+        image: "assets/images/gunsgermsandsteel.webp",
+
+        link: "https://www.amazon.com/s?k=Guns+Germs+and+Steel+Jared+Diamond&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-silk-roads",
+
+        title: "The Silk Roads",
+        author: "Peter Frankopan",
+
+        category: "non-fiction",
+        subgenre: "history",
+        genreLabel: "HISTORY",
+
+        description:
+          "A sweeping history of civilizations, trade, religion, and power told through the connections linking East and West.",
+
+        image: "assets/images/thesilkroads.webp",
+
+        link: "https://www.amazon.com/s?k=The+Silk+Roads+Peter+Frankopan&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "a-peoples-history-of-the-united-states",
+
+        title: "A People's History of the United States",
+        author: "Howard Zinn",
+
+        category: "non-fiction",
+        subgenre: "history",
+        genreLabel: "HISTORY",
+
+        description:
+          "An alternative account of American history emphasizing the experiences of workers, marginalized communities, and social movements.",
+
+        image: "assets/images/apeopleshistoryoftheunitedstates.webp",
+
+        link: "https://www.amazon.com/s?k=A+Peoples+History+of+the+United+States+Howard+Zinn&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-rise-and-fall-of-the-third-reich",
+
+        title: "The Rise and Fall of the Third Reich",
+        author: "William L. Shirer",
+
+        category: "non-fiction",
+        subgenre: "history",
+        genreLabel: "HISTORY",
+
+        description:
+          "A comprehensive historical account of Nazi Germany, its leadership, its expansion, and its eventual collapse.",
+
+        image: "assets/images/theriseandfallofthethirdreich.webp",
+
+        link: "https://www.amazon.com/s?k=The+Rise+and+Fall+of+the+Third+Reich+William+Shirer&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         PHILOSOPHY
+         ---------------------------------------- */
+
+
+      {
+        id: "meditations",
+
+        title: "Meditations",
+        author: "Marcus Aurelius",
+
+        category: "non-fiction",
+        subgenre: "philosophy",
+        genreLabel: "PHILOSOPHY",
+
+        description:
+          "Personal reflections on Stoic philosophy, self-discipline, responsibility, and living with wisdom and integrity.",
+
+        image: "assets/images/meditations.webp",
+
+        link: "https://www.amazon.com/s?k=Meditations+Marcus+Aurelius&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-republic",
+
+        title: "The Republic",
+        author: "Plato",
+
+        category: "non-fiction",
+        subgenre: "philosophy",
+        genreLabel: "PHILOSOPHY",
+
+        description:
+          "A foundational philosophical dialogue examining justice, education, political society, and the nature of the ideal state.",
+
+        image: "assets/images/therepublic.webp",
+
+        link: "https://www.amazon.com/s?k=The+Republic+Plato&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-nicomachean-ethics",
+
+        title: "Nicomachean Ethics",
+        author: "Aristotle",
+
+        category: "non-fiction",
+        subgenre: "philosophy",
+        genreLabel: "PHILOSOPHY",
+
+        description:
+          "An enduring examination of virtue, character, happiness, and the habits that contribute to a flourishing life.",
+
+        image: "assets/images/nicomacheanethics.webp",
+
+        link: "https://www.amazon.com/s?k=Nicomachean+Ethics+Aristotle&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "beyond-good-and-evil",
+
+        title: "Beyond Good and Evil",
+        author: "Friedrich Nietzsche",
+
+        category: "non-fiction",
+        subgenre: "philosophy",
+        genreLabel: "PHILOSOPHY",
+
+        description:
+          "A provocative philosophical work challenging conventional morality, assumptions about truth, and established systems of thought.",
+
+        image: "assets/images/beyondgoodandevil.webp",
+
+        link: "https://www.amazon.com/s?k=Beyond+Good+and+Evil+Friedrich+Nietzsche&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-art-of-war",
+
+        title: "The Art of War",
+        author: "Sun Tzu",
+
+        category: "non-fiction",
+        subgenre: "philosophy",
+        genreLabel: "PHILOSOPHY",
+
+        description:
+          "An ancient Chinese treatise on strategy, leadership, preparation, and understanding conflict.",
+
+        image: "assets/images/theartofwar.webp",
+
+        link: "https://www.amazon.com/s?k=The+Art+of+War+Sun+Tzu&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         PSYCHOLOGY
+         ---------------------------------------- */
+
+
+      {
+        id: "thinking-fast-and-slow",
+
+        title: "Thinking, Fast and Slow",
+        author: "Daniel Kahneman",
+
+        category: "non-fiction",
+        subgenre: "psychology",
+        genreLabel: "PSYCHOLOGY",
+
+        description:
+          "An examination of the two systems of thinking that influence judgment, decision-making, and human behavior.",
+
+        image: "assets/images/thinkingfastandslow.webp",
+
+        link: "https://www.amazon.com/s?k=Thinking+Fast+and+Slow+Daniel+Kahneman&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "man-and-his-symbols",
+
+        title: "Man and His Symbols",
+        author: "Carl G. Jung",
+
+        category: "non-fiction",
+        subgenre: "psychology",
+        genreLabel: "PSYCHOLOGY",
+
+        description:
+          "An accessible introduction to Jungian psychology, exploring dreams, symbols, and the unconscious mind.",
+
+        image: "assets/images/manandhissymbols.webp",
+
+        link: "https://www.amazon.com/s?k=Man+and+His+Symbols+Carl+Jung&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-body-keeps-the-score",
+
+        title: "The Body Keeps the Score",
+        author: "Bessel van der Kolk",
+
+        category: "non-fiction",
+        subgenre: "psychology",
+        genreLabel: "PSYCHOLOGY",
+
+        description:
+          "An exploration of psychological trauma, its effects on the brain and body, and approaches to recovery.",
+
+        image: "assets/images/thebodykeepsthescore.webp",
+
+        link: "https://www.amazon.com/s?k=The+Body+Keeps+the+Score+Bessel+van+der+Kolk&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "influence",
+
+        title: "Influence",
+        author: "Robert B. Cialdini",
+
+        category: "non-fiction",
+        subgenre: "psychology",
+        genreLabel: "PSYCHOLOGY",
+
+        description:
+          "An examination of the psychological principles behind persuasion and why people respond to certain requests.",
+
+        image: "assets/images/influence.webp",
+
+        link: "https://www.amazon.com/s?k=Influence+Robert+Cialdini&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-power-of-habit",
+
+        title: "The Power of Habit",
+        author: "Charles Duhigg",
+
+        category: "non-fiction",
+        subgenre: "psychology",
+        genreLabel: "PSYCHOLOGY",
+
+        description:
+          "An engaging look at how habits form, how they shape daily behavior, and how they can be changed.",
+
+        image: "assets/images/thepowerofhabit.webp",
+
+        link: "https://www.amazon.com/s?k=The+Power+of+Habit+Charles+Duhigg&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         PERSONAL DEVELOPMENT
+         ---------------------------------------- */
+
+
+      {
+        id: "atomic-habits",
+
+        title: "Atomic Habits",
+        author: "James Clear",
+
+        category: "non-fiction",
+        subgenre: "personal-development",
+        genreLabel: "PERSONAL DEVELOPMENT",
+
+        description:
+          "A practical guide to making meaningful improvements through small, consistent habits and better daily systems.",
+
+        image: "assets/images/atomichabits.webp",
+
+        link: "https://www.amazon.com/s?k=Atomic+Habits+James+Clear&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-7-habits-of-highly-effective-people",
+
+        title: "The 7 Habits of Highly Effective People",
+        author: "Stephen R. Covey",
+
+        category: "non-fiction",
+        subgenre: "personal-development",
+        genreLabel: "PERSONAL DEVELOPMENT",
+
+        description:
+          "A principles-based approach to personal effectiveness, responsibility, relationships, and long-term growth.",
+
+        image: "assets/images/the7habitsofhighlyeffectivepeople.webp",
+
+        link: "https://www.amazon.com/s?k=The+7+Habits+of+Highly+Effective+People+Stephen+Covey&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "deep-work",
+
+        title: "Deep Work",
+        author: "Cal Newport",
+
+        category: "non-fiction",
+        subgenre: "personal-development",
+        genreLabel: "PERSONAL DEVELOPMENT",
+
+        description:
+          "A guide to developing focused concentration and producing valuable work in a world filled with distractions.",
+
+        image: "assets/images/deepwork.webp",
+
+        link: "https://www.amazon.com/s?k=Deep+Work+Cal+Newport&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-four-agreements",
+
+        title: "The Four Agreements",
+        author: "Don Miguel Ruiz",
+
+        category: "non-fiction",
+        subgenre: "personal-development",
+        genreLabel: "PERSONAL DEVELOPMENT",
+
+        description:
+          "Four practical principles intended to encourage personal freedom, self-awareness, and healthier relationships.",
+
+        image: "assets/images/thefouragreements.webp",
+
+        link: "https://www.amazon.com/s?k=The+Four+Agreements+Don+Miguel+Ruiz&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-subtle-art-of-not-giving-a-fck",
+
+        title: "The Subtle Art of Not Giving a F*ck",
+        author: "Mark Manson",
+
+        category: "non-fiction",
+        subgenre: "personal-development",
+        genreLabel: "PERSONAL DEVELOPMENT",
+
+        description:
+          "A candid approach to personal growth that emphasizes choosing meaningful priorities and accepting life's limitations.",
+
+        image: "assets/images/thesubtleartofnotgivingafck.webp",
+
+        link: "https://www.amazon.com/s?k=The+Subtle+Art+of+Not+Giving+a+Fck+Mark+Manson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         BUSINESS & ENTREPRENEURSHIP
+         ---------------------------------------- */
+
+
+      {
+        id: "the-lean-startup",
+
+        title: "The Lean Startup",
+        author: "Eric Ries",
+
+        category: "non-fiction",
+        subgenre: "business-entrepreneurship",
+        genreLabel: "BUSINESS & ENTREPRENEURSHIP",
+
+        description:
+          "A practical framework for building businesses through experimentation, customer feedback, and continuous improvement.",
+
+        image: "assets/images/theleanstartup.webp",
+
+        link: "https://www.amazon.com/s?k=The+Lean+Startup+Eric+Ries&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "zero-to-one",
+
+        title: "Zero to One",
+        author: "Peter Thiel",
+
+        category: "non-fiction",
+        subgenre: "business-entrepreneurship",
+        genreLabel: "BUSINESS & ENTREPRENEURSHIP",
+
+        description:
+          "An exploration of innovation, competition, and building companies that create something genuinely new.",
+
+        image: "assets/images/zerotoone.webp",
+
+        link: "https://www.amazon.com/s?k=Zero+to+One+Peter+Thiel&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "good-to-great",
+
+        title: "Good to Great",
+        author: "Jim Collins",
+
+        category: "non-fiction",
+        subgenre: "business-entrepreneurship",
+        genreLabel: "BUSINESS & ENTREPRENEURSHIP",
+
+        description:
+          "A study of leadership, discipline, and organizational practices associated with sustained business performance.",
+
+        image: "assets/images/goodtogreat.webp",
+
+        link: "https://www.amazon.com/s?k=Good+to+Great+Jim+Collins&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-hard-thing-about-hard-things",
+
+        title: "The Hard Thing About Hard Things",
+        author: "Ben Horowitz",
+
+        category: "non-fiction",
+        subgenre: "business-entrepreneurship",
+        genreLabel: "BUSINESS & ENTREPRENEURSHIP",
+
+        description:
+          "Practical lessons about leadership, difficult decisions, and managing a business through uncertainty.",
+
+        image: "assets/images/thehardthingabouthardthings.webp",
+
+        link: "https://www.amazon.com/s?k=The+Hard+Thing+About+Hard+Things+Ben+Horowitz&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "shoe-dog",
+
+        title: "Shoe Dog",
+        author: "Phil Knight",
+
+        category: "non-fiction",
+        subgenre: "business-entrepreneurship",
+        genreLabel: "BUSINESS & ENTREPRENEURSHIP",
+
+        description:
+          "The founder of Nike recounts the risks, setbacks, relationships, and determination behind building a global company.",
+
+        image: "assets/images/shoedog.webp",
+
+        link: "https://www.amazon.com/s?k=Shoe+Dog+Phil+Knight&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         FINANCE & ECONOMICS
+         ---------------------------------------- */
+
+
+      {
+        id: "the-psychology-of-money",
+
+        title: "The Psychology of Money",
+        author: "Morgan Housel",
+
+        category: "non-fiction",
+        subgenre: "finance-economics",
+        genreLabel: "FINANCE & ECONOMICS",
+
+        description:
+          "Timeless lessons about wealth, financial decisions, risk, and the role of human behavior in managing money.",
+
+        image: "assets/images/thepsychologyofmoney.webp",
+
+        link: "https://www.amazon.com/s?k=The+Psychology+of+Money+Morgan+Housel&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-intelligent-investor",
+
+        title: "The Intelligent Investor",
+        author: "Benjamin Graham",
+
+        category: "non-fiction",
+        subgenre: "finance-economics",
+        genreLabel: "FINANCE & ECONOMICS",
+
+        description:
+          "A foundational guide to value investing, risk management, and disciplined long-term investment decisions.",
+
+        image: "assets/images/theintelligentinvestor.webp",
+
+        link: "https://www.amazon.com/s?k=The+Intelligent+Investor+Benjamin+Graham&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "rich-dad-poor-dad",
+
+        title: "Rich Dad Poor Dad",
+        author: "Robert T. Kiyosaki",
+
+        category: "non-fiction",
+        subgenre: "finance-economics",
+        genreLabel: "FINANCE & ECONOMICS",
+
+        description:
+          "A popular introduction to financial attitudes, assets, liabilities, and approaches to building wealth.",
+
+        image: "assets/images/richdadpoordad.webp",
+
+        link: "https://www.amazon.com/s?k=Rich+Dad+Poor+Dad+Robert+Kiyosaki&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "a-random-walk-down-wall-street",
+
+        title: "A Random Walk Down Wall Street",
+        author: "Burton G. Malkiel",
+
+        category: "non-fiction",
+        subgenre: "finance-economics",
+        genreLabel: "FINANCE & ECONOMICS",
+
+        description:
+          "An accessible exploration of financial markets, investment strategies, and the principles of long-term investing.",
+
+        image: "assets/images/arandomwalkdownwallstreet.webp",
+
+        link: "https://www.amazon.com/s?k=A+Random+Walk+Down+Wall+Street+Burton+Malkiel&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-wealth-of-nations",
+
+        title: "The Wealth of Nations",
+        author: "Adam Smith",
+
+        category: "non-fiction",
+        subgenre: "finance-economics",
+        genreLabel: "FINANCE & ECONOMICS",
+
+        description:
+          "A foundational work of economics examining labor, markets, trade, productivity, and the creation of national wealth.",
+
+        image: "assets/images/thewealthofnations.webp",
+
+        link: "https://www.amazon.com/s?k=The+Wealth+of+Nations+Adam+Smith&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         SCIENCE & NATURE
+         ---------------------------------------- */
+
+
+      {
+        id: "astrophysics-for-people-in-a-hurry",
+
+        title: "Astrophysics for People in a Hurry",
+        author: "Neil deGrasse Tyson",
+
+        category: "non-fiction",
+        subgenre: "science-nature",
+        genreLabel: "SCIENCE & NATURE",
+
+        description: "An accessible introduction to the universe, from the Big Bang to dark matter.",
+
+        image: "assets/images/astrophysicsforpeopleinahurry.webp",
+
+        link: "https://www.amazon.com/s?k=Astrophysics+for+People+in+a+Hurry+Neil+deGrasse+Tyson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "cosmos",
+
+        title: "Cosmos",
+        author: "Carl Sagan",
+
+        category: "non-fiction",
+        subgenre: "science-nature",
+        genreLabel: "SCIENCE & NATURE",
+
+        description:
+          "An exploration of the universe, the history of scientific discovery, and humanity’s place among the stars.",
+
+        image: "assets/images/cosmos.webp",
+
+        link: "https://www.amazon.com/s?k=Cosmos+Carl+Sagan&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "silent-spring",
+
+        title: "Silent Spring",
+        author: "Rachel Carson",
+
+        category: "non-fiction",
+        subgenre: "science-nature",
+        genreLabel: "SCIENCE & NATURE",
+
+        description:
+          "A landmark environmental work examining the effects of pesticides and the importance of protecting natural ecosystems.",
+
+        image: "assets/images/silentspring.webp",
+
+        link: "https://www.amazon.com/s?k=Silent+Spring+Rachel+Carson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-immortal-life-of-henrietta-lacks",
+
+        title: "The Immortal Life of Henrietta Lacks",
+        author: "Rebecca Skloot",
+
+        category: "non-fiction",
+        subgenre: "science-nature",
+        genreLabel: "SCIENCE & NATURE",
+
+        description:
+          "The remarkable story of a woman's cells that transformed medical research, raising important questions about ethics and consent.",
+
+        image: "assets/images/theimmortallifeofhenriettalacks.webp",
+
+        link: "https://www.amazon.com/s?k=The+Immortal+Life+of+Henrietta+Lacks+Rebecca+Skloot&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-sixth-extinction",
+
+        title: "The Sixth Extinction",
+        author: "Elizabeth Kolbert",
+
+        category: "non-fiction",
+        subgenre: "science-nature",
+        genreLabel: "SCIENCE & NATURE",
+
+        description:
+          "A compelling investigation into biodiversity loss and the impact of human activity on Earth's ecosystems.",
+
+        image: "assets/images/thesixthextinction.webp",
+
+        link: "https://www.amazon.com/s?k=The+Sixth+Extinction+Elizabeth+Kolbert&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         HEALTH & WELLNESS
+         ---------------------------------------- */
+
+
+      {
+        id: "why-we-sleep",
+
+        title: "Why We Sleep",
+        author: "Matthew Walker",
+
+        category: "non-fiction",
+        subgenre: "health-wellness",
+        genreLabel: "HEALTH & WELLNESS",
+
+        description:
+          "An examination of sleep science and the relationship between rest, memory, physical health, and emotional well-being.",
+
+        image: "assets/images/whywesleep.webp",
+
+        link: "https://www.amazon.com/s?k=Why+We+Sleep+Matthew+Walker&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "outlive",
+
+        title: "Outlive",
+        author: "Peter Attia",
+
+        category: "non-fiction",
+        subgenre: "health-wellness",
+        genreLabel: "HEALTH & WELLNESS",
+
+        description:
+          "An exploration of longevity, preventive health, exercise, nutrition, and strategies for maintaining well-being over time.",
+
+        image: "assets/images/outlive.webp",
+
+        link: "https://www.amazon.com/s?k=Outlive+Peter+Attia&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "breath",
+
+        title: "Breath",
+        author: "James Nestor",
+
+        category: "non-fiction",
+        subgenre: "health-wellness",
+        genreLabel: "HEALTH & WELLNESS",
+
+        description:
+          "An investigation into breathing, respiratory habits, and their possible effects on physical health and performance.",
+
+        image: "assets/images/breath.webp",
+
+        link: "https://www.amazon.com/s?k=Breath+James+Nestor&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-blue-zones",
+
+        title: "The Blue Zones",
+        author: "Dan Buettner",
+
+        category: "non-fiction",
+        subgenre: "health-wellness",
+        genreLabel: "HEALTH & WELLNESS",
+
+        description:
+          "An exploration of communities known for longevity and the lifestyle patterns associated with healthy aging.",
+
+        image: "assets/images/thebluezones.webp",
+
+        link: "https://www.amazon.com/s?k=The+Blue+Zones+Dan+Buettner&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "how-not-to-die",
+
+        title: "How Not to Die",
+        author: "Michael Greger",
+
+        category: "non-fiction",
+        subgenre: "health-wellness",
+        genreLabel: "HEALTH & WELLNESS",
+
+        description:
+          "A nutrition-focused discussion of chronic disease prevention and the potential benefits of dietary choices.",
+
+        image: "assets/images/hownottodie.webp",
+
+        link: "https://www.amazon.com/s?k=How+Not+to+Die+Michael+Greger&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         POLITICS & SOCIETY
+         ---------------------------------------- */
+
+
+      {
+        id: "the-federalist-papers",
+
+        title: "The Federalist Papers",
+        author: "Alexander Hamilton, James Madison & John Jay",
+
+        category: "non-fiction",
+        subgenre: "politics-society",
+        genreLabel: "POLITICS & SOCIETY",
+
+        description:
+          "A collection of essays explaining and defending the principles behind the United States Constitution.",
+
+        image: "assets/images/thefederalistpapers.webp",
+
+        link: "https://www.amazon.com/s?k=The+Federalist+Papers&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-righteous-mind",
+
+        title: "The Righteous Mind",
+        author: "Jonathan Haidt",
+
+        category: "non-fiction",
+        subgenre: "politics-society",
+        genreLabel: "POLITICS & SOCIETY",
+
+        description: "An exploration of moral psychology and why people disagree about politics and religion.",
+
+        image: "assets/images/therighteousmind.webp",
+
+        link: "https://www.amazon.com/s?k=The+Righteous+Mind+Jonathan+Haidt&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-road-to-serfdom",
+
+        title: "The Road to Serfdom",
+        author: "Friedrich Hayek",
+
+        category: "non-fiction",
+        subgenre: "politics-society",
+        genreLabel: "POLITICS & SOCIETY",
+
+        description:
+          "A political and economic argument about centralized planning, individual liberty, and the risks of concentrated state power.",
+
+        image: "assets/images/theroadtoserfdom.webp",
+
+        link: "https://www.amazon.com/s?k=The+Road+to+Serfdom+Friedrich+Hayek&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "how-democracies-die",
+
+        title: "How Democracies Die",
+        author: "Steven Levitsky & Daniel Ziblatt",
+
+        category: "non-fiction",
+        subgenre: "politics-society",
+        genreLabel: "POLITICS & SOCIETY",
+
+        description:
+          "An examination of how democratic institutions weaken, how authoritarianism emerges, and what societies can do to protect democracy.",
+
+        image: "assets/images/howdemocraciesdie.webp",
+
+        link: "https://www.amazon.com/s?k=How+Democracies+Die+Steven+Levitsky+Daniel+Ziblatt&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-tyranny-of-merit",
+
+        title: "The Tyranny of Merit",
+        author: "Michael J. Sandel",
+
+        category: "non-fiction",
+        subgenre: "politics-society",
+        genreLabel: "POLITICS & SOCIETY",
+
+        description:
+          "An examination of meritocracy, inequality, and the meaning of success in modern society.",
+
+        image: "assets/images/thetyrannyofmerit.webp",
+
+        link: "https://www.amazon.com/s?k=The+Tyranny+of+Merit+Michael+Sandel&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         SPIRITUALITY & RELIGION
+         ---------------------------------------- */
+
+
+      {
+        id: "the-power-of-now",
+
+        title: "The Power of Now",
+        author: "Eckhart Tolle",
+
+        category: "non-fiction",
+        subgenre: "spirituality-religion",
+        genreLabel: "SPIRITUALITY & RELIGION",
+
+        description:
+          "A spiritual guide encouraging present-moment awareness and a different relationship with thoughts and emotions.",
+
+        image: "assets/images/thepowerofnow.webp",
+
+        link: "https://www.amazon.com/s?k=The+Power+of+Now+Eckhart+Tolle&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-untethered-soul",
+
+        title: "The Untethered Soul",
+        author: "Michael A. Singer",
+
+        category: "non-fiction",
+        subgenre: "spirituality-religion",
+        genreLabel: "SPIRITUALITY & RELIGION",
+
+        description:
+          "An exploration of consciousness, inner awareness, and releasing patterns of thought that limit personal freedom.",
+
+        image: "assets/images/theuntetheredsoul.webp",
+
+        link: "https://www.amazon.com/s?k=The+Untethered+Soul+Michael+Singer&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-prophet",
+
+        title: "The Prophet",
+        author: "Kahlil Gibran",
+
+        category: "non-fiction",
+        subgenre: "spirituality-religion",
+        genreLabel: "SPIRITUALITY & RELIGION",
+
+        description:
+          "A collection of poetic reflections on love, freedom, work, sorrow, and the meaning of life.",
+
+        image: "assets/images/theprophet.webp",
+
+        link: "https://www.amazon.com/s?k=The+Prophet+Kahlil+Gibran&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-tao-te-ching",
+
+        title: "Tao Te Ching",
+        author: "Lao Tzu",
+
+        category: "non-fiction",
+        subgenre: "spirituality-religion",
+        genreLabel: "SPIRITUALITY & RELIGION",
+
+        description:
+          "An ancient Chinese philosophical text exploring simplicity, balance, humility, and living in harmony with the Tao.",
+
+        image: "assets/images/taoteching.webp",
+
+        link: "https://www.amazon.com/s?k=Tao+Te+Ching+Lao+Tzu&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "autobiography-of-a-yogi",
+
+        title: "Autobiography of a Yogi",
+        author: "Paramahansa Yogananda",
+
+        category: "non-fiction",
+        subgenre: "spirituality-religion",
+        genreLabel: "SPIRITUALITY & RELIGION",
+
+        description:
+          "A spiritual memoir exploring the author’s life, encounters with spiritual teachers, and the practice of yoga and meditation.",
+
+        image: "assets/images/autobiographyofayogi.webp",
+
+        link: "https://www.amazon.com/s?k=Autobiography+of+a+Yogi+Paramahansa+Yogananda&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         TRUE CRIME
+         ---------------------------------------- */
+
+
+      {
+        id: "in-cold-blood",
+
+        title: "In Cold Blood",
+        author: "Truman Capote",
+
+        category: "non-fiction",
+        subgenre: "true-crime",
+        genreLabel: "TRUE CRIME",
+
+        description:
+          "A landmark narrative nonfiction account of a brutal murder in Kansas and the investigation that followed.",
+
+        image: "assets/images/incoldblood.webp",
+
+        link: "https://www.amazon.com/s?k=In+Cold+Blood+Truman+Capote&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "ill-be-gone-in-the-dark",
+
+        title: "I'll Be Gone in the Dark",
+        author: "Michelle McNamara",
+
+        category: "non-fiction",
+        subgenre: "true-crime",
+        genreLabel: "TRUE CRIME",
+
+        description:
+          "A gripping investigation into the Golden State Killer and the author's determined search for answers.",
+
+        image: "assets/images/illbegoneinthedark.webp",
+
+        link: "https://www.amazon.com/s?k=Ill+Be+Gone+in+the+Dark+Michelle+McNamara&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-devil-in-the-white-city",
+
+        title: "The Devil in the White City",
+        author: "Erik Larson",
+
+        category: "non-fiction",
+        subgenre: "true-crime",
+        genreLabel: "TRUE CRIME",
+
+        description:
+          "A historical narrative intertwining the 1893 Chicago World's Fair with the crimes of a notorious serial killer.",
+
+        image: "assets/images/thedevilinthewhitecity.webp",
+
+        link: "https://www.amazon.com/s?k=The+Devil+in+the+White+City+Erik+Larson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "helter-skelter",
+
+        title: "Helter Skelter",
+        author: "Vincent Bugliosi & Curt Gentry",
+
+        category: "non-fiction",
+        subgenre: "true-crime",
+        genreLabel: "TRUE CRIME",
+
+        description:
+          "An account of the Manson murders and the investigation and prosecution of one of America's most infamous criminal cases.",
+
+        image: "assets/images/helterskelter.webp",
+
+        link: "https://www.amazon.com/s?k=Helter+Skelter+Vincent+Bugliosi&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-feather-thief",
+
+        title: "The Feather Thief",
+        author: "Kirk Wallace Johnson",
+
+        category: "non-fiction",
+        subgenre: "true-crime",
+        genreLabel: "TRUE CRIME",
+
+        description:
+          "A true account of a museum theft involving rare bird specimens and the unusual world of Victorian salmon fly-tying.",
+
+        image: "assets/images/thefeatherthief.webp",
+
+        link: "https://www.amazon.com/s?k=The+Feather+Thief+Kirk+Wallace+Johnson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+
+      /* ========================================
+         KIDS' BOOKS
+         ======================================== */
+
+
+
+      /* ----------------------------------------
+         PICTURE BOOKS
+         ---------------------------------------- */
+
+
+
+      {
+        id: "the-very-hungry-caterpillar",
+
+        title: "The Very Hungry Caterpillar",
+        author: "Eric Carle",
+
+        category: "kids",
+        subgenre: "picture-books",
+        genreLabel: "PICTURE BOOKS",
+
+        description:
+          "A colorful story about a hungry caterpillar's journey through food, growth, and transformation.",
+
+        image: "assets/images/theveryhungrycaterpillar.webp",
+
+        link: "https://www.amazon.com/s?k=The+Very+Hungry+Caterpillar+Eric+Carle&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "where-the-wild-things-are",
+
+        title: "Where the Wild Things Are",
+        author: "Maurice Sendak",
+
+        category: "kids",
+        subgenre: "picture-books",
+        genreLabel: "PICTURE BOOKS",
+
+        description:
+          "A young boy's imagination carries him to a mysterious island inhabited by wild creatures.",
+
+        image: "assets/images/wherethewildthingsare.webp",
+
+        link: "https://www.amazon.com/s?k=Where+the+Wild+Things+Are+Maurice+Sendak&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "goodnight-moon",
+
+        title: "Goodnight Moon",
+        author: "Margaret Wise Brown",
+
+        category: "kids",
+        subgenre: "picture-books",
+        genreLabel: "PICTURE BOOKS",
+
+        description:
+          "A gentle bedtime classic in which a little bunny says goodnight to the familiar objects around him.",
+
+        image: "assets/images/goodnightmoon.webp",
+
+        link: "https://www.amazon.com/s?k=Goodnight+Moon+Margaret+Wise+Brown&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-snowy-day",
+
+        title: "The Snowy Day",
+        author: "Ezra Jack Keats",
+
+        category: "kids",
+        subgenre: "picture-books",
+        genreLabel: "PICTURE BOOKS",
+
+        description:
+          "A young child discovers the simple wonders of a neighborhood transformed by fresh snow.",
+
+        image: "assets/images/thesnowyday.webp",
+
+        link: "https://www.amazon.com/s?k=The+Snowy+Day+Ezra+Jack+Keats&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-gruffalo",
+
+        title: "The Gruffalo",
+        author: "Julia Donaldson",
+
+        category: "kids",
+        subgenre: "picture-books",
+        genreLabel: "PICTURE BOOKS",
+
+        description:
+          "A clever mouse uses imagination and quick thinking to outsmart hungry animals in a forest.",
+
+        image: "assets/images/thegruffalo.webp",
+
+        link: "https://www.amazon.com/s?k=The+Gruffalo+Julia+Donaldson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         BEDTIME STORIES
+         ---------------------------------------- */
+
+
+      {
+        id: "guess-how-much-i-love-you",
+
+        title: "Guess How Much I Love You",
+        author: "Sam McBratney",
+
+        category: "kids",
+        subgenre: "bedtime-stories",
+        genreLabel: "BEDTIME STORIES",
+
+        description:
+          "A tender story about two hares trying to express just how much they love each other.",
+
+        image: "assets/images/guesshowmuchiloveyou.webp",
+
+        link: "https://www.amazon.com/s?k=Guess+How+Much+I+Love+You+Sam+McBratney&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-going-to-bed-book",
+
+        title: "The Going to Bed Book",
+        author: "Sandra Boynton",
+
+        category: "kids",
+        subgenre: "bedtime-stories",
+        genreLabel: "BEDTIME STORIES",
+
+        description:
+          "A playful group of animals follows a familiar bedtime routine aboard a little boat.",
+
+        image: "assets/images/thegoingtobedbook.webp",
+
+        link: "https://www.amazon.com/s?k=The+Going+to+Bed+Book+Sandra+Boynton&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "llama-llama-red-pajama",
+
+        title: "Llama Llama Red Pajama",
+        author: "Anna Dewdney",
+
+        category: "kids",
+        subgenre: "bedtime-stories",
+        genreLabel: "BEDTIME STORIES",
+
+        description:
+          "A young llama learns patience and reassurance while waiting for his mother at bedtime.",
+
+        image: "assets/images/llamallamaredpajama.webp",
+
+        link: "https://www.amazon.com/s?k=Llama+Llama+Red+Pajama+Anna+Dewdney&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "time-for-bed",
+
+        title: "Time for Bed",
+        author: "Mem Fox",
+
+        category: "kids",
+        subgenre: "bedtime-stories",
+        genreLabel: "BEDTIME STORIES",
+
+        description:
+          "A soothing bedtime book featuring animal parents gently settling their little ones to sleep.",
+
+        image: "assets/images/timeforbed.webp",
+
+        link: "https://www.amazon.com/s?k=Time+for+Bed+Mem+Fox&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "goodnight-goodnight-construction-site",
+
+        title: "Goodnight, Goodnight, Construction Site",
+        author: "Sherri Duskey Rinker",
+
+        category: "kids",
+        subgenre: "bedtime-stories",
+        genreLabel: "BEDTIME STORIES",
+
+        description:
+          "Hardworking construction trucks settle down for the night in a gentle rhyming bedtime story.",
+
+        image: "assets/images/goodnightgoodnightconstructionsite.webp",
+
+        link: "https://www.amazon.com/s?k=Goodnight%2C+Goodnight%2C+Construction+Site+Sherri+Duskey+Rinker&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         EARLY READERS
+         ---------------------------------------- */
+
+
+      {
+        id: "the-cat-in-the-hat",
+
+        title: "The Cat in the Hat",
+        author: "Dr. Seuss",
+
+        category: "kids",
+        subgenre: "early-readers",
+        genreLabel: "EARLY READERS",
+
+        description:
+          "A mischievous cat turns a rainy afternoon into an unforgettable adventure for two children.",
+
+        image: "assets/images/thecatinthehat.webp",
+
+        link: "https://www.amazon.com/s?k=The+Cat+in+the+Hat+Dr+Seuss&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "green-eggs-and-ham",
+
+        title: "Green Eggs and Ham",
+        author: "Dr. Seuss",
+
+        category: "kids",
+        subgenre: "early-readers",
+        genreLabel: "EARLY READERS",
+
+        description:
+          "A playful beginner book about trying something new, told through simple language and memorable rhymes.",
+
+        image: "assets/images/greeneggsandham.webp",
+
+        link: "https://www.amazon.com/s?k=Green+Eggs+and+Ham+Dr+Seuss&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "frog-and-toad-are-friends",
+
+        title: "Frog and Toad Are Friends",
+        author: "Arnold Lobel",
+
+        category: "kids",
+        subgenre: "early-readers",
+        genreLabel: "EARLY READERS",
+
+        description:
+          "Five gentle stories about friendship, kindness, and the everyday adventures of Frog and Toad.",
+
+        image: "assets/images/frogandtoadarefriends.webp",
+
+        link: "https://www.amazon.com/s?k=Frog+and+Toad+Are+Friends+Arnold+Lobel&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "little-bear",
+
+        title: "Little Bear",
+        author: "Else Holmelund Minarik",
+
+        category: "kids",
+        subgenre: "early-readers",
+        genreLabel: "EARLY READERS",
+
+        description:
+          "A collection of warm, simple stories about a young bear, his family, and his imagination.",
+
+        image: "assets/images/littlebear.webp",
+
+        link: "https://www.amazon.com/s?k=Little+Bear+Else+Holmelund+Minarik&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "biscuit",
+
+        title: "Biscuit",
+        author: "Alyssa Satin Capucilli",
+
+        category: "kids",
+        subgenre: "early-readers",
+        genreLabel: "EARLY READERS",
+
+        description:
+          "A lovable puppy finds plenty of reasons to delay bedtime in this simple story for beginning readers.",
+
+        image: "assets/images/biscuit.webp",
+
+        link: "https://www.amazon.com/s?k=Biscuit+Alyssa+Satin+Capucilli&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         CHAPTER BOOKS
+         ---------------------------------------- */
+
+
+      {
+        id: "charlotte-s-web",
+
+        title: "Charlotte's Web",
+        author: "E.B. White",
+
+        category: "kids",
+        subgenre: "chapter-books",
+        genreLabel: "CHAPTER BOOKS",
+
+        description:
+          "A heartwarming story of friendship between a young pig named Wilbur and a remarkable spider named Charlotte.",
+
+        image: "assets/images/charlottesweb.webp",
+
+        link: "https://www.amazon.com/s?k=Charlottes+Web+EB+White&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "matilda",
+
+        title: "Matilda",
+        author: "Roald Dahl",
+
+        category: "kids",
+        subgenre: "chapter-books",
+        genreLabel: "CHAPTER BOOKS",
+
+        description:
+          "A brilliant young girl discovers her extraordinary abilities while standing up to unfair adults.",
+
+        image: "assets/images/matilda.webp",
+
+        link: "https://www.amazon.com/s?k=Matilda+Roald+Dahl&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-magic-tree-house-dinosaurs-before-dark",
+
+        title: "Dinosaurs Before Dark",
+        author: "Mary Pope Osborne",
+
+        category: "kids",
+        subgenre: "chapter-books",
+        genreLabel: "CHAPTER BOOKS",
+
+        description:
+          "Jack and Annie discover a mysterious tree house that transports them to a prehistoric world.",
+
+        image: "assets/images/dinosaursbeforedark.webp",
+
+        link: "https://www.amazon.com/s?k=Dinosaurs+Before+Dark+Mary+Pope+Osborne&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-tale-of-despereaux",
+
+        title: "The Tale of Despereaux",
+        author: "Kate DiCamillo",
+
+        category: "kids",
+        subgenre: "chapter-books",
+        genreLabel: "CHAPTER BOOKS",
+
+        description:
+          "A brave little mouse embarks on a fairy-tale adventure involving a princess, a dungeon, and the power of forgiveness.",
+
+        image: "assets/images/thetaleofdespereaux.webp",
+
+        link: "https://www.amazon.com/s?k=The+Tale+of+Despereaux+Kate+DiCamillo&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-bfg",
+
+        title: "The BFG",
+        author: "Roald Dahl",
+
+        category: "kids",
+        subgenre: "chapter-books",
+        genreLabel: "CHAPTER BOOKS",
+
+        description:
+          "A young girl befriends a gentle giant and joins him on a magical mission to stop dangerous giants.",
+
+        image: "assets/images/thebfg.webp",
+
+        link: "https://www.amazon.com/s?k=The+BFG+Roald+Dahl&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         MIDDLE GRADE FANTASY
+         ---------------------------------------- */
+
+
+      {
+        id: "harry-potter-and-the-sorcerers-stone",
+
+        title: "Harry Potter and the Sorcerer's Stone",
+        author: "J.K. Rowling",
+
+        category: "kids",
+        subgenre: "middle-grade-fantasy",
+        genreLabel: "MIDDLE GRADE FANTASY",
+
+        description:
+          "A young boy discovers he is a wizard and begins an extraordinary adventure at Hogwarts School of Witchcraft and Wizardry.",
+
+        image: "assets/images/harrypotterandthesorcerersstone.webp",
+
+        link: "https://www.amazon.com/s?k=Harry+Potter+and+the+Sorcerers+Stone+JK+Rowling&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "percy-jackson-the-lightning-thief",
+
+        title: "The Lightning Thief",
+        author: "Rick Riordan",
+
+        category: "kids",
+        subgenre: "middle-grade-fantasy",
+        genreLabel: "MIDDLE GRADE FANTASY",
+
+        description:
+          "A twelve-year-old boy discovers his connection to Greek mythology and sets out on a dangerous quest.",
+
+        image: "assets/images/thelightningthief.webp",
+
+        link: "https://www.amazon.com/s?k=The+Lightning+Thief+Rick+Riordan&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-wild-robot",
+
+        title: "The Wild Robot",
+        author: "Peter Brown",
+
+        category: "kids",
+        subgenre: "middle-grade-fantasy",
+        genreLabel: "MIDDLE GRADE FANTASY",
+
+        description:
+          "A robot stranded on a remote island learns to survive and builds unexpected friendships with wild animals.",
+
+        image: "assets/images/thewildrobot.webp",
+
+        link: "https://www.amazon.com/s?k=The+Wild+Robot+Peter+Brown&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-girl-who-drank-the-moon",
+
+        title: "The Girl Who Drank the Moon",
+        author: "Kelly Barnhill",
+
+        category: "kids",
+        subgenre: "middle-grade-fantasy",
+        genreLabel: "MIDDLE GRADE FANTASY",
+
+        description:
+          "A young girl raised by a kind witch discovers the extraordinary magic within herself.",
+
+        image: "assets/images/thegirlwhodrankthemoon.webp",
+
+        link: "https://www.amazon.com/s?k=The+Girl+Who+Drank+the+Moon+Kelly+Barnhill&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-neverending-story",
+
+        title: "The Neverending Story",
+        author: "Michael Ende",
+
+        category: "kids",
+        subgenre: "middle-grade-fantasy",
+        genreLabel: "MIDDLE GRADE FANTASY",
+
+        description:
+          "A lonely boy discovers a mysterious book that draws him into a magical world threatened by darkness.",
+
+        image: "assets/images/theneverendingstory.webp",
+
+        link: "https://www.amazon.com/s?k=The+Neverending+Story+Michael+Ende&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         ANIMALS & NATURE
+         ---------------------------------------- */
+
+
+      {
+        id: "baby-animals-of-the-wild",
+        title: "Baby Animals of the Wild",
+        author: "",
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+        description: "An introduction to baby animals in the wild.",
+        image: "assets/images/babyanimalsofthewild.webp",
+        link: "https://www.amazon.com/dp/B0H3GV6R5D",
+        affiliate: false,
+        visible: true
+      },
+
+      {
+        id: "the-birdwatching-alphabet",
+        title: "The Birdwatching Alphabet",
+        author: "",
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+        description: "An alphabet book introducing young readers to birdwatching.",
+        image: "assets/images/thebirdwatchingalphabet.webp",
+        link: "https://www.amazon.com/dp/B0H9FJ9TZB",
+        affiliate: false,
+        visible: true
+      },
+
+      {
+        id: "the-velveteen-rabbit",
+
+        title: "The Velveteen Rabbit",
+        author: "Margery Williams",
+
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+
+        description:
+          "A beloved toy rabbit discovers what it means to become real through the love of a child.",
+
+        image: "assets/images/thevelveteenrabbit.webp",
+
+        link: "https://www.amazon.com/s?k=The+Velveteen+Rabbit+Margery+Williams&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "black-beauty",
+
+        title: "Black Beauty",
+        author: "Anna Sewell",
+
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+
+        description:
+          "A horse recounts his experiences with different owners in a moving story about kindness and animal welfare.",
+
+        image: "assets/images/blackbeauty.webp",
+
+        link: "https://www.amazon.com/s?k=Black+Beauty+Anna+Sewell&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-one-and-only-ivan",
+
+        title: "The One and Only Ivan",
+        author: "Katherine Applegate",
+
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+
+        description:
+          "A captive gorilla finds hope and purpose through friendship and his determination to protect another animal.",
+
+        image: "assets/images/theoneandonlyivan.webp",
+
+        link: "https://www.amazon.com/s?k=The+One+and+Only+Ivan+Katherine+Applegate&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "pax",
+
+        title: "Pax",
+        author: "Sara Pennypacker",
+
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+
+        description:
+          "A boy and his beloved fox struggle to find each other again after being separated by war.",
+
+        image: "assets/images/pax.webp",
+
+        link: "https://www.amazon.com/s?k=Pax+Sara+Pennypacker&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-secret-garden",
+
+        title: "The Secret Garden",
+        author: "Frances Hodgson Burnett",
+
+        category: "kids",
+        subgenre: "animals-nature",
+        genreLabel: "ANIMALS & NATURE",
+
+        description:
+          "A lonely girl discovers a hidden garden whose restoration transforms the lives of the children around her.",
+
+        image: "assets/images/thesecretgarden.webp",
+
+        link: "https://www.amazon.com/s?k=The+Secret+Garden+Frances+Hodgson+Burnett&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         FRIENDSHIP & FAMILY
+         ---------------------------------------- */
+
+
+      {
+        id: "wonder",
+
+        title: "Wonder",
+        author: "R.J. Palacio",
+
+        category: "kids",
+        subgenre: "friendship-family",
+        genreLabel: "FRIENDSHIP & FAMILY",
+
+        description:
+          "A boy entering school for the first time learns about friendship, acceptance, and the importance of kindness.",
+
+        image: "assets/images/wonder.webp",
+
+        link: "https://www.amazon.com/s?k=Wonder+RJ+Palacio&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "because-of-winn-dixie",
+
+        title: "Because of Winn-Dixie",
+        author: "Kate DiCamillo",
+
+        category: "kids",
+        subgenre: "friendship-family",
+        genreLabel: "FRIENDSHIP & FAMILY",
+
+        description:
+          "A young girl and her adopted dog bring together an unlikely group of friends in a small town.",
+
+        image: "assets/images/becauseofwinndixie.webp",
+
+        link: "https://www.amazon.com/s?k=Because+of+Winn+Dixie+Kate+DiCamillo&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "bridge-to-terabithia",
+
+        title: "Bridge to Terabithia",
+        author: "Katherine Paterson",
+
+        category: "kids",
+        subgenre: "friendship-family",
+        genreLabel: "FRIENDSHIP & FAMILY",
+
+        description:
+          "Two children create an imaginary kingdom and form a powerful friendship that changes their lives.",
+
+        image: "assets/images/bridgetoterabithia.webp",
+
+        link: "https://www.amazon.com/s?k=Bridge+to+Terabithia+Katherine+Paterson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-penderwicks",
+
+        title: "The Penderwicks",
+        author: "Jeanne Birdsall",
+
+        category: "kids",
+        subgenre: "friendship-family",
+        genreLabel: "FRIENDSHIP & FAMILY",
+
+        description:
+          "Four sisters spend a memorable summer discovering friendship, adventure, and the joys of family life.",
+
+        image: "assets/images/thependerwicks.webp",
+
+        link: "https://www.amazon.com/s?k=The+Penderwicks+Jeanne+Birdsall&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-hundred-dresses",
+
+        title: "The Hundred Dresses",
+        author: "Eleanor Estes",
+
+        category: "kids",
+        subgenre: "friendship-family",
+        genreLabel: "FRIENDSHIP & FAMILY",
+
+        description:
+          "A schoolgirl’s experience of bullying prompts her classmates to reflect on kindness, courage, and the consequences of silence.",
+
+        image: "assets/images/thehundreddresses.webp",
+
+        link: "https://www.amazon.com/s?k=The+Hundred+Dresses+Eleanor+Estes&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         EDUCATIONAL BOOKS
+         ---------------------------------------- */
+
+
+      {
+        id: "the-magic-school-bus-inside-the-human-body",
+
+        title: "The Magic School Bus Inside the Human Body",
+        author: "Joanna Cole",
+
+        category: "kids",
+        subgenre: "educational-books",
+        genreLabel: "EDUCATIONAL BOOKS",
+
+        description:
+          "Ms. Frizzle takes her students on an imaginative journey through the human body to explore how it works.",
+
+        image: "assets/images/themagicschoolbusinsidethehumanbody.webp",
+
+        link: "https://www.amazon.com/s?k=Magic+School+Bus+Inside+the+Human+Body+Joanna+Cole&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "national-geographic-kids-why",
+
+        title: "National Geographic Kids Why?",
+        author: "Crispin Boyer",
+
+        category: "kids",
+        subgenre: "educational-books",
+        genreLabel: "EDUCATIONAL BOOKS",
+
+        description:
+          "A lively question-and-answer book exploring science, animals, nature, and the world around us.",
+
+        image: "assets/images/nationalgeographickidswhy.webp",
+
+        link: "https://www.amazon.com/s?k=National+Geographic+Kids+Why+Crispin+Boyer&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-way-things-work-now",
+
+        title: "The Way Things Work Now",
+        author: "David Macaulay",
+
+        category: "kids",
+        subgenre: "educational-books",
+        genreLabel: "EDUCATIONAL BOOKS",
+
+        description:
+          "An illustrated explanation of machines, inventions, and everyday technologies designed to inspire curiosity.",
+
+        image: "assets/images/thewaythingsworknow.webp",
+
+        link: "https://www.amazon.com/s?k=The+Way+Things+Work+Now+David+Macaulay&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "a-childrens-history-of-the-world",
+
+        title: "A Child's History of the World",
+        author: "V.M. Hillyer",
+
+        category: "kids",
+        subgenre: "educational-books",
+        genreLabel: "EDUCATIONAL BOOKS",
+
+        description:
+          "An accessible introduction to world history, ancient civilizations, and important historical events.",
+
+        image: "assets/images/achildshistoryoftheworld.webp",
+
+        link: "https://www.amazon.com/s?k=A+Childs+History+of+the+World+VM+Hillyer&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-usborne-science-encyclopedia",
+
+        title: "The Usborne Science Encyclopedia",
+        author: "Usborne",
+
+        category: "kids",
+        subgenre: "educational-books",
+        genreLabel: "EDUCATIONAL BOOKS",
+
+        description:
+          "An illustrated introduction to scientific concepts covering physics, chemistry, biology, and technology.",
+
+        image: "assets/images/theusbornescienceencyclopedia.webp",
+
+        link: "https://www.amazon.com/s?k=Usborne+Science+Encyclopedia&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         FAIRY TALES & FOLKLORE
+         ---------------------------------------- */
+
+
+      {
+        id: "grimms-fairy-tales",
+
+        title: "Grimm's Fairy Tales",
+        author: "Brothers Grimm",
+
+        category: "kids",
+        subgenre: "fairy-tales-folklore",
+        genreLabel: "FAIRY TALES & FOLKLORE",
+
+        description:
+          "A classic collection of traditional fairy tales featuring enchanted forests, magical creatures, and unforgettable characters.",
+
+        image: "assets/images/grimmsfairytales.webp",
+
+        link: "https://www.amazon.com/s?k=Grimms+Fairy+Tales+Brothers+Grimm&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "hans-christian-andersen-fairy-tales",
+
+        title: "Hans Christian Andersen's Fairy Tales",
+        author: "Hans Christian Andersen",
+
+        category: "kids",
+        subgenre: "fairy-tales-folklore",
+        genreLabel: "FAIRY TALES & FOLKLORE",
+
+        description:
+          "A collection of timeless tales about kindness, sacrifice, wonder, and the extraordinary hidden within ordinary life.",
+
+        image: "assets/images/hanschristianandersensfairytales.webp",
+
+        link: "https://www.amazon.com/s?k=Hans+Christian+Andersen+Fairy+Tales&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "aesops-fables",
+
+        title: "Aesop's Fables",
+        author: "Aesop",
+
+        category: "kids",
+        subgenre: "fairy-tales-folklore",
+        genreLabel: "FAIRY TALES & FOLKLORE",
+
+        description:
+          "A collection of short traditional stories that use animal characters to explore wisdom, choices, and moral lessons.",
+
+        image: "assets/images/aesopsfables.webp",
+
+        link: "https://www.amazon.com/s?k=Aesops+Fables&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "japanese-fairy-tales",
+
+        title: "Japanese Fairy Tales",
+        author: "Yei Theodora Ozaki",
+
+        category: "kids",
+        subgenre: "fairy-tales-folklore",
+        genreLabel: "FAIRY TALES & FOLKLORE",
+
+        description:
+          "A collection of traditional Japanese stories featuring magical creatures, brave heroes, and timeless lessons.",
+
+        image: "assets/images/japanesefairytales.webp",
+
+        link: "https://www.amazon.com/s?k=Japanese+Fairy+Tales+Yei+Theodora+Ozaki&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-blue-fairy-book",
+
+        title: "The Blue Fairy Book",
+        author: "Andrew Lang",
+
+        category: "kids",
+        subgenre: "fairy-tales-folklore",
+        genreLabel: "FAIRY TALES & FOLKLORE",
+
+        description:
+          "A treasured anthology of fairy tales gathered from different storytelling traditions around the world.",
+
+        image: "assets/images/thebluefairybook.webp",
+
+        link: "https://www.amazon.com/s?k=The+Blue+Fairy+Book+Andrew+Lang&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         POETRY & RHYMES
+         ---------------------------------------- */
+
+
+      {
+        id: "where-the-sidewalk-ends",
+
+        title: "Where the Sidewalk Ends",
+        author: "Shel Silverstein",
+
+        category: "kids",
+        subgenre: "poetry-rhymes",
+        genreLabel: "POETRY & RHYMES",
+
+        description:
+          "A playful collection of imaginative poems filled with humor, surprising characters, and whimsical illustrations.",
+
+        image: "assets/images/wherethesidewalkends.webp",
+
+        link: "https://www.amazon.com/s?k=Where+the+Sidewalk+Ends+Shel+Silverstein&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "a-light-in-the-attic",
+
+        title: "A Light in the Attic",
+        author: "Shel Silverstein",
+
+        category: "kids",
+        subgenre: "poetry-rhymes",
+        genreLabel: "POETRY & RHYMES",
+
+        description:
+          "A delightful collection of humorous poems celebrating creativity, curiosity, and the unexpected.",
+
+        image: "assets/images/alightintheattic.webp",
+
+        link: "https://www.amazon.com/s?k=A+Light+in+the+Attic+Shel+Silverstein&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "now-we-are-six",
+
+        title: "Now We Are Six",
+        author: "A.A. Milne",
+
+        category: "kids",
+        subgenre: "poetry-rhymes",
+        genreLabel: "POETRY & RHYMES",
+
+        description:
+          "A charming collection of childhood poems capturing imagination, playfulness, and the little moments of growing up.",
+
+        image: "assets/images/nowwearesix.webp",
+
+        link: "https://www.amazon.com/s?k=Now+We+Are+Six+AA+Milne&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "a-childs-garden-of-verses",
+
+        title: "A Child's Garden of Verses",
+        author: "Robert Louis Stevenson",
+
+        category: "kids",
+        subgenre: "poetry-rhymes",
+        genreLabel: "POETRY & RHYMES",
+
+        description:
+          "A classic collection of poems exploring the everyday adventures, dreams, and imagination of childhood.",
+
+        image: "assets/images/achildsgardenofverses.webp",
+
+        link: "https://www.amazon.com/s?k=A+Childs+Garden+of+Verses+Robert+Louis+Stevenson&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "revolting-rhymes",
+
+        title: "Revolting Rhymes",
+        author: "Roald Dahl",
+
+        category: "kids",
+        subgenre: "poetry-rhymes",
+        genreLabel: "POETRY & RHYMES",
+
+        description:
+          "A humorous collection of familiar fairy tales retold with mischievous twists and unexpected endings.",
+
+        image: "assets/images/revoltingrhymes.webp",
+
+        link: "https://www.amazon.com/s?k=Revolting+Rhymes+Roald+Dahl&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+
+
+      /* ========================================
+         ACTIVITY BOOKS
+         ======================================== */
+
+
+
+      /* ----------------------------------------
+         COLORING BOOKS
+         ---------------------------------------- */
+
+
+      {
+        id: "trading-card-coloring-book",
+        title: "Trading Card Coloring Book",
+        author: "",
+        category: "activity",
+        subgenre: "coloring-books",
+        genreLabel: "COLORING BOOKS",
+        description: "A coloring book inspired by trading cards.",
+        image: "assets/images/tradingcardcoloringbook.webp",
+        link: "https://www.amazon.com/dp/B0HP8RMHXZ",
+        affiliate: false,
+        visible: true
+      },
+
+      {
+        id: "secret-garden-coloring-book",
+
+        title: "Secret Garden",
+        author: "Johanna Basford",
+
+        category: "activity",
+        subgenre: "coloring-books",
+        genreLabel: "COLORING BOOKS",
+
+        description:
+          "An intricate coloring book filled with botanical illustrations, hidden details, and imaginative garden scenes.",
+
+        image: "assets/images/secretgarden.webp",
+
+        link: "https://www.amazon.com/s?k=Secret+Garden+Johanna+Basford&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "cozy-friends",
+
+        title: "Cozy Friends",
+        author: "Coco Wyo",
+
+        category: "activity",
+        subgenre: "coloring-books",
+        genreLabel: "COLORING BOOKS",
+
+        description: "Cute animal friends and cozy everyday scenes to color.",
+
+        image: "assets/images/cozyfriends.webp",
+
+        link: "https://www.amazon.com/s?k=Cozy+Friends+Coco+Wyo&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "little-corner",
+
+        title: "Little Corner",
+        author: "Coco Wyo",
+
+        category: "activity",
+        subgenre: "coloring-books",
+        genreLabel: "COLORING BOOKS",
+
+        description: "Relaxing coloring pages featuring inviting little spaces and everyday comforts.",
+
+        image: "assets/images/littlecorner.webp",
+
+        link: "https://www.amazon.com/s?k=Little+Corner+Coco+Wyo&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "worlds-of-wonder-coloring-book",
+
+        title: "Worlds of Wonder",
+        author: "Johanna Basford",
+
+        category: "activity",
+        subgenre: "coloring-books",
+        genreLabel: "COLORING BOOKS",
+
+        description:
+          "A collection of imaginative coloring illustrations featuring enchanted landscapes, whimsical buildings, and magical worlds.",
+
+        image: "assets/images/worldsofwonder.webp",
+
+        link: "https://www.amazon.com/s?k=Worlds+of+Wonder+Johanna+Basford&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "girl-moments",
+
+        title: "Girl Moments",
+        author: "Coco Wyo",
+
+        category: "activity",
+        subgenre: "coloring-books",
+        genreLabel: "COLORING BOOKS",
+
+        description: "Cozy everyday moments illustrated for relaxed coloring.",
+
+        image: "assets/images/girlmoments.webp",
+
+        link: "https://www.amazon.com/s?k=Girl+Moments+Coco+Wyo&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         WORD SEARCH
+         ---------------------------------------- */
+
+
+      {
+        id: "brain-games-word-search",
+
+        title: "Brain Games — Word Search",
+        author: "Publications International Ltd.",
+
+        category: "activity",
+        subgenre: "word-search",
+        genreLabel: "WORD SEARCH",
+
+        description:
+          "A collection of entertaining word search puzzles designed to challenge vocabulary, concentration, and pattern recognition.",
+
+        image: "assets/images/braingameswordsearch.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Games+Word+Search+Publications+International&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-everything-giant-book-of-word-searches",
+
+        title: "The Everything Giant Book of Word Searches",
+        author: "Charles Timmerman",
+
+        category: "activity",
+        subgenre: "word-search",
+        genreLabel: "WORD SEARCH",
+
+        description:
+          "A large collection of themed word search puzzles offering hours of relaxing and engaging entertainment.",
+
+        image: "assets/images/theeverythinggiantbookofwordsearches.webp",
+
+        link: "https://www.amazon.com/s?k=Everything+Giant+Book+of+Word+Searches+Charles+Timmerman&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "large-print-word-search-puzzles",
+
+        title: "Large Print Word Search Puzzles",
+        author: "Charles Timmerman",
+
+        category: "activity",
+        subgenre: "word-search",
+        genreLabel: "WORD SEARCH",
+
+        description:
+          "Easy-to-read word search puzzles with larger lettering for comfortable and enjoyable solving.",
+
+        image: "assets/images/largeprintwordsearchpuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=Large+Print+Word+Search+Puzzles+Charles+Timmerman&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "merriam-webster-word-search",
+
+        title: "Merriam-Webster Word Search",
+        author: "Merriam-Webster",
+
+        category: "activity",
+        subgenre: "word-search",
+        genreLabel: "WORD SEARCH",
+
+        description:
+          "Word search challenges that combine vocabulary exploration with the enjoyment of classic word puzzles.",
+
+        image: "assets/images/merriamwebsterwordsearch.webp",
+
+        link: "https://www.amazon.com/s?k=Merriam+Webster+Word+Search&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "brain-games-large-print-word-search",
+
+        title: "Brain Games — Large Print Word Search",
+        author: "Publications International Ltd.",
+
+        category: "activity",
+        subgenre: "word-search",
+        genreLabel: "WORD SEARCH",
+
+        description:
+          "A collection of large-print word searches featuring varied themes and accessible puzzle layouts.",
+
+        image: "assets/images/braingameslargeprintwordsearch.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Games+Large+Print+Word+Search&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         CROSSWORD PUZZLES
+         ---------------------------------------- */
+
+
+      {
+        id: "new-york-times-crossword-puzzles",
+
+        title: "The New York Times Crossword Puzzles",
+        author: "The New York Times",
+
+        category: "activity",
+        subgenre: "crossword-puzzles",
+        genreLabel: "CROSSWORD PUZZLES",
+
+        description:
+          "A collection of classic crossword puzzles designed to test vocabulary, general knowledge, and problem-solving skills.",
+
+        image: "assets/images/thenewyorktimescrosswordpuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=New+York+Times+Crossword+Puzzles&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "new-york-times-easy-crossword-puzzles",
+
+        title: "The New York Times Easy Crossword Puzzles",
+        author: "The New York Times",
+
+        category: "activity",
+        subgenre: "crossword-puzzles",
+        genreLabel: "CROSSWORD PUZZLES",
+
+        description:
+          "An approachable collection of crossword puzzles for beginners and casual solvers.",
+
+        image: "assets/images/thenewyorktimeseasycrosswordpuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=New+York+Times+Easy+Crossword+Puzzles&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "new-york-times-hard-crossword-puzzles",
+
+        title: "The New York Times Hard Crossword Puzzles",
+        author: "The New York Times",
+
+        category: "activity",
+        subgenre: "crossword-puzzles",
+        genreLabel: "CROSSWORD PUZZLES",
+
+        description:
+          "A challenging collection of crossword puzzles for experienced solvers who enjoy difficult clues and clever wordplay.",
+
+        image: "assets/images/thenewyorktimeshardcrosswordpuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=New+York+Times+Hard+Crossword+Puzzles&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "usa-today-crossword-puzzles",
+
+        title: "USA TODAY Crossword Puzzles",
+        author: "USA TODAY",
+
+        category: "activity",
+        subgenre: "crossword-puzzles",
+        genreLabel: "CROSSWORD PUZZLES",
+
+        description:
+          "A collection of entertaining crosswords featuring a mix of contemporary topics and classic vocabulary challenges.",
+
+        image: "assets/images/usatodaycrosswordpuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=USA+TODAY+Crossword+Puzzles&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "brain-games-crosswords",
+
+        title: "Brain Games — Crosswords",
+        author: "Publications International Ltd.",
+
+        category: "activity",
+        subgenre: "crossword-puzzles",
+        genreLabel: "CROSSWORD PUZZLES",
+
+        description:
+          "A variety of crossword puzzles designed to entertain while encouraging memory, vocabulary, and concentration.",
+
+        image: "assets/images/braingamescrosswords.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Games+Crosswords+Publications+International&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         SUDOKU
+         ---------------------------------------- */
+
+
+      {
+        id: "brain-games-sudoku",
+
+        title: "Brain Games — Sudoku",
+        author: "Publications International Ltd.",
+
+        category: "activity",
+        subgenre: "sudoku",
+        genreLabel: "SUDOKU",
+
+        description:
+          "A collection of number-placement puzzles designed to strengthen logical thinking and concentration.",
+
+        image: "assets/images/braingamessudoku.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Games+Sudoku+Publications+International&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-times-sudoku-book-1",
+
+        title: "The Times Sudoku Book 1",
+        author: "The Times Mind Games",
+
+        category: "activity",
+        subgenre: "sudoku",
+        genreLabel: "SUDOKU",
+
+        description:
+          "A collection of classic Sudoku puzzles with a range of difficulty levels for number puzzle enthusiasts.",
+
+        image: "assets/images/thetimessudokubook1.webp",
+
+        link: "https://www.amazon.com/s?k=The+Times+Sudoku+Book+1&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "will-shortz-presents-the-huge-book-of-sudoku",
+
+        title: "Will Shortz Presents The Huge Book of Sudoku",
+        author: "Will Shortz",
+
+        category: "activity",
+        subgenre: "sudoku",
+        genreLabel: "SUDOKU",
+
+        description:
+          "A substantial collection of Sudoku challenges for players who enjoy logical puzzles and number patterns.",
+
+        image: "assets/images/willshortzpresentsthehugebookofsudoku.webp",
+
+        link: "https://www.amazon.com/s?k=Will+Shortz+Huge+Book+of+Sudoku&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "large-print-sudoku",
+
+        title: "Large Print Sudoku",
+        author: "Brain Games",
+
+        category: "activity",
+        subgenre: "sudoku",
+        genreLabel: "SUDOKU",
+
+        description:
+          "Easy-to-read Sudoku puzzles featuring spacious grids and accessible layouts.",
+
+        image: "assets/images/largeprintsudoku.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Games+Large+Print+Sudoku&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-master-theorem",
+
+        title: "The Master Theorem",
+        author: "M",
+
+        category: "activity",
+        subgenre: "sudoku",
+        genreLabel: "SUDOKU",
+
+        description:
+          "A collection of intricate puzzles and visual challenges that reward careful observation and creative problem-solving.",
+
+        image: "assets/images/themastertheorem.webp",
+
+        link: "https://www.amazon.com/s?k=The+Master+Theorem+M&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         MAZES & LABYRINTHS
+         ---------------------------------------- */
+
+
+      {
+        id: "amazing-mazes",
+
+        title: "Amazing Mazes",
+        author: "Kumon Publishing",
+
+        category: "activity",
+        subgenre: "mazes-labyrinths",
+        genreLabel: "MAZES & LABYRINTHS",
+
+        description:
+          "An engaging collection of maze activities designed to develop concentration, coordination, and problem-solving skills.",
+
+        image: "assets/images/amazingmazes.webp",
+
+        link: "https://www.amazon.com/s?k=Kumon+Amazing+Mazes&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "my-book-of-mazes",
+
+        title: "My Book of Mazes",
+        author: "Kumon Publishing",
+
+        category: "activity",
+        subgenre: "mazes-labyrinths",
+        genreLabel: "MAZES & LABYRINTHS",
+
+        description:
+          "A beginner-friendly maze activity book that helps children develop pencil control and spatial reasoning.",
+
+        image: "assets/images/mybookofmazes.webp",
+
+        link: "https://www.amazon.com/s?k=Kumon+My+Book+of+Mazes&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-great-maze-book",
+
+        title: "The Great Maze Book",
+        author: "Dover Publications",
+
+        category: "activity",
+        subgenre: "mazes-labyrinths",
+        genreLabel: "MAZES & LABYRINTHS",
+
+        description:
+          "A collection of imaginative maze challenges with winding paths, clever obstacles, and engaging designs.",
+
+        image: "assets/images/thegreatmazebook.webp",
+
+        link: "https://www.amazon.com/s?k=Dover+Great+Maze+Book&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "super-challenging-mazes",
+
+        title: "Super Challenging Mazes",
+        author: "Dover Publications",
+
+        category: "activity",
+        subgenre: "mazes-labyrinths",
+        genreLabel: "MAZES & LABYRINTHS",
+
+        description:
+          "A collection of intricate mazes for readers who enjoy challenging routes and complex visual puzzles.",
+
+        image: "assets/images/superchallengingmazes.webp",
+
+        link: "https://www.amazon.com/s?k=Dover+Super+Challenging+Mazes&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "mind-bending-mazes",
+
+        title: "Mind-Bending Mazes",
+        author: "Dover Publications",
+
+        category: "activity",
+        subgenre: "mazes-labyrinths",
+        genreLabel: "MAZES & LABYRINTHS",
+
+        description:
+          "A collection of creative maze puzzles designed to challenge observation, patience, and spatial thinking.",
+
+        image: "assets/images/mindbendingmazes.webp",
+
+        link: "https://www.amazon.com/s?k=Dover+Mind+Bending+Mazes&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         LOGIC & BRAIN TEASERS
+         ---------------------------------------- */
+
+
+      {
+        id: "the-ultimate-brain-health-puzzle-book-for-adults",
+
+        title: "The Ultimate Brain Health Puzzle Book for Adults",
+        author: "Phil Fraas",
+
+        category: "activity",
+        subgenre: "logic-brain-teasers",
+        genreLabel: "LOGIC & BRAIN TEASERS",
+
+        description: "A collection of puzzles and brain exercises for adults.",
+
+        image: "assets/images/theultimatebrainhealthpuzzlebookforadults.webp",
+
+        link: "https://www.amazon.com/s?k=The+Ultimate+Brain+Health+Puzzle+Book+for+Adults+Phil+Fraas&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-godelian-puzzle-book",
+
+        title: "The Gödelian Puzzle Book",
+        author: "Raymond Smullyan",
+
+        category: "activity",
+        subgenre: "logic-brain-teasers",
+        genreLabel: "LOGIC & BRAIN TEASERS",
+
+        description:
+          "A thought-provoking collection of logical puzzles exploring reasoning, paradoxes, and mathematical ideas.",
+
+        image: "assets/images/thegodelianpuzzlebook.webp",
+
+        link: "https://www.amazon.com/s?k=The+Godelian+Puzzle+Book+Raymond+Smullyan&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-lady-or-the-tiger",
+
+        title: "The Lady or the Tiger?",
+        author: "Raymond Smullyan",
+
+        category: "activity",
+        subgenre: "logic-brain-teasers",
+        genreLabel: "LOGIC & BRAIN TEASERS",
+
+        description:
+          "A collection of entertaining logic puzzles involving truth, deception, and surprising deductions.",
+
+        image: "assets/images/theladyorthetiger.webp",
+
+        link: "https://www.amazon.com/s?k=The+Lady+or+the+Tiger+Raymond+Smullyan&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "my-best-mathematical-and-logic-puzzles",
+
+        title: "My Best Mathematical and Logic Puzzles",
+        author: "Martin Gardner",
+
+        category: "activity",
+        subgenre: "logic-brain-teasers",
+        genreLabel: "LOGIC & BRAIN TEASERS",
+
+        description:
+          "A selection of clever mathematical and logical challenges that encourage creative problem-solving.",
+
+        image: "assets/images/mybestmathematicalandlogicpuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=My+Best+Mathematical+and+Logic+Puzzles+Martin+Gardner&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "brain-games-puzzles",
+
+        title: "Brain Games — Puzzles",
+        author: "Publications International Ltd.",
+
+        category: "activity",
+        subgenre: "logic-brain-teasers",
+        genreLabel: "LOGIC & BRAIN TEASERS",
+
+        description:
+          "A varied collection of brain teasers and puzzles designed to exercise memory, logic, and attention.",
+
+        image: "assets/images/braingamespuzzles.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Games+Puzzles+Publications+International&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         DRAWING & CREATIVE ACTIVITIES
+         ---------------------------------------- */
+
+
+      {
+        id: "daily-reflection-journal",
+        title: "Daily Reflection Journal",
+        author: "",
+        category: "activity",
+        subgenre: "drawing-creative",
+        genreLabel: "DRAWING & CREATIVE",
+        description: "A journal for daily reflection.",
+        image: "assets/images/dailyreflectionjournal.webp",
+        link: "https://www.amazon.com/dp/B0HSK9B6W9",
+        affiliate: false,
+        visible: true
+      },
+
+      {
+        id: "642-things-to-draw",
+
+        title: "642 Things to Draw",
+        author: "Chronicle Books",
+
+        category: "activity",
+        subgenre: "drawing-creative",
+        genreLabel: "DRAWING & CREATIVE ACTIVITIES",
+
+        description:
+          "A creative sketchbook filled with hundreds of drawing prompts to encourage imagination and artistic exploration.",
+
+        image: "assets/images/642thingstodraw.webp",
+
+        link: "https://www.amazon.com/s?k=642+Things+to+Draw+Chronicle+Books&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "wreck-this-journal",
+
+        title: "Wreck This Journal",
+        author: "Keri Smith",
+
+        category: "activity",
+        subgenre: "drawing-creative",
+        genreLabel: "DRAWING & CREATIVE ACTIVITIES",
+
+        description:
+          "An unconventional creative journal that encourages experimentation, playful destruction, and artistic freedom.",
+
+        image: "assets/images/wreckthisjournal.webp",
+
+        link: "https://www.amazon.com/s?k=Wreck+This+Journal+Keri+Smith&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-reverse-coloring-book",
+
+        title: "The Reverse Coloring Book",
+        author: "Kendra Norton",
+
+        category: "activity",
+        subgenre: "drawing-creative",
+        genreLabel: "DRAWING & CREATIVE ACTIVITIES",
+
+        description: "Add your own lines and shapes to pages of watercolor artwork.",
+
+        image: "assets/images/thereversecoloringbook.webp",
+
+        link: "https://www.amazon.com/s?k=The+Reverse+Coloring+Book+Kendra+Norton&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "the-artists-way-workbook",
+
+        title: "The Artist's Way Workbook",
+        author: "Julia Cameron",
+
+        category: "activity",
+        subgenre: "drawing-creative",
+        genreLabel: "DRAWING & CREATIVE ACTIVITIES",
+
+        description:
+          "A guided workbook featuring exercises and reflections designed to support creativity and artistic confidence.",
+
+        image: "assets/images/theartistswayworkbook.webp",
+
+        link: "https://www.amazon.com/s?k=The+Artists+Way+Workbook+Julia+Cameron&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "how-to-draw-cute-stuff",
+
+        title: "How to Draw Cute Stuff",
+        author: "Angela Nguyen",
+
+        category: "activity",
+        subgenre: "drawing-creative",
+        genreLabel: "DRAWING & CREATIVE ACTIVITIES",
+
+        description: "Step-by-step drawing ideas for cute characters and objects.",
+
+        image: "assets/images/howtodrawcutestuff.webp",
+
+        link: "https://www.amazon.com/s?k=How+to+Draw+Cute+Stuff+Angela+Nguyen&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+      /* ----------------------------------------
+         KIDS' ACTIVITY WORKBOOKS
+         ---------------------------------------- */
+
+
+      {
+        id: "what-does-the-seagull-say",
+        title: "What Does the Seagull Say?",
+        author: "",
+        category: "activity",
+        subgenre: "kids-workbooks",
+        genreLabel: "KIDS' ACTIVITY WORKBOOKS",
+        description: "A children’s book about seagulls.",
+        image: "assets/images/whatdoestheseagullsay.webp",
+        link: "https://www.amazon.com/dp/B0H2YF6GFM",
+        affiliate: false,
+        visible: true
+      },
+
+      {
+        id: "big-preschool-workbook",
+
+        title: "Big Preschool Workbook",
+        author: "School Zone",
+
+        category: "activity",
+        subgenre: "kids-workbooks",
+        genreLabel: "KIDS' ACTIVITY WORKBOOKS",
+
+        description:
+          "A colorful preschool workbook featuring early learning activities for letters, numbers, shapes, and basic skills.",
+
+        image: "assets/images/bigpreschoolworkbook.webp",
+
+        link: "https://www.amazon.com/s?k=Big+Preschool+Workbook+School+Zone&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "big-kindergarten-workbook",
+
+        title: "Big Kindergarten Workbook",
+        author: "School Zone",
+
+        category: "activity",
+        subgenre: "kids-workbooks",
+        genreLabel: "KIDS' ACTIVITY WORKBOOKS",
+
+        description:
+          "A collection of kindergarten activities covering early reading, writing, mathematics, and problem-solving.",
+
+        image: "assets/images/bigkindergartenworkbook.webp",
+
+        link: "https://www.amazon.com/s?k=Big+Kindergarten+Workbook+School+Zone&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "my-book-of-numbers-1-30",
+
+        title: "My Book of Numbers 1–30",
+        author: "Kumon Publishing",
+
+        category: "activity",
+        subgenre: "kids-workbooks",
+        genreLabel: "KIDS' ACTIVITY WORKBOOKS",
+
+        description:
+          "An early learning workbook that introduces number recognition, counting, and writing through structured exercises.",
+
+        image: "assets/images/mybookofnumbers130.webp",
+
+        link: "https://www.amazon.com/s?k=Kumon+My+Book+of+Numbers+1+30&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "my-first-learn-to-write-workbook",
+
+        title: "My First Learn-to-Write Workbook",
+        author: "Crystal Radke",
+
+        category: "activity",
+        subgenre: "kids-workbooks",
+        genreLabel: "KIDS' ACTIVITY WORKBOOKS",
+
+        description:
+          "A beginner handwriting workbook with tracing activities for letters, numbers, and early writing skills.",
+
+        image: "assets/images/myfirstlearntowriteworkbook.webp",
+
+        link: "https://www.amazon.com/s?k=My+First+Learn+to+Write+Workbook+Crystal+Radke&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+      {
+        id: "brain-quest-workbook-kindergarten",
+
+        title: "Brain Quest Workbook: Kindergarten",
+        author: "Lisa Trumbauer",
+
+        category: "activity",
+        subgenre: "kids-workbooks",
+        genreLabel: "KIDS' ACTIVITY WORKBOOKS",
+
+        description:
+          "A comprehensive kindergarten workbook featuring engaging activities in reading, writing, math, and other foundational subjects.",
+
+        image: "assets/images/brainquestworkbookkindergarten.webp",
+
+        link: "https://www.amazon.com/s?k=Brain+Quest+Workbook+Kindergarten+Lisa+Trumbauer&tag=pandapages-20",
+
+        affiliate: true,
+        visible: true
+      },
+
+
+
+
+    ]; // END OF BOOK COLLECTION
+
+
+
+    /* ==========================================
+       07 — CATEGORY & SUBGENRE SETTINGS
+       ========================================== */
+
+    const categorySettings = {
+
+      fiction: {
+        label: "FICTION",
+
+        subgenres: [
+          ["literary-fiction", "Literary Fiction"],
+          ["fantasy", "Fantasy"],
+          ["science-fiction", "Science Fiction"],
+          ["thriller", "Thriller"],
+          ["mystery", "Mystery"],
+          ["romance", "Romance"],
+          ["historical-fiction", "Historical Fiction"],
+          ["horror", "Horror"],
+          ["adventure", "Adventure"]
+        ]
+      },
+
+      "non-fiction": {
+        label: "NON-FICTION",
+
+        subgenres: [
+          ["biography-memoir", "Biography & Memoir"],
+          ["history", "History"],
+          ["philosophy", "Philosophy"],
+          ["psychology", "Psychology"],
+          ["personal-development", "Personal Development"],
+          ["business-entrepreneurship", "Business & Entrepreneurship"],
+          ["finance-economics", "Finance & Economics"],
+          ["science-nature", "Science & Nature"],
+          ["health-wellness", "Health & Wellness"],
+          ["politics-society", "Politics & Society"],
+          ["spirituality-religion", "Spirituality & Religion"],
+          ["true-crime", "True Crime"]
+        ]
+      },
+
+      kids: {
+        label: "KIDS' BOOKS",
+
+        subgenres: [
+          ["picture-books", "Picture Books"],
+          ["bedtime-stories", "Bedtime Stories"],
+          ["early-readers", "Early Readers"],
+          ["chapter-books", "Chapter Books"],
+          ["middle-grade-fantasy", "Middle Grade Fantasy"],
+          ["animals-nature", "Animals & Nature"],
+          ["friendship-family", "Friendship & Family"],
+          ["educational-books", "Educational Books"],
+          ["fairy-tales-folklore", "Fairy Tales & Folklore"],
+          ["poetry-rhymes", "Poetry & Rhymes"]
+        ]
+      },
+
+      activity: {
+        label: "ACTIVITY BOOKS",
+
+        subgenres: [
+          ["coloring-books", "Coloring Books"],
+          ["word-search", "Word Search"],
+          ["crossword-puzzles", "Crossword Puzzles"],
+          ["sudoku", "Sudoku"],
+          ["mazes-labyrinths", "Mazes & Labyrinths"],
+          ["logic-brain-teasers", "Logic & Brain Teasers"],
+          ["drawing-creative", "Drawing & Creative Activities"],
+          ["kids-workbooks", "Kids' Activity Workbooks"]
+        ]
+      }
+
+    };
+
+
+
+    /* ==========================================
+       08 — COLLECTION STATE
+       ========================================== */
+
+    let activeCategory = null;
+
+    let activeSubgenre = null;
+
+    let visibleBookCount = BOOKS_PER_PAGE;
+
+
+
+    /* ==========================================
+       09 — HTML ELEMENTS
+       ========================================== */
+
+    const bookGrid = document.getElementById("book-grid");
+
+    const bookCount = document.getElementById("book-count");
+
+    const collectionLabel = document.getElementById(
+      "collection-label"
+    );
+
+    const emptyMessage = document.getElementById(
+      "empty-message"
+    );
+
+    const loadMoreButton = document.getElementById(
+      "load-more"
+    );
+
+    const categoryButtons = document.querySelectorAll(
+      ".main-category"
+    );
+
+    const subcategoryArea = document.getElementById(
+      "subcategory-area"
+    );
+
+    const subcategoryLabel = document.getElementById(
+      "subcategory-label"
+    );
+
+    const subcategoryList = document.getElementById(
+      "subcategory-list"
+    );
+
+    const clearFilterButton = document.getElementById(
+      "clear-filter"
+    );
+
+
+
+    /* ==========================================
+       10 — SAFE HTML TEXT
+       ========================================== */
+
+    function escapeHTML(value) {
+
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    }
+
+
+
+    /* ==========================================
+       11 — GET FILTERED BOOKS
+       ========================================== */
+
+    function getFilteredBooks() {
+
+      return books.filter((book) => {
+
+        // Hide books marked as invisible.
+
+        if (book.visible === false) {
+          return false;
+        }
+
+
+        // Filter by main category.
+
+        if (
+          activeCategory &&
+          book.category !== activeCategory
+        ) {
+          return false;
+        }
+
+
+        // Filter by subgenre.
+
+        if (
+          activeSubgenre &&
+          book.subgenre !== activeSubgenre
+        ) {
+          return false;
+        }
+
+
+        return true;
+
+      });
+
+    }
+
+
+
+    /* ==========================================
+       12 — CREATE A BOOK CARD
+       ========================================== */
+
+    // Original typographic placeholder, not publisher cover artwork.
+    function activityFallback(book) {
+      const colors = {"coloring-books":"#80667d", "word-search":"#426d72", "crossword-puzzles":"#526785", "sudoku":"#8b684e", "mazes-labyrinths":"#53755d", "logic-brain-teasers":"#685b80", "drawing-creative":"#986d64", "kids-workbooks":"#547b85"};
+      const lines = [];
+      for (const word of book.title.split(/\s+/)) {
+        if (lines.length && (lines[lines.length-1]+" "+word).length <= 21) lines[lines.length-1] += " "+word;
+        else lines.push(word);
+      }
+      const text = lines.map((line,i)=>`<text x="150" y="${135+i*27}" text-anchor="middle" font-size="20" fill="#fff" font-family="Georgia,serif">${escapeHTML(line)}</text>`).join("");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="425" viewBox="0 0 300 425"><rect width="300" height="425" fill="${colors[book.subgenre] || '#66635d'}"/><rect x="15" y="15" width="270" height="395" rx="3" fill="none" stroke="#fff" opacity=".45"/><text x="150" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#fff">${escapeHTML(book.genreLabel)}</text>${text}<text x="150" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fff">COVER UNAVAILABLE</text></svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+    function handleCoverError(img) {
+      const book = books.find(b => b.id === img.dataset.bookId);
+      img.onerror = null;
+      img.src = book && book.category === "activity" ? activityFallback(book) : DEFAULT_BOOK_COVER;
+    }
+
+    function createBookCard(book) {
+
+      const title = escapeHTML(book.title);
+
+      const author = escapeHTML(book.author);
+
+      const genre = escapeHTML(book.genreLabel);
+
+      const description = escapeHTML(book.description);
+
+      const image = escapeHTML(
+        book.category === "activity" && (!book.image || book.image === DEFAULT_BOOK_COVER)
+          ? activityFallback(book) : (book.image || DEFAULT_BOOK_COVER)
+      );
+
+      const link = String(book.link || "#");
+
+      const safeLink = escapeHTML(
+        /^(https?:\/\/|\/(?!\/)|#)/i.test(link)
+          ? link
+          : "#"
+      );
+
+      const affiliateAttribute = book.affiliate
+        ? 'rel="sponsored noopener noreferrer"'
+        : 'rel="noopener noreferrer"';
+
+
+      return `
+
+        <article class="book-card">
+
+          <a
+            class="book-cover"
+            href="${safeLink}"
+            target="_blank"
+            ${affiliateAttribute}
+            aria-label="View ${title}"
+          >
+
+            <img
+              src="${image}"
+              data-book-id="${escapeHTML(book.id)}"
+              alt="${title} book cover"
+              loading="lazy"
+              decoding="async"
+              onerror="handleCoverError(this);"
+            >
+
+          </a>
+
+
+          <div class="book-info">
+
+            <span class="book-genre">
+              ${genre}
+            </span>
+
+            <h3 class="book-title">
+              ${title}
+            </h3>
+
+            <p class="book-author" ${author ? "" : "hidden"}>
+              ${author}
+            </p>
+
+            <p class="book-description">
+              ${description}
+            </p>
+
+            <a
+              class="book-link"
+              href="${safeLink}"
+              target="_blank"
+              ${affiliateAttribute}
+            >
+              VIEW BOOK
+            </a>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }
+
+
+
+    /* ==========================================
+       13 — UPDATE COLLECTION LABEL
+       ========================================== */
+
+    function updateCollectionLabel() {
+
+      // All books selected.
+
+      if (!activeCategory) {
+
+        collectionLabel.textContent = "EXPLORE ALL BOOKS";
+
+        return;
+
+      }
+
+
+      const settings = categorySettings[activeCategory];
+
+
+      // Main category selected.
+
+      if (!activeSubgenre) {
+
+        collectionLabel.textContent =
+          `EXPLORE ${settings.label}`;
+
+        return;
+
+      }
+
+
+      // Individual subgenre selected.
+
+      const selectedSubgenre = settings.subgenres.find(
+        ([id]) => id === activeSubgenre
+      );
+
+
+      collectionLabel.textContent = selectedSubgenre
+        ? selectedSubgenre[1].toUpperCase()
+        : settings.label;
+
+    }
+
+
+
+    /* ==========================================
+       14 — RENDER BOOK COLLECTION
+       ========================================== */
+
+    function renderBooks() {
+
+      // Get all books matching the selected filters.
+
+      const filteredBooks = getFilteredBooks();
+
+
+      // Display only the allowed number of books.
+
+      const visibleBooks = filteredBooks.slice(
+        0,
+        visibleBookCount
+      );
+
+
+      // Generate the visible book cards.
+
+      bookGrid.innerHTML = visibleBooks
+        .map(createBookCard)
+        .join("");
+
+
+
+      // Update the total book count.
+
+      bookCount.textContent =
+        `${filteredBooks.length} ${
+          filteredBooks.length === 1 ? "BOOK" : "BOOKS"
+        }`;
+
+
+      // Update the collection heading.
+
+      updateCollectionLabel();
+
+
+      // Show the empty message if no books match.
+
+      emptyMessage.hidden = filteredBooks.length > 0;
+
+
+      /* ----------------------------------------
+         LOAD MORE BUTTON VISIBILITY
+         ----------------------------------------
+
+         Show the button only when more
+         books remain to be displayed.
+
+         Example:
+
+         45 Fiction books
+
+         First display: 20
+         First click:   40
+         Second click:  45
+
+         The button disappears once all
+         matching books are visible.
+
+         ---------------------------------------- */
+
+      loadMoreButton.hidden =
+        visibleBooks.length >= filteredBooks.length;
+
+    }
+
+
+
+    /* ==========================================
+       15 — LOAD MORE BOOKS
+       ========================================== */
+
+    function loadMoreBooks() {
+
+      // Reveal 20 additional books.
+
+      visibleBookCount += BOOKS_PER_PAGE;
+
+
+      // Update the collection.
+
+      renderBooks();
+
+    }
+
+
+
+    /* ==========================================
+       16 — RESET BOOK PAGINATION
+       ========================================== */
+
+    function resetPagination() {
+
+      // Every new category or subgenre starts
+      // by displaying a maximum of 20 books.
+
+      visibleBookCount = BOOKS_PER_PAGE;
+
+    }
+
+
+
+    /* ==========================================
+       17 — UPDATE CATEGORY BUTTONS
+       ========================================== */
+
+    function updateCategoryButtons() {
+
+      categoryButtons.forEach((button) => {
+
+        const isSelected =
+          button.dataset.category === activeCategory;
+
+
+        button.classList.toggle(
+          "active",
+          isSelected
+        );
+
+
+        button.setAttribute(
+          "aria-pressed",
+          String(isSelected)
+        );
+
+      });
+
+    }
+
+
+
+    /* ==========================================
+       18 — RENDER SUBGENRE FILTERS
+       ========================================== */
+
+    function renderSubgenres() {
+
+      // Hide subgenre filters when viewing all books.
+
+      if (!activeCategory) {
+
+        subcategoryArea.hidden = true;
+
+        subcategoryList.innerHTML = "";
+
+        return;
+
+      }
+
+
+      const settings = categorySettings[activeCategory];
+
+
+      // Show the selected category heading.
+
+      subcategoryLabel.textContent =
+        `EXPLORE ${settings.label}`;
+
+
+      // Show the subgenre filter area.
+
+      subcategoryArea.hidden = false;
+
+
+      // Create an ALL filter and the subgenre filters.
+
+      const filters = [
+
+        {
+          id: null,
+          label: "ALL"
+        },
+
+        ...settings.subgenres.map(([id, label]) => ({
+          id,
+          label
+        }))
+
+      ];
+
+
+      subcategoryList.innerHTML = filters
+        .map((filter) => {
+
+          const isSelected =
+            filter.id === activeSubgenre;
+
+          const activeClass = isSelected
+            ? "active"
+            : "";
+
+          const pressed = isSelected
+            ? "true"
+            : "false";
+
+          const filterValue = filter.id || "";
+
+
+          return `
+
+            <button
+              type="button"
+              class="subcategory-button ${activeClass}"
+              data-subgenre="${escapeHTML(filterValue)}"
+              aria-pressed="${pressed}"
+            >
+              ${escapeHTML(filter.label)}
+            </button>
+
+          `;
+
+        })
+        .join("");
+
+    }
+
+
+
+    /* ==========================================
+       19 — SELECT MAIN CATEGORY
+       ========================================== */
+
+    function selectCategory(category) {
+
+      // Select the category.
+
+      activeCategory = category;
+
+
+      // Clear the previous subgenre.
+
+      activeSubgenre = null;
+
+
+      // Reset to the first 20 books.
+
+      resetPagination();
+
+
+      // Update category button appearance.
+
+      updateCategoryButtons();
+
+
+      // Update the subgenre buttons.
+
+      renderSubgenres();
+
+
+      // Display matching books.
+
+      renderBooks();
+
+    }
+
+
+
+    /* ==========================================
+       20 — SELECT SUBGENRE
+       ========================================== */
+
+    function selectSubgenre(subgenre) {
+
+      activeSubgenre = subgenre || null;
+
+
+      // Reset to the first 20 books.
+
+      resetPagination();
+
+
+      // Refresh subgenre button selection.
+
+      renderSubgenres();
+
+
+      // Display matching books.
+
+      renderBooks();
+
+    }
+
+
+
+    /* ==========================================
+       21 — VIEW ALL BOOKS
+       ========================================== */
+
+    function viewAllBooks() {
+
+      // Clear all category filters.
+
+      activeCategory = null;
+
+      activeSubgenre = null;
+
+
+      // Reset to the first 20 books.
+
+      resetPagination();
+
+
+      // Remove category selection.
+
+      updateCategoryButtons();
+
+
+      // Hide subgenre filters.
+
+      renderSubgenres();
+
+
+      // Display all books.
+
+      renderBooks();
+
+    }
+
+
+
+    /* ==========================================
+       22 — CATEGORY BUTTON EVENTS
+       ========================================== */
+
+    categoryButtons.forEach((button) => {
+
+      button.addEventListener("click", () => {
+
+        const category = button.dataset.category;
+
+        selectCategory(category);
+
+      });
+
+    });
+
+
+
+    /* ==========================================
+       23 — SUBGENRE BUTTON EVENTS
+       ========================================== */
+
+    subcategoryList.addEventListener("click", (event) => {
+
+      const button = event.target.closest(
+        "[data-subgenre]"
+      );
+
+      if (!button) {
+        return;
+      }
+
+
+      const subgenre = button.dataset.subgenre;
+
+      selectSubgenre(subgenre);
+
+    });
+
+
+
+    /* ==========================================
+       24 — VIEW ALL BUTTON EVENT
+       ========================================== */
+
+    clearFilterButton.addEventListener("click", () => {
+
+      viewAllBooks();
+
+    });
+
+
+
+    /* ==========================================
+       25 — LOAD MORE BUTTON EVENT
+       ========================================== */
+
+    loadMoreButton.addEventListener("click", () => {
+
+      loadMoreBooks();
+
+    });
+
+
+
+    /* ==========================================
+       26 — MOBILE NAVIGATION
+       ========================================== */
+
+    const menuToggle = document.querySelector(
+      ".menu-toggle"
+    );
+
+    const mainNav = document.querySelector(
+      ".main-nav"
+    );
+
+
+    if (menuToggle && mainNav) {
+
+      menuToggle.addEventListener("click", () => {
+
+        const isOpen = menuToggle.getAttribute(
+          "aria-expanded"
+        ) === "true";
+
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(!isOpen)
+        );
+
+
+        mainNav.classList.toggle(
+          "open",
+          !isOpen
+        );
+
+      });
+
+
+      // Close the menu after clicking a link.
+
+      mainNav.querySelectorAll("a").forEach((link) => {
+
+        link.addEventListener("click", () => {
+
+          mainNav.classList.remove("open");
+
+          menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        });
+
+      });
+
+    }
+
+
+
+    /* ==========================================
+       27 — CURRENT YEAR
+       ========================================== */
+
+    const currentYear = document.getElementById(
+      "current-year"
+    );
+
+    if (currentYear) {
+
+      currentYear.textContent =
+        new Date().getFullYear();
+
+    }
+
+
+
+    /* ==========================================
+       28 — INITIALIZE BOOK COLLECTION
+       ========================================== */
+
+    function initializeBookCollection() {
+
+      // Start with all categories.
+
+      activeCategory = null;
+
+      activeSubgenre = null;
+
+
+      // Display the first 20 books.
+
+      resetPagination();
+
+
+      // Initialize category buttons.
+
+      updateCategoryButtons();
+
+
+      // Initialize subgenre filters.
+
+      renderSubgenres();
+
+
+      // Render the book collection.
+
+      renderBooks();
+
+    }
+
+
+
+    // START THE WEBSITE
+
+    initializeBookCollection();
+
+
+  </script>
+
+</body>
+
+</html>

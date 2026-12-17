@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About | Panda Pages</title>
+  <meta name="description" content="Discover the purpose behind Panda Pages. Read more, question more, and awaken the truth seeker within.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <style>
+    /* About page: keep the editorial lead on one line at every width. */
+    .ab-opening-article {
+      min-width: 0;
+      container-type: inline-size;
+    }
+    .ab-opening-article .ab-article-lead {
+      white-space: nowrap;
+      font-size: 14px !important;
+      font-size: min(22px, 4.3cqi) !important;
+    }
+
+    /* Small editorial illustration, preserving the original image proportions. */
+    .ab-feature-heading .ab-feature-panda {
+      display: block;
+      width: min(70%, 180px);
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      object-position: left center;
+      margin: 22px 0 0;
+    }
+
+    /* Editorial illustrations aligned with their accompanying copy. */
+    .ab-quote-index-group {
+      min-width: 0;
+      align-self: start;
+    }
+    .ab-quote-index-group .ab-quote-index {
+      display: block;
+    }
+    .ab-values-intro > p:not(.ab-kicker),
+    .ab-discover-intro > p:not(.ab-kicker) {
+      max-width: 300px;
+      color: var(--ab-text);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    .ab-editorial-image {
+      display: block;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .ab-quote-lightbulb {
+      width: min(72%, 112px);
+      max-height: 112px;
+      margin: 16px 0 0;
+    }
+    .ab-discover-logo {
+      width: min(72%, 210px);
+      max-height: 185px;
+      margin: 22px 0 0;
+    }
+    .ab-values-books {
+      width: min(95%, 300px);
+      max-height: 255px;
+      margin: 24px 0 0;
+    }
+
+    @media (max-width: 700px) {
+      .ab-quote-lightbulb {
+        width: min(45%, 100px);
+        max-height: 100px;
+        margin-top: 12px;
+      }
+      .ab-discover-logo {
+        width: min(68%, 185px);
+        max-height: 165px;
+        margin-top: 18px;
+      }
+      .ab-values-books {
+        width: min(88%, 265px);
+        max-height: 230px;
+        margin-top: 20px;
+      }
+      .ab-feature-heading .ab-feature-panda {
+        width: min(52%, 150px);
+        max-height: 150px;
+        margin-top: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../" class="brand" aria-label="Home">
+      <img src="../assets/images/logo.svg" alt="Panda Pages">
+    </a>
+
+    <button class="menu-toggle" type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../">HOME</a>
+      <a href="../reading-challenges/">READING CHALLENGES</a>
+      <a href="../free-stuff/">FREE STUFF</a>
+      <a href="../games/">GAMES</a>
+      <a href="../blog/">BLOG</a>
+      <a href="../about/" class="active" aria-current="page">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 01 — ORIGINAL IMAGE HERO -->
+    <section class="ab-hero">
+      <div class="ab-hero-content">
+        <p class="ab-hero-kicker">THE IDEA BEHIND PANDA PAGES</p>
+        <h1>Panda Pages</h1>
+        <p class="ab-hero-subtitle">
+          Inspiring curiosity, encouraging discovery, and celebrating the lifelong pursuit of knowledge.
+        </p>
+      </div>
+
+      <div class="ab-hero-bottom">
+        <span>READ</span>
+        <span class="ab-hero-line"></span>
+        <span>LEARN</span>
+        <span class="ab-hero-line"></span>
+        <span>GROW</span>
+      </div>
+    </section>
+
+
+    <!-- 02 — MAGAZINE OPENING -->
+    <section class="ab-opening">
+      <div class="ab-container">
+
+        <div class="ab-edition-line">
+          <span>PANDA PAGES / OUR STORY</span>
+          <span>AN INVITATION TO STAY CURIOUS</span>
+          <span>01 — 04</span>
+        </div>
+
+        <div class="ab-opening-grid">
+
+          <!-- LEFT: SQUARE EDITORIAL IMAGE -->
+          <figure class="ab-opening-image">
+            <img src="../assets/images/about-reading.webp"
+              alt="An open book in natural light"
+              loading="lazy">
+            <figcaption>FIG. 01 / THE ART OF DISCOVERY</figcaption>
+          </figure>
+
+          <!-- CENTER: EDITORIAL ARTICLE -->
+          <article class="ab-opening-article">
+            <p class="ab-kicker">01 / THE IDEA</p>
+
+            <h2>For the love of <em>reading.</em></h2>
+
+            <p class="ab-article-lead">
+              A curious mind is a mind that never stops growing.
+            </p>
+
+            <p>
+              Panda Pages began with a simple belief: reading has
+              the power to change the way we see the world.
+            </p>
+
+            <p>
+              Every book offers a new perspective, an unfamiliar
+              idea, or a question we may never have thought to ask.
+              Some teach us about the world. Others teach us
+              something about ourselves.
+            </p>
+
+            <p>
+              Our purpose is to encourage people of all ages
+              to read more, explore beyond the familiar, and
+              discover the joy of lifelong learning.
+            </p>
+          </article>
+
+          <!-- RIGHT: EDITORIAL SIDEBAR -->
+          <aside class="ab-opening-aside">
+            <div class="ab-aside-block">
+              <p class="ab-kicker">OUR PHILOSOPHY</p>
+              <p class="ab-aside-quote">
+                "The more we read, the more we discover."
+              </p>
+            </div>
+
+            <div class="ab-aside-block">
+              <p class="ab-kicker">WHAT DRIVES US</p>
+              <p>
+                Curiosity. Knowledge. Independent thought.
+                The belief that there is always something
+                more to understand.
+              </p>
+            </div>
+
+            <div class="ab-aside-block">
+              <p class="ab-kicker">A SIMPLE INVITATION</p>
+              <p>
+                Pick up a book. Follow an idea.
+                See where it leads.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 03 — EDITORIAL FEATURE -->
+    <section class="ab-feature">
+      <div class="ab-container">
+
+        <div class="ab-section-rule">
+          <span>02 / THE PURPOSE</span>
+          <span>BEYOND THE PAGE</span>
+        </div>
+
+        <div class="ab-feature-grid">
+
+          <div class="ab-feature-heading">
+            <p class="ab-kicker">WHY READING MATTERS</p>
+            <h2>Read widely.<br><em>Think deeply.</em></h2>
+            <p class="ab-feature-intro">
+              Books are more than a source of information.
+              They are an invitation to think.
+            </p>
+            <img class="ab-feature-panda" src="../assets/images/panda.webp"
+              alt="Panda illustration" loading="lazy">
+          </div>
+
+          <div class="ab-feature-copy">
+            <p>
+              Reading allows us to explore history, science,
+              philosophy, literature, and the experiences of
+              people whose lives may be entirely different
+              from our own. Through books, we can travel beyond
+              the limits of our own experience and encounter
+              ideas from different times, places, and cultures.
+            </p>
+            <p>
+              It can challenge assumptions, introduce new
+              possibilities, and help us develop a deeper
+              understanding of the world around us. Sometimes
+              a single passage is enough to change how we see
+              a familiar subject or approach a question we
+              have long considered settled.
+            </p>
+            <p>
+              To read thoughtfully is not to accept everything
+              we encounter. It is to consider ideas carefully,
+              ask better questions, and continue searching
+              for understanding. The value of reading lies
+              not only in what we learn, but in how it
+              encourages us to think for ourselves.
+            </p>
+          </div>
+
+          <figure class="ab-feature-image">
+            <img src="../assets/images/about-library.webp"
+              alt="Books arranged in a library"
+              loading="lazy">
+            <figcaption>FIG. 02 / WORLDS WITHIN WORDS</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 04 — QUIET EDITORIAL QUOTE -->
+    <section class="ab-quote-section">
+      <div class="ab-container ab-quote-layout">
+        <div class="ab-quote-index-group">
+          <span class="ab-quote-index">A NOTE ON CURIOSITY</span>
+          <img class="ab-editorial-image ab-quote-lightbulb" src="../assets/images/lightbulb.webp"
+            alt="Lightbulb illustration" loading="lazy">
+        </div>
+        <blockquote>
+          The search for knowledge begins with the
+          willingness to <em>question what we know.</em>
+        </blockquote>
+        <span class="ab-quote-symbol" aria-hidden="true">✳</span>
+      </div>
+    </section>
+
+
+    <!-- 05 — THREE PRINCIPLES -->
+    <section class="ab-values">
+      <div class="ab-container">
+
+        <div class="ab-section-rule">
+          <span>03 / OUR BELIEFS</span>
+          <span>THREE IDEAS WORTH KEEPING</span>
+        </div>
+
+        <div class="ab-values-grid">
+
+          <div class="ab-values-intro">
+            <p class="ab-kicker">THE READER'S MINDSET</p>
+            <h2>Always something <em>more to learn.</em></h2>
+            <p>
+              The pursuit of knowledge is not a destination.
+              It is a lifelong practice.
+            </p>
+            <img class="ab-editorial-image ab-values-books" src="../assets/images/twobooks.webp"
+              alt="Two books" loading="lazy">
+          </div>
+
+          <div class="ab-values-list">
+
+            <article class="ab-value">
+              <span>01</span>
+              <div>
+                <h3>Stay curious.</h3>
+                <p>
+                  Explore unfamiliar subjects and remain
+                  open to ideas beyond your own experience.
+                </p>
+              </div>
+            </article>
+
+            <article class="ab-value">
+              <span>02</span>
+              <div>
+                <h3>Think independently.</h3>
+                <p>
+                  Question assumptions, consider different
+                  perspectives, and form thoughtful conclusions.
+                </p>
+              </div>
+            </article>
+
+            <article class="ab-value">
+              <span>03</span>
+              <div>
+                <h3>Seek understanding.</h3>
+                <p>
+                  Follow the evidence, welcome discovery,
+                  and never stop asking questions.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 06 — EXPLORE THE WEBSITE -->
+    <section class="ab-discover">
+      <div class="ab-container">
+
+        <div class="ab-section-rule">
+          <span>04 / KEEP EXPLORING</span>
+          <span>YOUR NEXT CHAPTER</span>
+        </div>
+
+        <div class="ab-discover-grid">
+
+          <div class="ab-discover-intro">
+            <p class="ab-kicker">EXPLORE PANDA PAGES</p>
+            <h2>Where will curiosity <em>take you?</em></h2>
+            <p>
+              A few ways to find your next book,
+              build a reading habit, or discover
+              something new.
+            </p>
+            <img class="ab-editorial-image ab-discover-logo" src="../assets/images/logo2.webp"
+              alt="Panda Pages logo" loading="lazy">
+          </div>
+
+          <div class="ab-discover-links">
+
+            <a href="https://thoughtwatching.com" target="_blank" rel="noopener" class="ab-discover-link">
+              <span class="ab-link-index">01</span>
+              <div>
+                <h3>Find a Book</h3>
+                <p>Explore books across genres and ideas.</p>
+              </div>
+              <span class="ab-link-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="../reading-challenges/" class="ab-discover-link">
+              <span class="ab-link-index">02</span>
+              <div>
+                <h3>Reading Challenges</h3>
+                <p>Make reading part of everyday life.</p>
+              </div>
+              <span class="ab-link-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="../free-stuff/" class="ab-discover-link">
+              <span class="ab-link-index">03</span>
+              <div>
+                <h3>Free Resources</h3>
+                <p>Enjoy creative ways to learn and explore.</p>
+              </div>
+              <span class="ab-link-arrow" aria-hidden="true">↗</span>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 07 — CLOSING -->
+    <section class="ab-closing">
+      <div class="ab-container ab-closing-layout">
+
+        <div>
+          <p class="ab-kicker">THE NEXT PAGE</p>
+          <h2>Let curiosity <em>lead the way.</em></h2>
+        </div>
+
+        <div class="ab-closing-right">
+          <p>
+            You don't need to know everything.
+            You only need to keep learning.
+            One page, one question, one discovery at a time.
+          </p>
+          <a href="../" class="ab-button">
+            EXPLORE THE BOOK COLLECTION
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FOOTER — MATCHES OTHER PANDA PAGES -->
+    <footer class="site-footer">
+
+      <div class="footer-inner">
+        <a href="../" class="footer-brand"
+           aria-label="Book Collection Home">
+          <img src="../assets/images/logo.svg" alt="Book Collection">
+        </a>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="../">HOME</a>
+          <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+          <a href="../reading-challenges/">READING CHALLENGES</a>
+          <a href="../about/">ABOUT</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="current-year"></span> BOOK COLLECTION. ALL RIGHTS RESERVED.</p>
+        <p class="affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+      </div>
+
+    </footer>
+
+  </main>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll(".main-nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    // Measure the quote in the actual rendered font and column width.
+    const articleLead = document.querySelector(".ab-article-lead");
+    function fitArticleLead() {
+      if (!articleLead || !articleLead.clientWidth) return;
+      let size = 22;
+      articleLead.style.setProperty("font-size", size + "px", "important");
+      if (articleLead.scrollWidth > articleLead.clientWidth) {
+        size *= articleLead.clientWidth / articleLead.scrollWidth * .98;
+        articleLead.style.setProperty("font-size", size + "px", "important");
+        while (articleLead.scrollWidth > articleLead.clientWidth && size > 1) {
+          size -= .25;
+          articleLead.style.setProperty("font-size", size + "px", "important");
+        }
+      }
+    }
+
+    fitArticleLead();
+    window.addEventListener("resize", fitArticleLead);
+    if (document.fonts) document.fonts.ready.then(fitArticleLead);
+  </script>
+
+</body>
+</html>

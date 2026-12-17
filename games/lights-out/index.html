@@ -1,0 +1,2200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lights Out | Panda Pages</title>
+<meta name="description" content="Memorize the glowing path, reach the golden key, and cross 100 increasingly challenging levels without making a mistake.">
+
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --lo-cyan:#56ddff;
+  --lo-bright:#b4f5ff;
+  --lo-deep:#06121e;
+  --lo-green:#456b50;
+}
+* { box-sizing:border-box; }
+button { font-family:inherit; }
+[hidden] { display:none!important; }
+
+/* HERO */
+
+.lo-hero {
+  height:300px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+  color:white;
+  background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.45)),
+    url("../../assets/images/hero.webp") center center / cover no-repeat;
+}
+.lo-hero::before,
+.lo-hero::after,
+.lo-hero-art { display:none; }
+
+.lo-hero-content {
+  position:relative;
+  z-index:2;
+  width:min(90%,850px);
+  padding:62px 0 0;
+  text-align:center;
+}
+.lo-kicker {
+  margin:0 0 13px;
+  color:#d7c6aa;
+  font:500 10px Manrope,sans-serif;
+  letter-spacing:.22em;
+}
+.lo-hero h1 {
+  margin:0;
+  color:#fff;
+  font-family:var(--serif,"Cormorant Garamond",serif);
+  font-size:clamp(43px,5.5vw,72px);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:-.012em;
+}
+.lo-hero-subtitle {
+  margin:14px 0 0;
+  color:rgba(255,255,255,.85);
+  font:300 13px/1.7 Manrope,sans-serif;
+  letter-spacing:.015em;
+}
+.lo-hero-bottom {
+  position:absolute;
+  bottom:24px;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font:700 9px Manrope,sans-serif;
+  letter-spacing:2px;
+  color:#d7c6aa;
+}
+.lo-hero-bottom span:nth-child(2) {
+  width:48px;
+  height:1px;
+  background:#d7c6aa;
+}
+
+/* PAGE */
+
+.lo-section {
+  background:#f8f9f6;
+  padding:75px 18px 90px;
+  color:#283d32;
+  font-family:Manrope,sans-serif;
+}
+.lo-container {
+  max-width:1030px;
+  margin:auto;
+}
+.lo-intro {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:34px;
+}
+.lo-eyebrow {
+  color:#809a85;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin:0 0 12px;
+}
+.lo-intro h2 {
+  font:500 clamp(43px,6vw,64px)/1 "Cormorant Garamond",serif;
+  margin:0;
+}
+.lo-intro h2 em {
+  color:#75917b;
+  font-weight:400;
+}
+.lo-intro-description {
+  max-width:330px;
+  font-size:12px;
+  line-height:1.9;
+  color:#748478;
+  margin:0;
+}
+.lo-game {
+  max-width:850px;
+  margin:auto;
+}
+
+/* STATS */
+
+.lo-stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.lo-stat {
+  text-align:center;
+  border:1px solid #e1e8df;
+  background:white;
+  border-radius:10px;
+  padding:15px 5px;
+}
+.lo-stat-label {
+  display:block;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  color:#88998c;
+}
+.lo-stat-value {
+  display:block;
+  margin-top:5px;
+  font:600 34px/1.1 "Cormorant Garamond",serif;
+  color:#3d6148;
+}
+.lo-stagebar {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 3px;
+  color:#6c8472;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.1px;
+}
+.lo-stagebar span:last-child {
+  color:#9ba99f;
+  text-align:right;
+}
+
+/* NEON GAME CHAMBER */
+
+.lo-shell {
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+  padding:30px 18px 25px;
+  border:1px solid #26485e;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(30,105,151,.24),transparent 50%),
+    radial-gradient(ellipse at 90% 90%,rgba(10,57,98,.3),transparent 50%),
+    linear-gradient(145deg,#0b1d2e,#050e19);
+  box-shadow:0 20px 50px rgba(20,44,57,.17);
+  isolation:isolate;
+}
+.lo-shell::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 15% 25%,#4bdcff 1px,transparent 2px),
+    radial-gradient(circle at 80% 45%,#4bdcff 1px,transparent 2px),
+    radial-gradient(circle at 55% 80%,#4bdcff 1px,transparent 2px);
+  background-size:190px 160px;
+  opacity:.25;
+  pointer-events:none;
+}
+.lo-shell::after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(91,187,227,.12);
+  border-radius:10px;
+  pointer-events:none;
+}
+.lo-shell-title {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  color:#79d8f4;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.8px;
+  margin-bottom:15px;
+}
+.lo-status {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  min-height:25px;
+  color:#e5f8ff;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.6px;
+}
+.lo-status[data-state="error"] { color:#ff9caa; }
+.lo-status[data-state="success"] { color:#a5ffe0; }
+
+.lo-previewbar {
+  position:relative;
+  z-index:1;
+  width:min(100%,460px);
+  height:3px;
+  margin:12px auto 17px;
+  background:rgba(112,196,230,.15);
+  border-radius:5px;
+  overflow:hidden;
+}
+.lo-previewfill {
+  height:100%;
+  width:0%;
+  background:#66e6ff;
+  box-shadow:0 0 12px #46d9ff;
+}
+
+/* BOARD */
+
+.lo-board-frame {
+  position:relative;
+  z-index:1;
+  width:min(100%,460px);
+  margin:auto;
+  padding:12px;
+  border:1px solid rgba(74,181,227,.45);
+  border-radius:14px;
+  background:rgba(2,12,24,.7);
+  box-shadow:
+    0 0 0 5px rgba(54,152,204,.05),
+    0 0 35px rgba(21,129,191,.12),
+    inset 0 0 25px rgba(0,0,0,.3);
+}
+.lo-board {
+  display:grid;
+  width:100%;
+  aspect-ratio:1;
+  gap:5px;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.lo-cell {
+  appearance:none;
+  position:relative;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  border:1px solid rgba(83,141,173,.25);
+  border-radius:5px;
+  background:linear-gradient(145deg,#122b40,#0a1a2b);
+  color:white;
+  cursor:pointer;
+  touch-action:none;
+  transition:
+    background .13s,
+    box-shadow .13s,
+    border-color .13s;
+}
+.lo-cell:focus-visible {
+  outline:2px solid white;
+  outline-offset:-2px;
+}
+.lo-cell.preview {
+  background:linear-gradient(145deg,#79ecff,#1b9fd5);
+  border-color:#b1f6ff;
+  box-shadow:
+    0 0 13px rgba(62,218,255,.7),
+    inset 0 0 9px rgba(222,255,255,.35);
+}
+.lo-cell.preview-head {
+  background:#d5fbff;
+  box-shadow:0 0 25px #4bdcff;
+}
+.lo-cell.traced {
+  background:linear-gradient(145deg,#2bc9f2,#1276b4);
+  border-color:#78eaff;
+  box-shadow:
+    0 0 13px rgba(43,201,242,.5),
+    inset 0 0 9px rgba(171,245,255,.2);
+}
+.lo-cell.start {
+  border-color:#6df3c6;
+  box-shadow:inset 0 0 12px rgba(62,214,163,.2);
+}
+.lo-cell.start::after {
+  content:"S";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(9px,1.7vw,12px);
+  font-weight:800;
+  color:#c9fff0;
+}
+
+/* GOLDEN KEY EXIT */
+
+.lo-cell.exit {
+  border-color:#d6b76e;
+  box-shadow:
+    inset 0 0 12px rgba(222,181,94,.2),
+    0 0 10px rgba(222,181,94,.12);
+}
+.lo-key-icon {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:60%;
+  height:60%;
+  max-width:25px;
+  max-height:25px;
+  transform:translate(-50%,-50%) rotate(-38deg);
+  fill:none;
+  stroke:#ffe1a0;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px rgba(255,206,98,.7));
+  pointer-events:none;
+}
+.lo-cell.preview.exit .lo-key-icon,
+.lo-cell.traced.exit .lo-key-icon,
+.lo-cell.finish.exit .lo-key-icon {
+  stroke:#77520b;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.6));
+}
+.lo-cell.wrong {
+  background:#b23e59;
+  border-color:#ff9eae;
+  box-shadow:0 0 15px rgba(255,77,111,.7);
+}
+.lo-cell.finish {
+  background:#9ef6ff;
+  box-shadow:0 0 25px #49ddff;
+}
+.lo-board[data-size="4"] .lo-cell,
+.lo-board[data-size="5"] .lo-cell {
+  border-radius:7px;
+}
+
+/* CENTER START BUTTON */
+
+.lo-start-overlay {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:rgba(2,12,24,.57);
+  backdrop-filter:blur(3px);
+  border-radius:13px;
+}
+.lo-start-panel {
+  width:min(280px,85%);
+  padding:27px 20px;
+  text-align:center;
+  border:1px solid rgba(112,227,255,.52);
+  border-radius:15px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(52,183,240,.2),transparent 65%),
+    linear-gradient(145deg,rgba(12,39,60,.97),rgba(5,17,30,.98));
+  box-shadow:
+    0 0 45px rgba(35,181,239,.19),
+    inset 0 0 25px rgba(50,172,218,.08);
+}
+.lo-start-symbol {
+  display:block;
+  font-size:36px;
+  color:#83eaff;
+  text-shadow:0 0 22px #45d5ff;
+  margin-bottom:10px;
+}
+.lo-start-heading {
+  font:500 31px/1 "Cormorant Garamond",serif;
+  color:#e5faff;
+  margin:0 0 12px;
+}
+.lo-start-copy {
+  color:#a7cbdc;
+  font-size:10px;
+  line-height:1.9;
+  margin:0 0 20px;
+}
+.lo-start-button {
+  appearance:none;
+  display:block;
+  width:100%;
+  padding:15px 16px;
+  border:1px solid #a9f2ff;
+  border-radius:8px;
+  color:#072338;
+  background:linear-gradient(135deg,#c0f8ff,#53d8ff);
+  box-shadow:
+    0 0 22px rgba(68,212,255,.38),
+    inset 0 1px rgba(255,255,255,.75);
+  font:800 11px Manrope,sans-serif;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.lo-start-button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 0 35px rgba(68,212,255,.62);
+}
+.lo-start-button:active { transform:translateY(1px); }
+
+/* BELOW BOARD */
+
+.lo-board-help {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  min-height:34px;
+  margin:20px auto 0;
+  max-width:460px;
+  font-size:11px;
+  line-height:1.8;
+  color:#9bbdce;
+}
+.lo-progress-track {
+  position:relative;
+  z-index:1;
+  width:min(100%,460px);
+  margin:13px auto 0;
+  height:5px;
+  border-radius:10px;
+  overflow:hidden;
+  background:rgba(111,194,231,.12);
+}
+.lo-progress-fill {
+  width:0%;
+  height:100%;
+  background:#51d8ff;
+  box-shadow:0 0 10px #51d8ff;
+  transition:width .15s;
+}
+.lo-controls {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:20px 0;
+}
+.lo-btn {
+  appearance:none;
+  border:1px solid #d5e1d6;
+  background:white;
+  color:#496b52;
+  border-radius:7px;
+  padding:12px 17px;
+  font:800 10px Manrope,sans-serif;
+  letter-spacing:.8px;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.lo-btn:hover:not(:disabled) {
+  background:#eef4ec;
+  transform:translateY(-1px);
+}
+.lo-btn:disabled {
+  opacity:.42;
+  cursor:not-allowed;
+}
+.lo-btn-primary {
+  background:#456e52;
+  color:white;
+  border-color:#456e52;
+}
+.lo-btn-primary:hover:not(:disabled) {
+  background:#345640;
+}
+
+/* LEVEL SELECTOR */
+
+.lo-heading {
+  text-align:center;
+  font:600 35px "Cormorant Garamond",serif;
+  margin:35px 0 17px;
+}
+.lo-levels-wrap {
+  background:white;
+  border:1px solid #e0e8df;
+  border-radius:12px;
+  padding:20px;
+}
+.lo-levels-top {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  color:#84978a;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:16px;
+}
+.lo-levels {
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:7px;
+}
+.lo-level {
+  position:relative;
+  appearance:none;
+  aspect-ratio:1;
+  min-width:0;
+  border:1px solid #e0e8df;
+  border-radius:7px;
+  background:#f7f9f5;
+  color:#65806b;
+  font:800 11px Manrope,sans-serif;
+  cursor:pointer;
+}
+.lo-level.current {
+  background:#e4f5fb;
+  border-color:#6ec6e5;
+  color:#226b89;
+}
+.lo-level.done {
+  background:#eaf2e8;
+  color:#426d4e;
+}
+.lo-level:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+.lo-level-stars {
+  position:absolute;
+  bottom:2px;
+  left:0;
+  width:100%;
+  color:#c19a4c;
+  font-size:7px;
+  letter-spacing:-1px;
+}
+.lo-levels-note {
+  margin-top:17px;
+  font-size:10px;
+  color:#88998b;
+  text-align:center;
+}
+.lo-endless {
+  margin-top:17px;
+  padding:24px;
+  text-align:center;
+  border:1px solid #e0e8df;
+  border-radius:12px;
+  background:white;
+}
+.lo-endless h3 {
+  font:600 31px "Cormorant Garamond",serif;
+  margin:0 0 9px;
+}
+.lo-endless p {
+  font-size:11px;
+  color:#7e9183;
+  line-height:1.8;
+  margin:0 0 17px;
+}
+
+/* COMPLETION AND GAME OVER */
+
+.lo-overlay {
+  position:absolute;
+  z-index:10;
+  inset:0;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(2,11,22,.83);
+  backdrop-filter:blur(7px);
+}
+.lo-modal {
+  position:relative;
+  width:min(390px,100%);
+  overflow:hidden;
+  text-align:center;
+  border-radius:15px;
+  padding:30px 22px;
+  border:1px solid rgba(98,219,255,.55);
+  background:
+    radial-gradient(circle at 50% 12%,rgba(55,187,240,.18),transparent 55%),
+    linear-gradient(150deg,#112b42,#071522);
+  box-shadow:0 0 65px rgba(38,172,228,.17);
+  color:white;
+}
+.lo-modal-icon {
+  display:block;
+  font-size:57px;
+  color:#76e6ff;
+  text-shadow:0 0 25px #2fc8ff;
+  animation:lo-float 2.5s ease-in-out infinite;
+}
+@keyframes lo-float {
+  50% { transform:translateY(-8px); }
+}
+.lo-modal-kicker {
+  margin:12px 0 5px;
+  color:#82dcf5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.5px;
+}
+.lo-modal h3 {
+  font:500 44px/1.05 "Cormorant Garamond",serif;
+  margin:9px 0 12px;
+}
+.lo-modal-stars {
+  color:#e6c37b;
+  font-size:29px;
+  letter-spacing:5px;
+}
+.lo-modal-text {
+  margin:14px 0 23px;
+  color:#bbd4e2;
+  font-size:11px;
+  line-height:1.9;
+}
+.lo-modal .lo-btn-primary {
+  background:#79dfff;
+  color:#082438;
+  border-color:#79dfff;
+}
+.lo-modal.game-over {
+  border-color:rgba(255,133,151,.52);
+  box-shadow:0 0 60px rgba(222,69,100,.12);
+}
+.lo-modal.game-over .lo-modal-icon {
+  color:#ff9bad;
+  text-shadow:0 0 24px rgba(255,87,125,.5);
+}
+.lo-modal.game-over .lo-modal-kicker {
+  color:#ffa7b6;
+}
+.lo-particle {
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#7ee8ff;
+  pointer-events:none;
+  animation:lo-rise 2.3s ease-out infinite;
+}
+@keyframes lo-rise {
+  0% { opacity:0;transform:translateY(20px) scale(.4); }
+  40% { opacity:1; }
+  100% { opacity:0;transform:translateY(-85px) scale(1.3); }
+}
+.lo-footnote {
+  text-align:center;
+  margin-top:22px;
+  font-size:10px;
+  line-height:1.9;
+  color:#97a69b;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .lo-hero { height:300px; }
+  .lo-section { padding:48px 10px 70px; }
+  .lo-intro { display:block; }
+  .lo-intro-description { margin-top:17px; }
+  .lo-stats { gap:6px; }
+  .lo-stat { padding:12px 3px; }
+  .lo-stat-label { font-size:8px;letter-spacing:.5px; }
+  .lo-stat-value { font-size:27px; }
+  .lo-shell { padding:24px 9px; }
+  .lo-board-frame {
+    width:100%;
+    max-width:460px;
+    padding:7px;
+  }
+  .lo-board { gap:3px; }
+  .lo-board[data-size="9"],
+  .lo-board[data-size="10"] { gap:2px; }
+  .lo-cell { border-radius:3px; }
+  .lo-cell.start::after { font-size:10px; }
+  .lo-start-panel {
+    padding:20px 14px;
+    width:min(260px,82%);
+  }
+  .lo-start-heading { font-size:28px; }
+  .lo-levels-wrap { padding:13px; }
+  .lo-levels {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  .lo-level { font-size:12px; }
+  .lo-modal h3 { font-size:38px; }
+  .lo-controls .lo-btn {
+    flex:1 1 125px;
+    min-height:43px;
+  }
+}
+@media(max-width:360px) {
+  .lo-shell { padding:20px 6px; }
+  .lo-board-frame { padding:5px; }
+  .lo-board { gap:2px; }
+  .lo-start-copy { font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lo-modal-icon,.lo-particle { animation:none; }
+}
+</style>
+</head>
+
+<body class="game-interface">
+
+<header class="site-header">
+
+    <a href="../../" class="brand" aria-label="Home">
+      <img src="../../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../../">HOME</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../free-stuff/">FREE STUFF</a>
+      <a href="../" class="active" aria-current="page">GAMES</a>
+      <a href="../../blog/">BLOG</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+<main>
+
+<section class="pg-hero">
+
+      <div class="pg-hero-image"></div>
+      <div class="pg-hero-shade"></div>
+
+      <div class="pg-hero-content">
+
+        <p class="pg-hero-kicker">REMEMBER • TRACE • ILLUMINATE</p>
+
+        <h1>LIGHTS OUT</h1>
+
+        <p class="pg-hero-subtitle">
+          The path disappears. Your memory lights the way.
+        </p>
+
+      </div>
+
+      <div class="pg-hero-bottom">
+        <span>DISCOVER</span>
+        <span class="pg-hero-bottom-line"></span>
+        <span>PLAY &amp; ENJOY</span>
+      </div>
+
+    </section>
+
+<section class="lo-section game-section">
+<div class="lo-container game-container">
+
+    <a href="../" class="game-back"><span aria-hidden="true">←</span> BACK TO ALL GAMES</a>
+
+  <div class="lo-intro game-intro">
+    <div>
+      <p class="lo-eyebrow game-eyebrow">01 / THE GAME COLLECTION</p>
+      <h2>Follow the <em>light.</em></h2>
+    </div>
+    <p class="lo-intro-description game-intro-copy">
+      Watch the glowing route travel from the bottom
+      of the board to the golden key at the top.
+      Remember every turn. One wrong move sends
+      you back to the beginning.
+    </p>
+  </div>
+
+  <div class="lo-game">
+
+    <div class="lo-stats game-dashboard">
+      <div class="lo-stat game-stat">
+        <span class="lo-stat-label game-stat-label">LEVEL</span>
+        <strong class="lo-stat-value game-stat-value" id="lo-level-stat">1</strong>
+      </div>
+      <div class="lo-stat game-stat">
+        <span class="lo-stat-label game-stat-label">PATH</span>
+        <strong class="lo-stat-value game-stat-value" id="lo-path-stat">0/0</strong>
+      </div>
+      <div class="lo-stat game-stat">
+        <span class="lo-stat-label game-stat-label">LIVES</span>
+        <strong class="lo-stat-value game-stat-value" id="lo-lives">1</strong>
+      </div>
+      <div class="lo-stat game-stat">
+        <span class="lo-stat-label game-stat-label">BEST LEVEL</span>
+        <strong class="lo-stat-value game-stat-value" id="lo-best-level">1</strong>
+      </div>
+    </div>
+
+    <div class="lo-stagebar">
+      <span id="lo-stage-name">BEGINNER / 4×4</span>
+      <span id="lo-stage-progress">LEVEL 1 OF 100</span>
+    </div>
+
+    <div class="lo-shell">
+
+      <div class="lo-shell-title">
+        ✦ THE CHAMBER OF LIGHT ✦
+      </div>
+
+      <div class="lo-status" id="lo-status"
+        role="status" aria-live="polite">
+        READY TO BEGIN
+      </div>
+
+      <div class="lo-previewbar">
+        <div class="lo-previewfill" id="lo-previewfill"></div>
+      </div>
+
+      <div class="lo-board-frame">
+        <div class="lo-board" id="lo-board"
+          role="group"
+          aria-label="Memory path puzzle"></div>
+
+        <div class="lo-start-overlay" id="lo-start-overlay">
+          <div class="lo-start-panel">
+            <span class="lo-start-symbol">✦</span>
+            <h3 class="lo-start-heading">Find your way.</h3>
+            <p class="lo-start-copy">
+              Watch the light cross the board.
+              Remember every turn.
+              You have one life.
+            </p>
+            <button class="lo-start-button"
+              id="lo-start" type="button">
+              ✦ SHOW PATH
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="lo-board-help" id="lo-help">
+        Begin at S on the bottom row and reach
+        the golden key at the top.
+      </p>
+
+      <div class="lo-progress-track">
+        <div class="lo-progress-fill"
+          id="lo-progressfill"></div>
+      </div>
+
+      <div class="lo-overlay" id="lo-overlay" hidden>
+        <div class="lo-modal" id="lo-modal">
+          <div id="lo-particles"></div>
+          <span class="lo-modal-icon" id="lo-modal-icon">✦</span>
+          <p class="lo-modal-kicker" id="lo-modal-kicker">
+            PATH RESTORED
+          </p>
+          <h3 id="lo-modal-title">Brilliantly done.</h3>
+          <div class="lo-modal-stars" id="lo-modal-stars">★★★</div>
+          <p class="lo-modal-text" id="lo-modal-text"></p>
+          <button class="lo-btn lo-btn-primary"
+            id="lo-modal-button" type="button">
+            NEXT LEVEL
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="lo-controls">
+      <button class="lo-btn" id="lo-replay" type="button">
+        REPLAY PATH
+      </button>
+      <button class="lo-btn" id="lo-restart" type="button">
+        RESTART
+      </button>
+      <button class="lo-btn" id="lo-sound" type="button">
+        SOUND ON
+      </button>
+    </div>
+
+    <h2 class="lo-heading">Choose your challenge</h2>
+
+    <div class="lo-levels-wrap">
+      <div class="lo-levels-top">
+        <span>100 LEVELS TO MASTER</span>
+        <span id="lo-unlocked">1 / 100 UNLOCKED</span>
+      </div>
+      <div class="lo-levels" id="lo-levels"></div>
+      <div class="lo-levels-note">
+        ★ Complete levels to earn stars.
+        One wrong turn resets your entire run.
+      </div>
+    </div>
+
+    <div class="lo-endless">
+      <h3>✦ The Infinite Circuit ✦</h3>
+      <p id="lo-endless-text">
+        Complete all 100 levels in one run to unlock endless memory paths.
+      </p>
+      <button class="lo-btn lo-btn-primary"
+        id="lo-endless" type="button" disabled>
+        🔒 LOCKED
+      </button>
+    </div>
+
+    <p class="lo-footnote">
+      Your current run is saved in your browser.
+      One life per run. Tap, drag, or use arrow keys (Q/E/Z/C for diagonals).
+    </p>
+
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../../reading-challenges/">READING CHALLENGES</a>
+        <a href="../../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+<script>
+(() => {
+"use strict";
+
+/* SITE */
+
+const menu=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".main-nav");
+
+if(menu&&nav){
+  menu.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded",String(open));
+  });
+  nav.querySelectorAll("a").forEach(a=>{
+    a.addEventListener("click",()=>{
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded","false");
+    });
+  });
+}
+
+document.getElementById("current-year").textContent=
+  new Date().getFullYear();
+
+/* CONFIG */
+
+const TOTAL=100;
+const SAVE_KEY="pandapages-lightsout-v1";
+const BEST_LEVEL_KEY="pandapages-lightsout-best-level-v1";
+const SOUND_KEY="pandapages-lightsout-sound-v1";
+
+const $=id=>document.getElementById(id);
+
+const boardEl=$("lo-board");
+const startOverlay=$("lo-start-overlay");
+const startBtn=$("lo-start");
+const statusEl=$("lo-status");
+const helpEl=$("lo-help");
+const previewFill=$("lo-previewfill");
+const progressFill=$("lo-progressfill");
+
+const levelStat=$("lo-level-stat");
+const pathStat=$("lo-path-stat");
+const livesStat=$("lo-lives");
+const bestLevelStat=$("lo-best-level");
+const stageName=$("lo-stage-name");
+const stageProgress=$("lo-stage-progress");
+const levelsEl=$("lo-levels");
+const unlockedEl=$("lo-unlocked");
+
+const replayBtn=$("lo-replay");
+const restartBtn=$("lo-restart");
+const soundBtn=$("lo-sound");
+const endlessBtn=$("lo-endless");
+
+const overlay=$("lo-overlay");
+const modal=$("lo-modal");
+const modalIcon=$("lo-modal-icon");
+const modalKicker=$("lo-modal-kicker");
+const modalTitle=$("lo-modal-title");
+const modalStars=$("lo-modal-stars");
+const modalText=$("lo-modal-text");
+const modalButton=$("lo-modal-button");
+const particlesEl=$("lo-particles");
+
+/* SAVED PROGRESS */
+
+function freshSave(){
+  return {
+    unlocked:1,
+    completed:{},
+    stars:{}
+  };
+}
+
+let save=freshSave();
+
+try {
+  const stored=JSON.parse(localStorage.getItem(SAVE_KEY));
+  if(stored&&typeof stored==="object"){
+    save={...save,...stored};
+  }
+}catch(e){}
+
+save.unlocked=Math.max(
+  1,Math.min(101,Number(save.unlocked)||1)
+);
+
+for(const field of ["completed","stars"]){
+  if(!save[field]||typeof save[field]!=="object"||
+     Array.isArray(save[field])){
+    save[field]={};
+  }
+}
+
+function saveProgress(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+  }catch(e){}
+}
+
+/* PERSONAL BEST — stored separately from the one-life run. */
+let bestLevel=1;
+try{
+  bestLevel=Math.max(1,Math.min(101,
+    Math.floor(Number(localStorage.getItem(BEST_LEVEL_KEY)))||1
+  ));
+}catch(e){}
+
+function recordBestLevel(reached){
+  const value=Math.max(1,Math.min(101,Math.floor(Number(reached))||1));
+  if(value>bestLevel){
+    bestLevel=value;
+    try{
+      localStorage.setItem(BEST_LEVEL_KEY,String(bestLevel));
+    }catch(e){}
+  }
+}
+
+// Include any existing unlocked progress on the first play after updating.
+recordBestLevel(save.unlocked);
+
+/*
+  One-life rule:
+  Any incorrect adjacent move ends the
+  current run and clears saved progress.
+
+  The user restarts at Level 1.
+*/
+
+function eraseRun(){
+  save=freshSave();
+  saveProgress();
+}
+
+/* SOUND */
+
+let sound=true;
+let audio=null;
+
+try{
+  sound=localStorage.getItem(SOUND_KEY)!=="off";
+}catch(e){}
+
+function tone(freq,duration=.08,volume=.02){
+  if(!sound)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+
+    audio=audio||new AC();
+    if(audio.state==="suspended")audio.resume();
+
+    const osc=audio.createOscillator();
+    const gain=audio.createGain();
+    const now=audio.currentTime;
+
+    osc.type="sine";
+    osc.frequency.value=freq;
+    gain.gain.setValueAtTime(volume,now);
+    gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now+duration+.01);
+  }catch(e){}
+}
+
+function successSound(){
+  [440,554,659,880].forEach((f,i)=>{
+    setTimeout(()=>tone(f,.28,.035),i*120);
+  });
+}
+
+function updateSound(){
+  soundBtn.textContent=sound?"SOUND ON":"SOUND OFF";
+}
+
+soundBtn.addEventListener("click",()=>{
+  sound=!sound;
+  updateSound();
+  try{
+    localStorage.setItem(SOUND_KEY,sound?"on":"off");
+  }catch(e){}
+});
+updateSound();
+
+/* STATE */
+
+let level=1;
+let endless=false;
+let endlessNumber=0;
+
+let gridSize=4;
+let path=[];
+let pathLength=3;
+let phase="ready";
+let step=0;
+let mistakes=0;
+let replays=0;
+
+let previewTimers=[];
+let miscTimers=[];
+let generation=0;
+let dragging=false;
+let lastDraggedCell=-1;
+let suppressClick=false;
+
+/* TIMERS */
+
+function later(fn,ms){
+  const token=generation;
+  const id=setTimeout(()=>{
+    if(token===generation)fn();
+  },ms);
+  miscTimers.push(id);
+  return id;
+}
+
+function cancelScheduled(){
+  generation++;
+  previewTimers.forEach(clearTimeout);
+  miscTimers.forEach(clearTimeout);
+  previewTimers=[];
+  miscTimers=[];
+  dragging=false;
+  lastDraggedCell=-1;
+}
+
+function schedulePreview(fn,ms){
+  const token=generation;
+  const id=setTimeout(()=>{
+    if(token===generation)fn();
+  },ms);
+  previewTimers.push(id);
+}
+
+/* PROGRESSION */
+
+function getSettings(n){
+  const size=Math.min(10,4+Math.floor((n-1)/3));
+
+  let requested;
+
+  if(n<=9){
+    // Extra steps make turns possible even on the first levels.
+    requested=[5,7,9,7,9,11,9,11,13][n-1];
+  }else if(n<=18){
+    requested=size+5+2*((n-10)%3);
+  }else{
+    const progress=(n-19)/81;
+    requested=11+Math.round(progress*62);
+  }
+
+  const length=normalizeLength(size,requested);
+
+  let name="BEGINNER";
+  if(n>=10)name="INTERMEDIATE";
+  if(n>=25)name="CHALLENGING";
+  if(n>=45)name="ADVANCED";
+  if(n>=65)name="HARD";
+  if(n>=85)name="EXPERT";
+
+  const stepDelay=
+    n<=9?520:
+    n<=30?440:
+    n<=65?365:310;
+
+  const hold=
+    n<=15?2600:
+    n<=60?2200:1800;
+
+  return {size,length,name,stepDelay,hold};
+}
+
+/* GRID UTILITIES */
+
+function neighbors(index,n){
+  const row=Math.floor(index/n);
+  const col=index%n;
+  const out=[];
+
+  if(row>0)out.push(index-n);
+  if(row<n-1)out.push(index+n);
+  if(col>0)out.push(index-1);
+  if(col<n-1)out.push(index+1);
+
+  // Diagonals are valid neighboring squares in both generation and play.
+  if(row>0&&col>0)out.push(index-n-1);
+  if(row>0&&col<n-1)out.push(index-n+1);
+  if(row<n-1&&col>0)out.push(index+n-1);
+  if(row<n-1&&col<n-1)out.push(index+n+1);
+
+  return out;
+}
+
+function shuffle(items){
+  const a=[...items];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function normalizeLength(n,requested){
+  const minimum=n-1;
+  const maximum=n*n-1;
+
+  let value=Math.max(
+    minimum,
+    Math.min(maximum,Math.round(requested))
+  );
+
+  if((value-minimum)%2!==0){
+    value=value<maximum?value+1:value-1;
+  }
+  return value;
+}
+
+/* PATH GENERATION */
+
+function countTurns(route,n){
+  let turns=0;
+  for(let i=2;i<route.length;i++){
+    const prev=route[i-1]-route[i-2];
+    const next=route[i]-route[i-1];
+    if(prev!==next)turns++;
+  }
+  return turns;
+}
+
+function longestHorizontalRun(route){
+  let best=0;
+  let run=0;
+  for(let i=1;i<route.length;i++){
+    const delta=Math.abs(route[i]-route[i-1]);
+    run=delta===1?run+1:0;
+    best=Math.max(best,run);
+  }
+  return best;
+}
+
+function searchCrossing(n,moves){
+  const starts=shuffle(
+    Array.from({length:n},(_,c)=>(n-1)*n+c)
+  );
+  const allowTopTravel=moves>n*(n-1);
+
+  // Randomize the starting square and every legal direction.
+  // A crossing may travel sideways for several squares or move down.
+  // Exceptionally long endless routes can also use the top row
+  // before finishing at the golden key, as with the original fallback.
+  for(let attempt=0;attempt<45;attempt++){
+    const start=starts[attempt%n];
+    const route=[start];
+    const used=new Set([start]);
+    let work=0;
+    const budget=attempt<25?18000:35000;
+
+    // Check available connected squares on longer crossings, so a
+    // promising random route cannot get trapped in an isolated area.
+    function canReachEnd(current,remaining){
+      const seen=new Set([current]);
+      const queue=[current];
+      let available=0;
+      let canFinish=false;
+
+      for(let i=0;i<queue.length;i++){
+        for(const next of neighbors(queue[i],n)){
+          if(used.has(next)||seen.has(next))continue;
+          seen.add(next);
+          if(next<n)canFinish=true;
+          if(next>=n||allowTopTravel){
+            available++;
+            queue.push(next);
+          }
+        }
+      }
+
+      return canFinish&&available+(allowTopTravel?0:1)>=remaining;
+    }
+
+    function dfs(){
+      const current=route[route.length-1];
+      const remaining=moves-(route.length-1);
+      if(remaining===0){
+        return current<n&&
+          (moves<n+1||countTurns(route,n)>=2);
+      }
+      if(++work>budget)return false;
+
+      const row=Math.floor(current/n);
+      if(row>remaining)return false;
+      if(remaining>n&&
+         (moves>=n*n/2||route.length%4===0)&&
+         !canReachEnd(current,remaining))return false;
+
+      const candidates=shuffle(neighbors(current,n))
+        .filter(next=>{
+          if(used.has(next))return false;
+          const r=Math.floor(next/n);
+          const left=remaining-1;
+          // The finish column is random, so horizontal moves do not
+          // need an artificial parity restriction.
+          return !(!allowTopTravel&&r===0&&left>0)&&r<=left;
+        });
+
+      // Very long routes fill much of the grid. Randomly prefer
+      // constrained cells so generation stays quick on phones.
+      if(moves>=n*n*.75&&remaining>2){
+        const ranked=candidates.map(next=>({
+          next,
+          priority:neighbors(next,n).filter(cell=>
+            !used.has(cell)&&(allowTopTravel||cell>=n)
+          ).length+Math.random()*1.5
+        }));
+        ranked.sort((a,b)=>a.priority-b.priority);
+        candidates.splice(0,candidates.length,...ranked.map(item=>item.next));
+      }
+
+      for(const next of candidates){
+        used.add(next);
+        route.push(next);
+        if(dfs())return true;
+        route.pop();
+        used.delete(next);
+      }
+      return false;
+    }
+
+    if(dfs())return [...route];
+  }
+  return null;
+}
+
+function constructCrossing(n,target){
+  // Backup: insert sideways detours into a vertical crossing.
+  for(let attempt=0;attempt<100;attempt++){
+    const col=Math.floor(Math.random()*n);
+    const route=[];
+    for(let row=n-1;row>=0;row--)route.push(row*n+col);
+
+    while(route.length<target+1){
+      const used=new Set(route);
+      const choices=[];
+      for(let i=0;i<route.length-1;i++){
+        const a=route[i],b=route[i+1];
+        const ar=Math.floor(a/n),br=Math.floor(b/n);
+        const ac=a%n;
+        if(ac!==b%n||Math.abs(ar-br)!==1)continue;
+        for(const dc of shuffle([-1,1])){
+          const nc=ac+dc;
+          if(nc<0||nc>=n)continue;
+          const x=ar*n+nc,y=br*n+nc;
+          if(used.has(x)||used.has(y)||Math.floor(x/n)===0)
+            continue;
+          choices.push({i,x,y});
+        }
+      }
+      if(!choices.length)break;
+      const choice=choices[Math.floor(Math.random()*choices.length)];
+      route.splice(choice.i+1,0,choice.x,choice.y);
+    }
+    if(route.length===target+1)return route;
+  }
+  return null;
+}
+
+function validPath(route,n){
+  if(!route||route.length<n)return false;
+  if(Math.floor(route[0]/n)!==n-1)return false;
+  if(Math.floor(route[route.length-1]/n)!==0)return false;
+  if(new Set(route).size!==route.length)return false;
+  for(let i=1;i<route.length;i++){
+    if(!neighbors(route[i-1],n).includes(route[i]))return false;
+  }
+  return true;
+}
+
+function generatePath(n,requested){
+  let target=normalizeLength(n,requested);
+  while(target>=n-1){
+    const result=searchCrossing(n,target)||constructCrossing(n,target);
+    if(validPath(result,n)&&
+       (target<n+1||countTurns(result,n)>=2))return result;
+    target-=2;
+  }
+  const col=Math.floor(n/2);
+  return Array.from({length:n},(_,i)=>(n-1-i)*n+col);
+}
+
+/* GOLDEN KEY SVG */
+
+function createKey(){
+  const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg");
+
+  svg.setAttribute("viewBox","0 0 24 24");
+  svg.setAttribute("class","lo-key-icon");
+  svg.setAttribute("aria-hidden","true");
+
+  const circle=document.createElementNS(ns,"circle");
+  circle.setAttribute("cx","8");
+  circle.setAttribute("cy","8");
+  circle.setAttribute("r","4.5");
+
+  const shaft=document.createElementNS(ns,"path");
+  shaft.setAttribute(
+    "d",
+    "M11.3 11.3 21 21 M17 17l3-3 M19 19l2-2"
+  );
+
+  svg.append(circle,shaft);
+  return svg;
+}
+
+/* BOARD */
+
+function setStatus(text,state=""){
+  statusEl.textContent=text;
+  statusEl.dataset.state=state;
+}
+
+function renderBoard(){
+  boardEl.innerHTML="";
+  boardEl.dataset.size=gridSize;
+  boardEl.style.gridTemplateColumns=
+    `repeat(${gridSize},minmax(0,1fr))`;
+
+  for(let i=0;i<gridSize*gridSize;i++){
+    const cell=document.createElement("button");
+    cell.type="button";
+    cell.className="lo-cell";
+    cell.dataset.index=i;
+
+    let label=
+      `Row ${Math.floor(i/gridSize)+1}, `+
+      `column ${i%gridSize+1}`;
+
+    if(i===path[0]){
+      cell.classList.add("start");
+      label+=", start";
+    }
+
+    if(i===path[path.length-1]){
+      cell.classList.add("exit");
+      cell.appendChild(createKey());
+      label+=", golden key";
+    }
+
+    cell.setAttribute("aria-label",label);
+
+    cell.addEventListener("click",()=>{
+      if(suppressClick){
+        suppressClick=false;
+        return;
+      }
+      selectCell(i);
+    });
+
+    boardEl.appendChild(cell);
+  }
+
+  refreshBoard();
+}
+
+function refreshBoard(previewCount=0){
+  const cells=boardEl.children;
+  const visible=new Set();
+
+  if(phase==="preview"){
+    for(let i=0;i<previewCount;i++){
+      visible.add(path[i]);
+    }
+  }else if(
+    phase==="playing"||
+    phase==="won"||
+    phase==="failed"
+  ){
+    for(let i=0;i<=step;i++){
+      visible.add(path[i]);
+    }
+  }
+
+  for(let i=0;i<cells.length;i++){
+    const cell=cells[i];
+
+    cell.classList.remove(
+      "preview","preview-head","traced","finish"
+    );
+
+    if(phase==="preview"&&visible.has(i)){
+      cell.classList.add("preview");
+
+      if(i===path[previewCount-1]){
+        cell.classList.add("preview-head");
+      }
+    }
+
+    if(
+      (phase==="playing"||
+       phase==="won"||
+       phase==="failed")&&visible.has(i)
+    ){
+      cell.classList.add("traced");
+    }
+
+    if(phase==="won"&&path.includes(i)){
+      cell.classList.add("finish");
+    }
+  }
+
+  pathStat.textContent=`${step}/${pathLength}`;
+  livesStat.textContent=phase==="failed"?"0":"1";
+
+  progressFill.style.width=
+    `${step/pathLength*100}%`;
+}
+
+/* SLOW PATH PREVIEW */
+
+function showPreview(isReplay=false){
+  if(phase==="preview"||
+     phase==="memory-pause"||
+     phase==="won"||
+     phase==="failed")return;
+
+  cancelScheduled();
+
+  if(isReplay)replays++;
+
+  phase="preview";
+  step=0;
+
+  startOverlay.hidden=true;
+  replayBtn.disabled=true;
+
+  setStatus("FOLLOW THE GLOWING LIGHT");
+
+  helpEl.textContent=
+    "Watch carefully. Each square reveals the next step.";
+
+  const settings=endless
+    ? {stepDelay:310,hold:1800}
+    : getSettings(level);
+
+  const delay=settings.stepDelay;
+  const hold=settings.hold;
+  const total=path.length*delay+hold;
+
+  previewFill.style.width="100%";
+  refreshBoard(0);
+
+  for(let i=1;i<=path.length;i++){
+    schedulePreview(()=>{
+      refreshBoard(i);
+
+      if(i===path.length){
+        setStatus("REMEMBER EVERY TURN");
+        helpEl.textContent=
+          "The complete route is visible. "+
+          "It will disappear shortly.";
+      }
+    },(i-1)*delay);
+  }
+
+  const chunks=100;
+
+  for(let i=1;i<=chunks;i++){
+    schedulePreview(()=>{
+      previewFill.style.width=
+        `${100-i}%`;
+    },total*i/chunks);
+  }
+
+  schedulePreview(beginMemoryPause,total);
+  for(let elapsed=1;elapsed<5;elapsed++){
+    schedulePreview(()=>{
+      setStatus("GET READY — "+(5-elapsed));
+    },total+elapsed*1000);
+  }
+  schedulePreview(beginTracing,total+5000);
+}
+
+function beginMemoryPause(){
+  phase="memory-pause";
+  step=0;
+  previewFill.style.width="0%";
+  replayBtn.disabled=true;
+  refreshBoard(0);
+
+  setStatus("GET READY — 5");
+  helpEl.textContent=
+    "Remember the path. Trace when the countdown ends.";
+}
+
+function beginTracing(){
+  phase="playing";
+  step=0;
+  previewFill.style.width="0%";
+
+  setStatus("LIGHTS OUT — YOUR TURN");
+
+  helpEl.textContent=
+    "Trace from S to the golden key, including diagonal steps. "+
+    "One wrong turn ends your run.";
+
+  replayBtn.disabled=false;
+  refreshBoard();
+}
+
+/* INPUT */
+
+function selectCell(index){
+  if(phase!=="playing")return;
+
+  const current=path[step];
+
+  if(index===current)return;
+
+  if(!neighbors(current,gridSize).includes(index)){
+    return;
+  }
+
+  if(step>0&&index===path[step-1]){
+    step--;
+    tone(270,.045,.012);
+    refreshBoard();
+    return;
+  }
+
+  if(index===path[step+1]){
+    step++;
+    tone(370+step*5,.065,.018);
+    refreshBoard();
+
+    if(step===pathLength)winLevel();
+  }else{
+    loseLife(index);
+  }
+}
+
+/*
+  ONE LIFE:
+  A single wrong adjacent square
+  immediately ends the run.
+*/
+
+function loseLife(index){
+  if(phase!=="playing")return;
+
+  const lostAtLevel=level;
+
+  cancelScheduled();
+  phase="failed";
+  mistakes=1;
+
+  tone(150,.3,.04);
+
+  const cell=boardEl.children[index];
+  if(cell)cell.classList.add("wrong");
+
+  livesStat.textContent="0";
+  setStatus("LIGHT EXTINGUISHED","error");
+
+  /*
+    Remove all completed levels, stars,
+    and unlocked levels immediately.
+  */
+  eraseRun();
+
+  updateStats();
+  renderLevels();
+  updateEndless();
+
+  modal.classList.add("game-over");
+  modalIcon.textContent="◇";
+  modalKicker.textContent="YOUR LIGHT HAS GONE OUT";
+  modalTitle.textContent="The path is lost.";
+  modalStars.textContent="";
+
+  modalText.textContent=
+    `You reached Level ${lostAtLevel}. `+
+    "One wrong turn ends the journey. "+
+    "Your run has been reset. "+
+    "Begin again at Level 1 and find the light.";
+
+  modalButton.textContent="START FROM LEVEL 1";
+
+  later(showModal,500);
+}
+
+/* MOBILE POINTER CONTROLS */
+
+function cellAtPoint(x,y,draggingMove=false){
+  const element=document.elementFromPoint(x,y);
+  const cell=element&&element.closest(".lo-cell");
+
+  if(!cell||!boardEl.contains(cell))return -1;
+
+  // During a diagonal drag, ignore the outer edge of neighboring
+  // squares so brushing a corner is less likely to count as a move.
+  if(draggingMove){
+    const bounds=cell.getBoundingClientRect();
+    const insetX=bounds.width*.20;
+    const insetY=bounds.height*.20;
+    if(x<bounds.left+insetX||x>bounds.right-insetX||
+       y<bounds.top+insetY||y>bounds.bottom-insetY)return -1;
+  }
+
+  return Number(cell.dataset.index);
+}
+
+boardEl.addEventListener("pointerdown",e=>{
+  if(phase!=="playing")return;
+
+  const index=cellAtPoint(e.clientX,e.clientY);
+  if(index<0)return;
+
+  dragging=true;
+  lastDraggedCell=index;
+  suppressClick=true;
+
+  try{
+    boardEl.setPointerCapture(e.pointerId);
+  }catch(err){}
+
+  selectCell(index);
+  e.preventDefault();
+});
+
+boardEl.addEventListener("pointermove",e=>{
+  if(!dragging||phase!=="playing")return;
+
+  const index=cellAtPoint(e.clientX,e.clientY,true);
+
+  if(index>=0&&index!==lastDraggedCell){
+    lastDraggedCell=index;
+    selectCell(index);
+  }
+});
+
+function endDrag(){
+  dragging=false;
+  lastDraggedCell=-1;
+}
+
+boardEl.addEventListener("pointerup",endDrag);
+boardEl.addEventListener("pointercancel",endDrag);
+boardEl.addEventListener("lostpointercapture",endDrag);
+
+/* RESULTS */
+
+function calculateStars(){
+  if(replays===0)return 3;
+  if(replays===1)return 2;
+  return 1;
+}
+
+function makeParticles(){
+  particlesEl.innerHTML="";
+
+  for(let i=0;i<25;i++){
+    const p=document.createElement("span");
+    p.className="lo-particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.top=35+Math.random()*65+"%";
+    p.style.animationDelay=Math.random()*2+"s";
+    particlesEl.appendChild(p);
+  }
+}
+
+function showModal(){
+  if(phase!=="won"&&phase!=="failed")return;
+
+  if(phase==="won"){
+    makeParticles();
+  }else{
+    particlesEl.innerHTML="";
+  }
+
+  overlay.hidden=false;
+}
+
+function winLevel(){
+  if(phase!=="playing")return;
+
+  cancelScheduled();
+  phase="won";
+
+  refreshBoard();
+  setStatus("KEY FOUND — CIRCUIT COMPLETE","success");
+  successSound();
+
+  const stars=calculateStars();
+
+  if(!endless){
+    save.completed[level]=true;
+    save.stars[level]=Math.max(
+      Number(save.stars[level])||0,
+      stars
+    );
+
+    if(level>=save.unlocked){
+      save.unlocked=Math.min(101,level+1);
+    }
+    saveProgress();
+  }
+
+  updateStats();
+  renderLevels();
+  updateEndless();
+
+  modal.classList.remove("game-over");
+  modalIcon.textContent="✦";
+  modalKicker.textContent="GOLDEN KEY FOUND";
+  modalTitle.textContent="Brilliantly done.";
+  modalStars.textContent=
+    "★".repeat(stars)+"☆".repeat(3-stars);
+
+  if(endless){
+    modalText.textContent=
+      "Another golden key collected. "+
+      "Your journey through the Infinite Circuit continues.";
+    modalButton.textContent="NEXT ENDLESS PATH";
+  }else if(level===100){
+    modalTitle.textContent="Master of Light";
+    modalText.textContent=
+      "You've found all 100 keys without losing your light. "+
+      "The Infinite Circuit is now yours.";
+    modalButton.textContent="ENTER ENDLESS MODE";
+  }else{
+    modalText.textContent=
+      `Level ${level} complete! You found the `+
+      `golden key after ${pathLength} steps. `+
+      "The next chamber awaits.";
+    modalButton.textContent="NEXT LEVEL";
+  }
+
+  later(showModal,550);
+}
+
+/* LOAD LEVEL */
+
+function loadLevel(n,isEndless=false){
+  cancelScheduled();
+
+  endless=isEndless;
+
+  if(!endless){
+    level=Math.max(1,Math.min(100,n));
+  }
+
+  const settings=endless
+    ? {
+        size:10,
+        length:normalizeLength(
+          10,Math.min(91,73+endlessNumber*2)
+        ),
+        name:"INFINITE"
+      }
+    :getSettings(level);
+
+  gridSize=settings.size;
+  path=generatePath(gridSize,settings.length);
+  pathLength=path.length-1;
+
+  step=0;
+  mistakes=0;
+  replays=0;
+  phase="ready";
+  suppressClick=false;
+
+  overlay.hidden=true;
+  startOverlay.hidden=false;
+  modal.classList.remove("game-over");
+
+  previewFill.style.width="0%";
+  progressFill.style.width="0%";
+
+  levelStat.textContent=endless?"∞":level;
+
+  stageName.textContent=
+    `${settings.name} / ${gridSize}×${gridSize}`;
+
+  stageProgress.textContent=endless
+    ?`INFINITE CIRCUIT ${endlessNumber+1}`
+    :`LEVEL ${level} OF 100`;
+
+  setStatus("READY TO BEGIN");
+
+  helpEl.textContent=
+    "Watch the path cross from the bottom "+
+    "to the golden key at the top.";
+
+  replayBtn.disabled=true;
+
+  renderBoard();
+  updateStats();
+  renderLevels();
+}
+
+function restart(){
+  if(phase==="failed"){
+    loadLevel(1);
+    return;
+  }
+
+  cancelScheduled();
+
+  phase="ready";
+  step=0;
+  mistakes=0;
+  replays=0;
+  suppressClick=false;
+
+  overlay.hidden=true;
+  startOverlay.hidden=false;
+  previewFill.style.width="0%";
+
+  setStatus("READY TO BEGIN");
+
+  helpEl.textContent=
+    "The same crossing is ready. "+
+    "Press SHOW PATH when prepared.";
+
+  replayBtn.disabled=true;
+  renderBoard();
+}
+
+/* BUTTONS */
+
+startBtn.addEventListener("click",()=>{
+  if(phase==="ready")showPreview();
+});
+
+replayBtn.addEventListener("click",()=>{
+  if(phase==="playing")showPreview(true);
+});
+
+restartBtn.addEventListener("click",restart);
+
+modalButton.addEventListener("click",()=>{
+  if(phase==="failed"){
+    loadLevel(1);
+    return;
+  }
+
+  if(endless){
+    endlessNumber++;
+    loadLevel(level,true);
+    return;
+  }
+
+  if(level===100){
+    endlessNumber=0;
+    loadLevel(level,true);
+    return;
+  }
+
+  loadLevel(level+1);
+});
+
+/* LEVEL SELECTOR */
+
+function renderLevels(){
+  levelsEl.innerHTML="";
+
+  for(let n=1;n<=TOTAL;n++){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="lo-level";
+
+    const unlocked=n<=save.unlocked;
+    const done=!!save.completed[n];
+
+    if(done)button.classList.add("done");
+    if(!endless&&n===level){
+      button.classList.add("current");
+    }
+
+    button.disabled=!unlocked;
+    button.textContent=unlocked?String(n):"🔒";
+
+    if(done){
+      const star=document.createElement("span");
+      star.className="lo-level-stars";
+      star.textContent=
+        "★".repeat(Number(save.stars[n])||1);
+      button.appendChild(star);
+    }
+
+    button.setAttribute(
+      "aria-label",
+      `Level ${n}${unlocked?"":", locked"}`
+    );
+
+    if(unlocked){
+      button.addEventListener("click",()=>{
+        if(phase==="failed")return;
+        loadLevel(n);
+      });
+    }
+
+    levelsEl.appendChild(button);
+  }
+
+  unlockedEl.textContent=
+    `${Math.min(save.unlocked,100)} / 100 UNLOCKED`;
+}
+
+/* ENDLESS */
+
+function updateEndless(){
+  const unlocked=save.unlocked>100;
+
+  endlessBtn.disabled=!unlocked;
+  endlessBtn.textContent=unlocked
+    ?"ENTER INFINITE CIRCUIT"
+    :"🔒 LOCKED";
+
+  $("lo-endless-text").textContent=unlocked
+    ?"The final circuit is open. "+
+     "Continue through new memory crossings."
+    :"Complete all 100 levels in one run "+
+     "to unlock endless memory paths.";
+}
+
+endlessBtn.addEventListener("click",()=>{
+  if(save.unlocked<=100||phase==="failed")return;
+  endlessNumber=0;
+  loadLevel(level,true);
+});
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",e=>{
+  if(phase!=="playing")return;
+
+  const active=document.activeElement;
+
+  if(
+    active&&
+    active!==document.body&&
+    active!==boardEl&&
+    !boardEl.contains(active)
+  )return;
+
+  const current=path[step];
+  const row=Math.floor(current/gridSize);
+  const col=current%gridSize;
+
+  let next=-1;
+
+  if(e.key==="ArrowUp"&&row>0)
+    next=current-gridSize;
+  if(e.key==="ArrowDown"&&row<gridSize-1)
+    next=current+gridSize;
+  if(e.key==="ArrowLeft"&&col>0)
+    next=current-1;
+  if(e.key==="ArrowRight"&&col<gridSize-1)
+    next=current+1;
+
+  const key=e.key.toLowerCase();
+  if((key==="q"||e.code==="Numpad7")&&row>0&&col>0)
+    next=current-gridSize-1;
+  if((key==="e"||e.code==="Numpad9")&&row>0&&col<gridSize-1)
+    next=current-gridSize+1;
+  if((key==="z"||e.code==="Numpad1")&&row<gridSize-1&&col>0)
+    next=current+gridSize-1;
+  if((key==="c"||e.code==="Numpad3")&&row<gridSize-1&&col<gridSize-1)
+    next=current+gridSize+1;
+
+  if(next>=0){
+    e.preventDefault();
+    selectCell(next);
+  }
+});
+
+/* INITIALIZE */
+
+function updateStats(){
+  recordBestLevel(Math.max(save.unlocked,endless?101:level));
+  bestLevelStat.textContent=bestLevel>100?"∞":String(bestLevel);
+  levelStat.textContent=endless?"∞":level;
+  livesStat.textContent=phase==="failed"?"0":"1";
+}
+
+updateEndless();
+
+const firstUnfinished=
+  Array.from({length:100},(_,i)=>i+1)
+    .find(n=>n<=save.unlocked&&!save.completed[n]);
+
+loadLevel(
+  firstUnfinished||
+  Math.min(save.unlocked,100)
+);
+
+})();
+</script>
+
+</body>
+</html>

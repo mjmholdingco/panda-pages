@@ -1,0 +1,1409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Catcher | Panda Pages</title>
+<meta name="description" content="Play Food Catcher at Panda Pages. Catch falling food, collect points, and avoid the bombs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+
+<style>
+:root {
+  --fc-green:#476854;
+  --fc-green-dark:#36523f;
+  --fc-ink:#292b28;
+  --fc-muted:#777a74;
+  --fc-paper:#f7f7f4;
+  --fc-line:#e8e8e2;
+  --fc-red:#b95d57;
+}
+
+.fc-page {
+  background:var(--fc-paper);
+  color:var(--fc-ink);
+  font-family:'Manrope',sans-serif;
+}
+
+.fc-page *,
+.fc-page *::before,
+.fc-page *::after { box-sizing:border-box; }
+
+.fc-section { padding:65px 0 90px; }
+
+.fc-container {
+  width:min(1200px,calc(100% - 48px));
+  margin:0 auto;
+}
+
+.fc-back {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--fc-muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-decoration:none;
+  margin-bottom:30px;
+}
+.fc-back:hover { color:var(--fc-green); }
+
+.fc-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:34px;
+}
+.fc-eyebrow {
+  margin:0 0 14px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--fc-green);
+}
+.fc-heading h2 {
+  margin:0;
+  font:500 clamp(36px,4.5vw,57px)/1.05 'Cormorant Garamond',serif;
+  letter-spacing:-1px;
+}
+.fc-heading h2 em {
+  color:var(--fc-green);
+  font-weight:400;
+}
+.fc-heading-description {
+  max-width:350px;
+  margin:0;
+  color:var(--fc-muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.fc-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:24px;
+  align-items:start;
+}
+.fc-main { min-width:0; }
+
+.fc-dashboard {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding:23px 27px;
+  margin-bottom:20px;
+  background:white;
+  border:1px solid var(--fc-line);
+  border-radius:12px;
+}
+.fc-stat {
+  padding:0 18px;
+  border-right:1px solid var(--fc-line);
+}
+.fc-stat:first-child { padding-left:0; }
+.fc-stat:last-child {
+  border-right:0;
+  padding-right:0;
+}
+.fc-stat-label {
+  display:block;
+  color:var(--fc-muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  margin-bottom:9px;
+}
+.fc-stat-value {
+  display:block;
+  font:600 35px/1 'Cormorant Garamond',serif;
+  font-variant-numeric:tabular-nums;
+}
+.fc-stat-value.fc-lives {
+  font:500 20px/1.5 'Manrope',sans-serif;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.fc-panel {
+  background:white;
+  border:1px solid var(--fc-line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.fc-panel-top {
+  padding:20px 27px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--fc-line);
+}
+.fc-panel-label {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  color:var(--fc-muted);
+}
+.fc-status {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border-radius:30px;
+  border:1px solid var(--fc-line);
+  background:var(--fc-paper);
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.fc-status-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a2aaa1;
+}
+.fc-status[data-state="playing"] .fc-status-dot { background:#6caa75; }
+.fc-status[data-state="over"] .fc-status-dot { background:var(--fc-red); }
+.fc-status[data-state="bonus"] {
+  background:#fff5db;
+  border-color:#e7cf91;
+  color:#805c21;
+}
+.fc-status[data-state="bonus"] .fc-status-dot { background:#d5a332; }
+
+.fc-panel-body {
+  padding:28px 28px 32px;
+  text-align:center;
+}
+.fc-stage-eyebrow {
+  margin:0 0 9px;
+  color:var(--fc-green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.fc-stage-title {
+  margin:0 0 9px;
+  font:500 clamp(30px,4vw,42px)/1.1 'Cormorant Garamond',serif;
+}
+.fc-stage-description {
+  margin:0 auto 24px;
+  max-width:470px;
+  min-height:20px;
+  color:var(--fc-muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* GAME PLAYFIELD */
+
+.fc-field {
+  position:relative;
+  width:100%;
+  height:clamp(370px,48vw,510px);
+  border:1px solid #dfe7db;
+  border-radius:12px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.92),transparent 58%),
+    linear-gradient(180deg,#f0f5ec 0%,#e7efe5 100%);
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:default;
+}
+
+.fc-field::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(to right,rgba(71,104,84,.055) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(71,104,84,.055) 1px,transparent 1px);
+  background-size:58px 58px;
+  pointer-events:none;
+}
+
+.fc-field-score {
+  position:absolute;
+  top:12px;
+  left:14px;
+  max-width:calc(100% - 28px);
+  text-align:left;
+  pointer-events:none;
+  color:var(--fc-green);
+}
+.fc-field-score-label {
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.fc-field-score-value {
+  display:block;
+  font:700 clamp(20px,4vw,26px)/1.15 'Manrope',sans-serif;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+.fc-ground {
+  position:absolute;
+  bottom:30px;
+  left:0;
+  right:0;
+  height:1px;
+  background:rgba(71,104,84,.15);
+  pointer-events:none;
+}
+
+.fc-item {
+  position:absolute;
+  left:0;
+  top:0;
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  font-size:38px;
+  line-height:1;
+  pointer-events:none;
+  will-change:transform;
+  filter:drop-shadow(0 4px 3px rgba(35,55,35,.08));
+}
+.fc-item.is-star {
+  filter:drop-shadow(0 0 7px rgba(227,173,38,.65));
+}
+
+.fc-basket {
+  position:absolute;
+  left:0;
+  bottom:8px;
+  width:80px;
+  height:78px;
+  display:grid;
+  place-items:center;
+  font-size:64px;
+  line-height:1;
+  pointer-events:none;
+  will-change:transform;
+  filter:drop-shadow(0 6px 4px rgba(35,55,35,.14));
+  z-index:3;
+}
+
+.fc-floating-score {
+  position:absolute;
+  left:0;
+  top:0;
+  font-size:15px;
+  font-weight:700;
+  color:var(--fc-green);
+  pointer-events:none;
+  z-index:4;
+  animation:fc-float .65s ease-out forwards;
+}
+.fc-floating-score.bad { color:var(--fc-red); }
+@keyframes fc-float {
+  to { opacity:0; transform:translateY(-35px); }
+}
+
+.fc-overlay {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:25px;
+  background:rgba(248,250,246,.92);
+  backdrop-filter:blur(5px);
+}
+.fc-overlay-icon { font-size:55px; }
+.fc-overlay h3 {
+  margin:0;
+  font:500 39px/1.1 'Cormorant Garamond',serif;
+}
+.fc-overlay p {
+  max-width:300px;
+  margin:0;
+  color:var(--fc-muted);
+  font-size:12px;
+  line-height:1.9;
+}
+.fc-overlay-score {
+  font:600 34px 'Cormorant Garamond',serif;
+  color:var(--fc-green);
+}
+
+.fc-button {
+  min-height:46px;
+  padding:0 26px;
+  border:1px solid var(--fc-green);
+  border-radius:7px;
+  background:var(--fc-green);
+  color:white;
+  font:700 10px 'Manrope',sans-serif;
+  letter-spacing:1.3px;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.fc-button:hover {
+  background:var(--fc-green-dark);
+  transform:translateY(-2px);
+}
+.fc-button-secondary {
+  background:white;
+  color:var(--fc-ink);
+  border-color:var(--fc-line);
+}
+.fc-button-secondary:hover { background:var(--fc-paper); }
+.fc-hidden { display:none!important; }
+
+.fc-actions {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.fc-message {
+  margin:14px 0 0;
+  min-height:20px;
+  font-size:11px;
+  color:var(--fc-muted);
+}
+
+/* SIDEBAR */
+
+.fc-sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.fc-side-card {
+  background:white;
+  border:1px solid var(--fc-line);
+  border-radius:12px;
+  padding:25px 23px;
+}
+.fc-side-kicker {
+  margin:0 0 9px;
+  color:var(--fc-green);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.7px;
+}
+.fc-side-title {
+  margin:0 0 18px;
+  font:500 29px/1.1 'Cormorant Garamond',serif;
+}
+.fc-record-row {
+  display:grid;
+  grid-template-columns:22px 37px minmax(0,1fr) minmax(0,1.3fr);
+  align-items:center;
+  gap:6px;
+  padding:13px 0;
+  border-bottom:1px solid var(--fc-line);
+}
+.fc-record-row:last-child { border:0; }
+.fc-record-head {
+  color:var(--fc-muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.45px;
+  text-transform:uppercase;
+  padding:0 0 10px;
+}
+.fc-rank { color:var(--fc-muted); font-size:11px; }
+.fc-initials { font-size:12px; font-weight:700; letter-spacing:1.1px; }
+.fc-record-streak,.fc-record-score {
+  min-width:0;
+  text-align:right;
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.fc-record-streak { color:var(--fc-green); }
+.fc-record-value {
+  display:block;
+  min-width:0;
+  white-space:nowrap;
+}
+.fc-dashboard .fc-stat-value:not(.fc-lives) { white-space:nowrap; }
+.fc-side-note,.fc-empty {
+  color:var(--fc-muted);
+  font-size:10px;
+  line-height:1.8;
+}
+.fc-side-note { margin:17px 0 0; }
+.fc-empty { margin:0; font-size:12px; }
+
+.fc-rule {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+.fc-rule:last-child { margin-bottom:0; }
+.fc-rule-number {
+  flex-shrink:0;
+  width:26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--fc-paper);
+  color:var(--fc-green);
+  font-size:10px;
+  font-weight:700;
+}
+.fc-rule strong { display:block; font-size:11px; margin-bottom:4px; }
+.fc-rule p {
+  margin:0;
+  color:var(--fc-muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.fc-points-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 0;
+  border-bottom:1px solid var(--fc-line);
+  font-size:12px;
+}
+.fc-points-row:last-child { border:0; }
+.fc-points-name { display:flex; align-items:center; gap:9px; }
+.fc-points-emoji { font-size:20px; }
+.fc-points-value { font-weight:700; color:var(--fc-green); }
+.fc-points-value.danger { color:var(--fc-red); }
+
+/* RECORD FORM */
+
+.fc-record-form { width:min(270px,100%); margin:4px auto 0; }
+.fc-record-form label {
+  display:block;
+  margin-bottom:9px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.fc-record-input {
+  width:100%;
+  height:47px;
+  margin-bottom:12px;
+  border:1px solid var(--fc-line);
+  border-radius:7px;
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:8px;
+  font:700 19px 'Manrope',sans-serif;
+}
+.fc-record-input:focus { outline:2px solid var(--fc-green); outline-offset:2px; }
+
+@media(max-width:900px) {
+  .fc-layout { grid-template-columns:minmax(0,1fr); }
+  .fc-sidebar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+  .fc-container { width:calc(100% - 28px); }
+  .fc-section { padding:42px 0 60px; }
+  .fc-heading { display:block; margin-bottom:28px; }
+  .fc-heading-description { margin-top:16px; }
+  .fc-dashboard { padding:17px 12px; margin-bottom:14px; }
+  .fc-stat { padding:0 7px; }
+  .fc-stat-label { font-size:8px; letter-spacing:.6px; }
+  .fc-stat-value { font-size:28px; }
+  .fc-stat-value.fc-lives { font-size:14px; letter-spacing:0; }
+  .fc-panel-top { padding:17px; }
+  .fc-panel-label { font-size:9px; }
+  .fc-status { font-size:9px; padding:8px 10px; }
+  .fc-panel-body { padding:24px 13px 28px; }
+  .fc-field { height:clamp(350px,100vw,460px); }
+  .fc-item { font-size:34px; }
+  .fc-basket { font-size:58px; }
+  .fc-sidebar { grid-template-columns:1fr; gap:14px; }
+  .fc-side-card { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fc-button { transition:none; }
+  .fc-floating-score { animation:none; }
+}
+</style>
+</head>
+
+<body class="game-interface">
+
+<header class="site-header">
+
+    <a href="../../" class="brand" aria-label="Home">
+      <img src="../../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../../">HOME</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../free-stuff/">FREE STUFF</a>
+      <a href="../" class="active" aria-current="page">GAMES</a>
+      <a href="../../blog/">BLOG</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+<main class="fc-page">
+
+  <!-- SAME HERO AS GAMES.HTML -->
+
+  <section class="pg-hero">
+    <div class="pg-hero-image"></div>
+    <div class="pg-hero-shade"></div>
+
+    <div class="pg-hero-content">
+      <p class="pg-hero-kicker">PLAY • THINK • CATCH</p>
+      <h1>FOOD CATCHER</h1>
+      <p class="pg-hero-subtitle">
+        Catch the good stuff, dodge the danger,
+        and see how high you can score.
+      </p>
+    </div>
+
+    <div class="pg-hero-bottom">
+      <span>DISCOVER</span>
+      <span class="pg-hero-bottom-line"></span>
+      <span>PLAY &amp; ENJOY</span>
+    </div>
+  </section>
+
+  <section class="fc-section game-section" id="food-catcher">
+    <div class="fc-container game-container">
+
+      <a href="../" class="fc-back game-back">
+        <span aria-hidden="true">←</span> BACK TO ALL GAMES
+      </a>
+
+      <div class="fc-heading game-intro">
+        <div>
+          <p class="fc-eyebrow game-eyebrow">02 / THE ARCADE CHALLENGE</p>
+          <h2>Catch something <em>good.</em></h2>
+        </div>
+        <p class="fc-heading-description game-intro-copy">
+          Move your basket to catch falling food.
+          Every bite earns points, but watch out for bombs!
+          The longer you survive, the faster things get.
+        </p>
+      </div>
+
+      <div class="fc-layout">
+
+        <div class="fc-main">
+
+          <!-- FOUR-STAT DASHBOARD -->
+
+          <div class="fc-dashboard game-dashboard" aria-label="Game statistics">
+            <div class="fc-stat game-stat">
+              <span class="fc-stat-label game-stat-label">LEVEL</span>
+              <span class="fc-stat-value game-stat-value" id="fc-level">01</span>
+            </div>
+            <div class="fc-stat game-stat">
+              <span class="fc-stat-label game-stat-label">SCORE</span>
+              <span class="fc-stat-value game-stat-value" id="fc-score">0</span>
+            </div>
+            <div class="fc-stat game-stat">
+              <span class="fc-stat-label game-stat-label">CAUGHT</span>
+              <span class="fc-stat-value game-stat-value" id="fc-caught">0</span>
+            </div>
+            <div class="fc-stat game-stat">
+              <span class="fc-stat-label game-stat-label">LIVES</span>
+              <span class="fc-stat-value game-stat-value fc-lives" id="fc-lives">❤️❤️❤️</span>
+            </div>
+          </div>
+
+          <div class="fc-panel">
+            <div class="fc-panel-top">
+              <span class="fc-panel-label">FOOD CATCHER CHALLENGE</span>
+              <div class="fc-status" id="fc-status" data-state="ready">
+                <span class="fc-status-dot"></span>
+                <span id="fc-status-text">READY TO PLAY</span>
+              </div>
+            </div>
+
+            <div class="fc-panel-body">
+              <p class="fc-stage-eyebrow" id="fc-stage-eyebrow">THE CHALLENGE</p>
+              <h2 class="fc-stage-title" id="fc-stage-title">Ready to catch?</h2>
+              <p class="fc-stage-description" id="fc-stage-description">
+                Move your basket to collect food. Avoid the bombs!
+              </p>
+
+              <div class="fc-field" id="fc-field"
+                aria-label="Food Catcher playing field">
+                <div class="fc-ground"></div>
+                <div class="fc-field-score fc-hidden" id="fc-field-score" aria-hidden="true">
+                  <span class="fc-field-score-label">SCORE</span>
+                  <span class="fc-field-score-value" id="fc-field-score-value">0</span>
+                </div>
+                <div class="fc-basket" id="fc-basket" aria-hidden="true">🧺</div>
+
+                <div class="fc-overlay" id="fc-overlay">
+                  <div class="fc-overlay-icon" id="fc-overlay-icon">🍎</div>
+                  <h3 id="fc-overlay-title">Let's play!</h3>
+                  <p id="fc-overlay-description">
+                    Move your mouse or drag your finger to catch food.
+                    Avoid the bombs and keep your basket moving.
+                  </p>
+                  <button class="fc-button" id="fc-start" type="button">
+                    START GAME →
+                  </button>
+                  <div class="fc-overlay-score fc-hidden" id="fc-final-score"></div>
+                </div>
+              </div>
+
+              <div class="fc-actions">
+                <button class="fc-button fc-button-secondary fc-hidden"
+                  id="fc-restart" type="button">RESTART</button>
+              </div>
+
+              <p class="fc-message" id="fc-message" role="status" aria-live="polite">
+                Catch food to earn points. Missing food costs a life.
+              </p>
+
+              <form id="fc-record-form" class="fc-record-form fc-hidden">
+                <label for="fc-initials">SAVE YOUR PERSONAL RECORD</label>
+                <input id="fc-initials" class="fc-record-input"
+                  type="text" maxlength="3" minlength="3"
+                  pattern="[A-Z]{3}" placeholder="AAA"
+                  autocomplete="off" autocapitalize="characters"
+                  spellcheck="false" required>
+                <button type="submit" class="fc-button">SAVE RECORD</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAME SUBTLE SIDEBAR -->
+
+        <aside class="fc-sidebar">
+          <section class="fc-side-card">
+            <p class="fc-side-kicker">YOUR RECORDS</p>
+            <h2 class="fc-side-title">High scores.</h2>
+            <div id="fc-leaderboard">
+              <p class="fc-empty">No records yet. Play your first game and claim the top spot.</p>
+            </div>
+            <p class="fc-side-note">
+              Personal records are saved on this device.
+            </p>
+          </section>
+
+          <section class="fc-side-card">
+            <p class="fc-side-kicker">THE RULES</p>
+            <h2 class="fc-side-title">How to play.</h2>
+
+            <div class="fc-rule">
+              <span class="fc-rule-number">01</span>
+              <div><strong>Move the basket</strong>
+                <p>Use your mouse or drag your finger to move left and right.</p>
+              </div>
+            </div>
+
+            <div class="fc-rule">
+              <span class="fc-rule-number">02</span>
+              <div><strong>Catch food</strong>
+                <p>Collect falling food emojis to earn points and build a streak. A rare golden star doubles points for 15 seconds. Missing a star costs no life.</p>
+              </div>
+            </div>
+
+            <div class="fc-rule">
+              <span class="fc-rule-number">03</span>
+              <div><strong>Watch your lives</strong>
+                <p>Miss three food items and the game ends.</p>
+              </div>
+            </div>
+
+            <div class="fc-rule">
+              <span class="fc-rule-number">04</span>
+              <div><strong>Avoid bombs</strong>
+                <p>Catch a bomb and your run ends immediately.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="fc-side-card">
+            <p class="fc-side-kicker">COLLECT & SCORE</p>
+            <h2 class="fc-side-title">Food values.</h2>
+
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">🍎</span> Apple</span><span class="fc-points-value">+1</span></div>
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">🍌</span> Banana</span><span class="fc-points-value">+3</span></div>
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">🍕</span> Pizza</span><span class="fc-points-value">+5</span></div>
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">🍓</span> Strawberry</span><span class="fc-points-value">+10</span></div>
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">🥦</span> Broccoli</span><span class="fc-points-value">+20</span></div>
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">⭐</span> Golden star</span><span class="fc-points-value">2× · 15s</span></div>
+            <div class="fc-points-row"><span class="fc-points-name"><span class="fc-points-emoji">💣</span> Bomb</span><span class="fc-points-value danger">GAME OVER</span></div>
+          </section>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../../reading-challenges/">READING CHALLENGES</a>
+        <a href="../../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+<script>
+/* ==========================================
+   PANDA PAGES — FOOD CATCHER GAME
+   ========================================== */
+
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const ui = {
+    field:$("fc-field"),
+    basket:$("fc-basket"),
+    overlay:$("fc-overlay"),
+    overlayIcon:$("fc-overlay-icon"),
+    overlayTitle:$("fc-overlay-title"),
+    overlayDescription:$("fc-overlay-description"),
+    start:$("fc-start"),
+    restart:$("fc-restart"),
+    finalScore:$("fc-final-score"),
+    level:$("fc-level"),
+    score:$("fc-score"),
+    fieldScore:$("fc-field-score"),
+    fieldScoreValue:$("fc-field-score-value"),
+    caught:$("fc-caught"),
+    lives:$("fc-lives"),
+    status:$("fc-status"),
+    statusText:$("fc-status-text"),
+    eyebrow:$("fc-stage-eyebrow"),
+    title:$("fc-stage-title"),
+    description:$("fc-stage-description"),
+    message:$("fc-message"),
+    recordForm:$("fc-record-form"),
+    initials:$("fc-initials"),
+    leaderboard:$("fc-leaderboard")
+  };
+
+  const FOODS = [
+    { emoji:"🍎", points:1, weight:44 },
+    { emoji:"🍌", points:3, weight:25 },
+    { emoji:"🍕", points:5, weight:15 },
+    { emoji:"🍓", points:10, weight:8 },
+    { emoji:"🥦", points:20, weight:2 }
+  ];
+
+  const STORAGE_KEY = "pandapages-foodcatcher-records-v1";
+  const MAX_RECORDS = 5;
+  const BASKET_WIDTH = 80;
+  const ITEM_SIZE = 48;
+  const STAR_CHANCE = 1/400;
+  const STAR_SECONDS = 15;
+  const STAR_MULTIPLIER = 2;
+
+  const state = {
+    playing:false,
+    score:0,
+    caught:0,
+    streak:0,
+    bestStreak:0,
+    lives:3,
+    level:1,
+    basketX:0,
+    items:[],
+    lastFrame:0,
+    spawnElapsed:0,
+    bonusRemaining:0,
+    animationId:null,
+    recordSaved:false
+  };
+
+  function clamp(value,min,max) {
+    return Math.max(min,Math.min(max,value));
+  }
+
+  function fieldWidth() {
+    return ui.field.clientWidth;
+  }
+
+  function fieldHeight() {
+    return ui.field.clientHeight;
+  }
+
+  function updateBasket() {
+    ui.basket.style.transform = `translateX(${state.basketX}px)`;
+  }
+
+  function centerBasket() {
+    state.basketX = Math.max(0,(fieldWidth()-BASKET_WIDTH)/2);
+    updateBasket();
+  }
+
+  let fitFrame = 0;
+  function fitNumbers() {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(() => {
+      document.querySelectorAll(".fc-stat-value:not(.fc-lives),.fc-record-value,.fc-field-score-value").forEach(el => {
+        el.style.removeProperty("font-size");
+        el.style.removeProperty("white-space");
+        el.style.removeProperty("overflow-wrap");
+        if (!el.clientWidth) return;
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth && size > 8) {
+          size = Math.max(8,size-.5);
+          el.style.fontSize = size+"px";
+        }
+        if (el.scrollWidth > el.clientWidth) {
+          el.style.whiteSpace = "normal";
+          el.style.overflowWrap = "anywhere";
+        }
+      });
+    });
+  }
+
+  function updateDashboard() {
+    ui.level.textContent = String(state.level).padStart(2,"0");
+    ui.score.textContent = state.score.toLocaleString();
+    ui.fieldScoreValue.textContent = ui.score.textContent;
+    ui.caught.textContent = state.caught.toLocaleString();
+    ui.lives.textContent = "❤️".repeat(state.lives) +
+      "♡".repeat(3-state.lives);
+    fitNumbers();
+  }
+
+  function setStatus(status,label) {
+    ui.status.dataset.state = status;
+    ui.statusText.textContent = label;
+  }
+
+  function setStage(eyebrow,title,description) {
+    ui.eyebrow.textContent = eyebrow;
+    ui.title.textContent = title;
+    ui.description.textContent = description;
+  }
+
+  function selectFood() {
+    if (state.bonusRemaining <= 0 &&
+        !state.items.some(item => item.star && !item.removed) &&
+        Math.random() < STAR_CHANCE) {
+      return {emoji:"⭐", points:0, bomb:false, star:true};
+    }
+
+    const bombWeight = Math.min(12,3+state.level*.8);
+    const foodWeight = FOODS.reduce((sum,food) => sum+food.weight,0);
+    const total = foodWeight+bombWeight;
+
+    let choice = Math.random()*total;
+
+    for (const food of FOODS) {
+      choice -= food.weight;
+      if (choice < 0) return { ...food, bomb:false };
+    }
+
+    return { emoji:"💣", points:0, bomb:true };
+  }
+
+  function spawnItem() {
+    const type = selectFood();
+    const width = fieldWidth();
+
+    const x = Math.random()*Math.max(0,width-ITEM_SIZE);
+
+    const element = document.createElement("div");
+    element.className = "fc-item" + (type.star ? " is-star" : "");
+    element.textContent = type.emoji;
+    element.setAttribute("aria-hidden","true");
+
+    ui.field.appendChild(element);
+
+    const item = {
+      ...type,
+      element,
+      x,
+      y:-ITEM_SIZE,
+      speed:110+state.level*19+Math.random()*48,
+      removed:false
+    };
+
+    state.items.push(item);
+  }
+
+  function removeItem(item) {
+    item.removed = true;
+    item.element.remove();
+  }
+
+  function floatingText(text,x,y,bad=false) {
+    const element = document.createElement("div");
+    element.className = "fc-floating-score" + (bad ? " bad" : "");
+    element.textContent = text;
+    element.style.left = x+"px";
+    element.style.top = y+"px";
+    ui.field.appendChild(element);
+
+    setTimeout(() => element.remove(),700);
+  }
+
+  function catchItem(item) {
+    removeItem(item);
+
+    if (item.bomb) {
+      floatingText("BOOM!",item.x,item.y,true);
+      endGame("You caught a bomb!");
+      return;
+    }
+
+    if (item.star) {
+      state.bonusRemaining = STAR_SECONDS;
+      setStatus("bonus","⭐ 2× · "+STAR_SECONDS+"s");
+      floatingText("2× BONUS!",item.x,item.y);
+      return;
+    }
+
+    const points = item.points *
+      (state.bonusRemaining > 0 ? STAR_MULTIPLIER : 1);
+    state.score += points;
+    state.caught++;
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak,state.streak);
+
+    const newLevel = Math.floor(state.caught/12)+1;
+    if (newLevel > state.level) {
+      state.level = newLevel;
+      ui.message.textContent = "LEVEL "+state.level+" — Things are speeding up!";
+    }
+
+    floatingText("+"+points,item.x,item.y);
+    updateDashboard();
+  }
+
+  function missItem(item) {
+    removeItem(item);
+
+    if (item.bomb || item.star) return;
+
+    state.lives--;
+    state.streak = 0;
+    updateDashboard();
+
+    floatingText("−1 LIFE",item.x,fieldHeight()-65,true);
+
+    if (state.lives <= 0) {
+      endGame("You missed three food items!");
+    }
+  }
+
+  function clearItems() {
+    state.items.forEach(item => item.element.remove());
+    state.items = [];
+    ui.field.querySelectorAll(".fc-floating-score").forEach(el => el.remove());
+  }
+
+  function gameLoop(timestamp) {
+    if (!state.playing) return;
+
+    if (!state.lastFrame) state.lastFrame = timestamp;
+
+    const delta = Math.min((timestamp-state.lastFrame)/1000,.05);
+    state.lastFrame = timestamp;
+
+    if (state.bonusRemaining > 0) {
+      const previousSeconds = Math.ceil(state.bonusRemaining);
+      state.bonusRemaining = Math.max(0,state.bonusRemaining-delta);
+      const seconds = Math.ceil(state.bonusRemaining);
+      if (seconds === 0) {
+        setStatus("playing","CATCH THE FOOD");
+      } else if (seconds !== previousSeconds) {
+        setStatus("bonus","⭐ 2× · "+seconds+"s");
+      }
+    }
+
+    state.spawnElapsed += delta;
+
+    const spawnInterval = Math.max(.32,1.1-state.level*.065);
+
+    while (state.spawnElapsed >= spawnInterval) {
+      state.spawnElapsed -= spawnInterval;
+      spawnItem();
+    }
+
+    const basketLeft = state.basketX+11;
+    const basketRight = state.basketX+BASKET_WIDTH-11;
+    const basketTop = fieldHeight()-65;
+    const basketBottom = fieldHeight()-10;
+
+    for (const item of state.items) {
+      if (item.removed) continue;
+
+      const previousBottom = item.y+ITEM_SIZE;
+
+      item.y += item.speed*delta;
+      item.element.style.transform =
+        `translate(${item.x}px,${item.y}px)`;
+
+      const itemLeft = item.x+9;
+      const itemRight = item.x+ITEM_SIZE-9;
+      const itemBottom = item.y+ITEM_SIZE;
+
+      const horizontalOverlap =
+        itemRight > basketLeft &&
+        itemLeft < basketRight;
+
+      const verticalOverlap =
+        itemBottom >= basketTop &&
+        previousBottom <= basketBottom;
+
+      if (horizontalOverlap && verticalOverlap) {
+        catchItem(item);
+        if (!state.playing) break;
+      } else if (item.y > fieldHeight()) {
+        missItem(item);
+        if (!state.playing) break;
+      }
+    }
+
+    state.items = state.items.filter(item => !item.removed);
+
+    if (state.playing) {
+      state.animationId = requestAnimationFrame(gameLoop);
+    }
+  }
+
+  function startGame() {
+    if (state.animationId !== null) {
+      cancelAnimationFrame(state.animationId);
+      state.animationId = null;
+    }
+
+    clearItems();
+
+    state.playing = true;
+    state.score = 0;
+    state.caught = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.lives = 3;
+    state.level = 1;
+    state.lastFrame = 0;
+    state.spawnElapsed = 0;
+    state.bonusRemaining = 0;
+    state.recordSaved = false;
+
+    centerBasket();
+    updateDashboard();
+
+    ui.overlay.classList.add("fc-hidden");
+    ui.fieldScore.classList.remove("fc-hidden");
+    ui.restart.classList.remove("fc-hidden");
+    ui.recordForm.classList.add("fc-hidden");
+    ui.initials.value = "";
+
+    setStatus("playing","CATCH THE FOOD");
+    setStage(
+      "THE ARCADE CHALLENGE",
+      "Catch what you can.",
+      "Collect food, avoid bombs, and keep moving!"
+    );
+
+    ui.message.textContent = "Catch food to score. Missing food costs a life.";
+
+    state.animationId = requestAnimationFrame(gameLoop);
+  }
+
+  function endGame(reason) {
+    if (!state.playing) return;
+
+    state.playing = false;
+    state.bonusRemaining = 0;
+    ui.fieldScore.classList.add("fc-hidden");
+
+    if (state.animationId !== null) {
+      cancelAnimationFrame(state.animationId);
+      state.animationId = null;
+    }
+
+    clearItems();
+
+    setStatus("over","GAME OVER");
+    setStage(
+      "YOUR RUN IS COMPLETE",
+      "Well played.",
+      reason+" You reached level "+state.level+"."
+    );
+
+    ui.overlayIcon.textContent = "🧺";
+    ui.overlayTitle.textContent = "Game over.";
+    ui.overlayDescription.textContent = reason;
+    ui.finalScore.textContent = state.score.toLocaleString()+" POINTS";
+    ui.finalScore.classList.remove("fc-hidden");
+    ui.start.textContent = "PLAY AGAIN →";
+    ui.overlay.classList.remove("fc-hidden");
+    ui.restart.classList.add("fc-hidden");
+
+    if (state.score > 0 && qualifiesForRecord(state.score,state.bestStreak)) {
+      ui.recordForm.classList.remove("fc-hidden");
+    }
+  }
+
+  function getRecords() {
+    try {
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+      if (!Array.isArray(records)) return [];
+
+      return records.filter(record =>
+        record &&
+        /^[A-Z]{3}$/.test(record.initials) &&
+        Number.isFinite(record.score) &&
+        record.score >= 0
+      ).map(record => ({
+        ...record,
+        streak: Number.isSafeInteger(record.streak) && record.streak >= 0
+          ? record.streak : null
+      })).sort(compareRecords).slice(0,MAX_RECORDS);
+    } catch {
+      return [];
+    }
+  }
+
+  function compareRecords(a,b) {
+    return b.score-a.score || (b.streak ?? -1)-(a.streak ?? -1);
+  }
+
+  function qualifiesForRecord(score,streak) {
+    const records = getRecords();
+    return records.length < MAX_RECORDS ||
+      compareRecords({score,streak},records[records.length-1]) < 0;
+  }
+
+  function renderLeaderboard() {
+    ui.leaderboard.replaceChildren();
+    const records = getRecords();
+
+    if (!records.length) {
+      const p = document.createElement("p");
+      p.className = "fc-empty";
+      p.textContent = "No records yet. Play your first game and claim the top spot.";
+      ui.leaderboard.appendChild(p);
+      return;
+    }
+
+    const header = document.createElement("div");
+    header.className = "fc-record-row fc-record-head";
+    ["#","Name","Streak","Score"].forEach((label,index) => {
+      const column = document.createElement("span");
+      if (index >= 2) column.style.textAlign = "right";
+      column.textContent = label;
+      header.appendChild(column);
+    });
+    ui.leaderboard.appendChild(header);
+
+    records.forEach((record,index) => {
+      const row = document.createElement("div");
+      row.className = "fc-record-row";
+
+      const rank = document.createElement("span");
+      rank.className = "fc-rank";
+      rank.textContent = String(index+1).padStart(2,"0");
+
+      const initials = document.createElement("span");
+      initials.className = "fc-initials";
+      initials.textContent = record.initials;
+
+      const streak = document.createElement("span");
+      streak.className = "fc-record-streak fc-record-value";
+      streak.textContent = record.streak === null ? "—" : record.streak.toLocaleString();
+      if (record.streak === null) streak.title = "Streak not recorded in older games";
+
+      const score = document.createElement("span");
+      score.className = "fc-record-score fc-record-value";
+      score.textContent = record.score.toLocaleString();
+
+      row.append(rank,initials,streak,score);
+      ui.leaderboard.appendChild(row);
+    });
+    fitNumbers();
+  }
+
+  function saveRecord(initials) {
+    const records = getRecords();
+    records.push({
+      initials,
+      score:state.score,
+      streak:state.bestStreak,
+      level:state.level,
+      date:new Date().toISOString()
+    });
+    records.sort(compareRecords);
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(records.slice(0,MAX_RECORDS))
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /* POINTER AND TOUCH CONTROL */
+
+  function moveBasketFromPointer(event) {
+    if (!state.playing) return;
+
+    const rect = ui.field.getBoundingClientRect();
+    const x = event.clientX-rect.left-BASKET_WIDTH/2;
+
+    state.basketX = clamp(
+      x,
+      0,
+      Math.max(0,fieldWidth()-BASKET_WIDTH)
+    );
+
+    updateBasket();
+  }
+
+  ui.field.addEventListener("pointermove",moveBasketFromPointer);
+
+  ui.field.addEventListener("pointerdown",event => {
+    if (!state.playing) return;
+    ui.field.setPointerCapture(event.pointerId);
+    moveBasketFromPointer(event);
+  });
+
+  window.addEventListener("resize",() => {
+    state.basketX = clamp(
+      state.basketX,
+      0,
+      Math.max(0,fieldWidth()-BASKET_WIDTH)
+    );
+    updateBasket();
+  });
+
+  /* BUTTONS */
+
+  ui.start.addEventListener("click",startGame);
+
+  ui.restart.addEventListener("click",() => {
+    if (confirm("Restart the game? Your current score will be lost.")) {
+      startGame();
+    }
+  });
+
+  ui.initials.addEventListener("input",() => {
+    ui.initials.value = ui.initials.value
+      .toUpperCase()
+      .replace(/[^A-Z]/g,"")
+      .slice(0,3);
+  });
+
+  ui.recordForm.addEventListener("submit",event => {
+    event.preventDefault();
+
+    if (state.playing || state.recordSaved) return;
+
+    const initials = ui.initials.value.trim().toUpperCase();
+
+    if (!/^[A-Z]{3}$/.test(initials)) return;
+    if (!qualifiesForRecord(state.score,state.bestStreak)) return;
+
+    if (!saveRecord(initials)) {
+      ui.message.textContent = "Unable to save. Check your browser storage settings.";
+      return;
+    }
+
+    state.recordSaved = true;
+    ui.recordForm.classList.add("fc-hidden");
+    ui.message.textContent = "RECORD SAVED — WELL PLAYED!";
+    renderLeaderboard();
+  });
+
+  /* INITIALIZE */
+
+  window.addEventListener("resize",fitNumbers);
+  if (document.fonts) document.fonts.ready.then(fitNumbers);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(fitNumbers);
+    observer.observe(ui.leaderboard);
+    observer.observe(ui.score.closest(".fc-dashboard"));
+    observer.observe(ui.field);
+  }
+
+  centerBasket();
+  updateDashboard();
+  renderLeaderboard();
+
+})();
+
+/* SHARED MOBILE NAVIGATION */
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click",() => {
+    const open = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+  });
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    link.addEventListener("click",() => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+    });
+  });
+}
+
+const currentYear = document.getElementById("current-year");
+if (currentYear) currentYear.textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

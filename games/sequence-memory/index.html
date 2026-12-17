@@ -1,0 +1,1201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequence Memory | Panda Pages</title>
+<meta name="description" content="Test your memory with Sequence Memory at Panda Pages. Watch the pattern, repeat the sequence, and see how far you can go.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+
+<style>
+:root {
+  --sm-green:#476854;
+  --sm-green-dark:#36523f;
+  --sm-ink:#292b28;
+  --sm-muted:#777a74;
+  --sm-paper:#f7f7f4;
+  --sm-line:#e8e8e2;
+  --sm-red:#b95d57;
+}
+
+.sm-page {
+  background:var(--sm-paper);
+  color:var(--sm-ink);
+  font-family:'Manrope',sans-serif;
+}
+.sm-page *, .sm-page *::before, .sm-page *::after {
+  box-sizing:border-box;
+}
+
+.sm-section { padding:65px 0 90px; }
+.sm-container {
+  width:min(1200px,calc(100% - 48px));
+  margin:0 auto;
+}
+.sm-back {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--sm-muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-decoration:none;
+  margin-bottom:30px;
+}
+.sm-back:hover { color:var(--sm-green); }
+
+.sm-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:34px;
+}
+.sm-eyebrow {
+  margin:0 0 14px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--sm-green);
+}
+.sm-heading h2 {
+  margin:0;
+  font:500 clamp(36px,4.5vw,57px)/1.05 'Cormorant Garamond',serif;
+  letter-spacing:-1px;
+}
+.sm-heading h2 em {
+  color:var(--sm-green);
+  font-weight:400;
+}
+.sm-heading-description {
+  max-width:350px;
+  margin:0;
+  color:var(--sm-muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.sm-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:24px;
+  align-items:start;
+}
+.sm-main { min-width:0; }
+
+.sm-dashboard {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding:23px 27px;
+  margin-bottom:20px;
+  background:white;
+  border:1px solid var(--sm-line);
+  border-radius:12px;
+}
+.sm-stat {
+  padding:0 18px;
+  border-right:1px solid var(--sm-line);
+}
+.sm-stat:first-child { padding-left:0; }
+.sm-stat:last-child { border-right:0; padding-right:0; }
+.sm-stat-label {
+  display:block;
+  color:var(--sm-muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  margin-bottom:9px;
+}
+.sm-stat-value {
+  display:block;
+  font:600 35px/1 'Cormorant Garamond',serif;
+  font-variant-numeric:tabular-nums;
+}
+
+.sm-panel {
+  background:white;
+  border:1px solid var(--sm-line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.sm-panel-top {
+  padding:20px 27px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--sm-line);
+}
+.sm-panel-label {
+  color:var(--sm-muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.4px;
+}
+.sm-status {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border-radius:30px;
+  border:1px solid var(--sm-line);
+  background:var(--sm-paper);
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.sm-status-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a2aaa1;
+}
+.sm-status[data-state="watch"] .sm-status-dot { background:#b28a53; }
+.sm-status[data-state="repeat"] .sm-status-dot { background:#6caa75; }
+.sm-status[data-state="over"] .sm-status-dot { background:var(--sm-red); }
+
+.sm-panel-body {
+  padding:30px 30px 36px;
+  text-align:center;
+}
+.sm-stage-eyebrow {
+  margin:0 0 10px;
+  color:var(--sm-green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.sm-stage-title {
+  margin:0 0 9px;
+  font:500 clamp(30px,4vw,42px)/1.1 'Cormorant Garamond',serif;
+}
+.sm-stage-description {
+  max-width:450px;
+  min-height:22px;
+  margin:0 auto;
+  color:var(--sm-muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* THE FOUR TILES */
+
+.sm-board {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  width:min(100%,390px);
+  margin:32px auto 24px;
+  padding:15px;
+  background:#f4f5f0;
+  border:1px solid #e5e9e1;
+  border-radius:24px;
+}
+
+.sm-tile {
+  position:relative;
+  aspect-ratio:1;
+  border:0;
+  border-radius:17px;
+  cursor:default;
+  opacity:.76;
+  transform:scale(1);
+  transition:
+    opacity .13s ease,
+    transform .13s ease,
+    filter .13s ease,
+    box-shadow .13s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sm-tile::after {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:11px;
+  pointer-events:none;
+}
+.sm-tile[data-color="green"] { background:#719b7c; }
+.sm-tile[data-color="red"] { background:#c78079; }
+.sm-tile[data-color="yellow"] { background:#d4b86f; }
+.sm-tile[data-color="blue"] { background:#799cbd; }
+
+.sm-tile.is-lit {
+  opacity:1;
+  transform:scale(1.035);
+  filter:brightness(1.32) saturate(1.35);
+  box-shadow:0 0 0 5px rgba(71,104,84,.09),0 0 26px rgba(255,255,255,.8);
+}
+.sm-tile.is-playable { cursor:pointer; }
+.sm-tile.is-playable:hover { opacity:.95; }
+.sm-tile:focus-visible {
+  outline:3px solid var(--sm-green);
+  outline-offset:4px;
+}
+.sm-tile:disabled { opacity:.76; }
+.sm-tile:disabled.is-lit { opacity:1; }
+
+.sm-controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.sm-button {
+  min-height:46px;
+  padding:0 26px;
+  border:1px solid var(--sm-green);
+  border-radius:7px;
+  background:var(--sm-green);
+  color:white;
+  font:700 10px 'Manrope',sans-serif;
+  letter-spacing:1.3px;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.sm-button:hover:not(:disabled) {
+  background:var(--sm-green-dark);
+  transform:translateY(-2px);
+}
+.sm-button-secondary {
+  background:white;
+  color:var(--sm-ink);
+  border-color:var(--sm-line);
+}
+.sm-button-secondary:hover:not(:disabled) {
+  background:var(--sm-paper);
+}
+.sm-hidden { display:none!important; }
+.sm-message {
+  min-height:20px;
+  margin:18px 0 0;
+  color:var(--sm-muted);
+  font-size:11px;
+}
+
+/* SIDEBAR */
+
+.sm-sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.sm-side-card {
+  background:white;
+  border:1px solid var(--sm-line);
+  border-radius:12px;
+  padding:25px 23px;
+}
+.sm-side-kicker {
+  margin:0 0 9px;
+  color:var(--sm-green);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.7px;
+}
+.sm-side-title {
+  margin:0 0 18px;
+  font:500 29px/1.1 'Cormorant Garamond',serif;
+}
+.sm-record-row {
+  display:grid;
+  grid-template-columns:22px 37px minmax(0,1fr) minmax(0,1.3fr);
+  align-items:center;
+  gap:6px;
+  padding:13px 0;
+  border-bottom:1px solid var(--sm-line);
+}
+.sm-record-row:last-child { border:0; }
+.sm-record-head {
+  color:var(--sm-muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.45px;
+  text-transform:uppercase;
+  padding:0 0 10px;
+}
+.sm-rank { color:var(--sm-muted); font-size:11px; }
+.sm-initials { font-size:12px; font-weight:700; letter-spacing:1.1px; }
+.sm-record-streak,.sm-record-score {
+  min-width:0;
+  text-align:right;
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.sm-record-streak { color:var(--sm-green); }
+.sm-record-value {
+  display:block;
+  min-width:0;
+  white-space:nowrap;
+}
+.sm-dashboard .sm-stat-value { white-space:nowrap; }
+.sm-empty {
+  margin:0;
+  color:var(--sm-muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.sm-side-note {
+  margin:17px 0 0;
+  color:var(--sm-muted);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.sm-rule {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+.sm-rule:last-child { margin-bottom:0; }
+.sm-rule-number {
+  flex-shrink:0;
+  width:26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--sm-paper);
+  color:var(--sm-green);
+  font-size:10px;
+  font-weight:700;
+}
+.sm-rule strong {
+  display:block;
+  font-size:11px;
+  margin-bottom:4px;
+}
+.sm-rule p {
+  margin:0;
+  color:var(--sm-muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+/* SAVE RECORD */
+
+.sm-record-form {
+  width:min(270px,100%);
+  margin:20px auto 0;
+}
+.sm-record-form label {
+  display:block;
+  margin-bottom:9px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.sm-record-input {
+  width:100%;
+  height:47px;
+  margin-bottom:12px;
+  border:1px solid var(--sm-line);
+  border-radius:7px;
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:8px;
+  font:700 19px 'Manrope',sans-serif;
+}
+.sm-record-input:focus {
+  outline:2px solid var(--sm-green);
+  outline-offset:2px;
+}
+
+@media(max-width:900px) {
+  .sm-layout { grid-template-columns:minmax(0,1fr); }
+  .sm-sidebar {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:650px) {
+  .sm-container { width:calc(100% - 28px); }
+  .sm-section { padding:42px 0 60px; }
+  .sm-heading { display:block; margin-bottom:28px; }
+  .sm-heading-description { margin-top:16px; }
+  .sm-dashboard { padding:17px 12px; margin-bottom:14px; }
+  .sm-stat { padding:0 7px; }
+  .sm-stat-label { font-size:8px; letter-spacing:.6px; }
+  .sm-stat-value { font-size:28px; }
+  .sm-panel-top { padding:17px; }
+  .sm-panel-label { font-size:9px; }
+  .sm-status { font-size:9px; padding:8px 10px; }
+  .sm-panel-body { padding:25px 15px 30px; }
+  .sm-board { gap:10px; padding:10px; border-radius:17px; }
+  .sm-tile { border-radius:12px; }
+  .sm-tile::after { inset:6px; border-radius:8px; }
+  .sm-sidebar { grid-template-columns:1fr; gap:14px; }
+  .sm-side-card { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sm-tile,.sm-button { transition:none; }
+}
+</style>
+</head>
+
+<body class="game-interface">
+
+<header class="site-header">
+
+    <a href="../../" class="brand" aria-label="Home">
+      <img src="../../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../../">HOME</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../free-stuff/">FREE STUFF</a>
+      <a href="../" class="active" aria-current="page">GAMES</a>
+      <a href="../../blog/">BLOG</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+<main class="sm-page">
+
+  <!-- HERO — SAME AS OTHER GAMES -->
+
+  <section class="pg-hero">
+    <div class="pg-hero-image"></div>
+    <div class="pg-hero-shade"></div>
+
+    <div class="pg-hero-content">
+      <p class="pg-hero-kicker">PLAY • THINK • REMEMBER</p>
+      <h1>SEQUENCE MEMORY</h1>
+      <p class="pg-hero-subtitle">
+        Watch the pattern, repeat the sequence,
+        and challenge your memory.
+      </p>
+    </div>
+
+    <div class="pg-hero-bottom">
+      <span>DISCOVER</span>
+      <span class="pg-hero-bottom-line"></span>
+      <span>PLAY &amp; ENJOY</span>
+    </div>
+  </section>
+
+  <section class="sm-section game-section" id="sequence-memory">
+    <div class="sm-container game-container">
+
+      <a href="../" class="sm-back game-back">
+        <span aria-hidden="true">←</span> BACK TO ALL GAMES
+      </a>
+
+      <div class="sm-heading game-intro">
+        <div>
+          <p class="sm-eyebrow game-eyebrow">03 / THE MEMORY CHALLENGE</p>
+          <h2>Follow the <em>pattern.</em></h2>
+        </div>
+        <p class="sm-heading-description game-intro-copy">
+          Watch the colored tiles light up, then repeat the
+          pattern in the same order. Each round adds one
+          more step. How far can your memory take you?
+        </p>
+      </div>
+
+      <div class="sm-layout">
+        <div class="sm-main">
+
+          <!-- FOUR-STAT DASHBOARD -->
+
+          <div class="sm-dashboard game-dashboard" aria-label="Game statistics">
+            <div class="sm-stat game-stat">
+              <span class="sm-stat-label game-stat-label">ROUND</span>
+              <span class="sm-stat-value game-stat-value" id="sm-round">01</span>
+            </div>
+            <div class="sm-stat game-stat">
+              <span class="sm-stat-label game-stat-label">SCORE</span>
+              <span class="sm-stat-value game-stat-value" id="sm-score">0</span>
+            </div>
+            <div class="sm-stat game-stat">
+              <span class="sm-stat-label game-stat-label">STREAK</span>
+              <span class="sm-stat-value game-stat-value" id="sm-streak">0</span>
+            </div>
+            <div class="sm-stat game-stat">
+              <span class="sm-stat-label game-stat-label">BEST</span>
+              <span class="sm-stat-value game-stat-value" id="sm-best">0</span>
+            </div>
+          </div>
+
+          <div class="sm-panel">
+            <div class="sm-panel-top">
+              <span class="sm-panel-label">SEQUENCE MEMORY CHALLENGE</span>
+              <div class="sm-status" id="sm-status" data-state="ready">
+                <span class="sm-status-dot"></span>
+                <span id="sm-status-text">READY TO PLAY</span>
+              </div>
+            </div>
+
+            <div class="sm-panel-body">
+              <p class="sm-stage-eyebrow" id="sm-stage-eyebrow">THE CHALLENGE</p>
+              <h2 class="sm-stage-title" id="sm-stage-title">Ready to remember?</h2>
+              <p class="sm-stage-description" id="sm-stage-description">
+                Watch the colored tiles, then repeat their sequence.
+              </p>
+
+              <div class="sm-board" role="group" aria-label="Sequence memory tiles">
+                <button class="sm-tile" data-tile="0" data-color="green"
+                  aria-label="Green tile, keyboard 1" disabled></button>
+                <button class="sm-tile" data-tile="1" data-color="red"
+                  aria-label="Red tile, keyboard 2" disabled></button>
+                <button class="sm-tile" data-tile="2" data-color="yellow"
+                  aria-label="Yellow tile, keyboard 3" disabled></button>
+                <button class="sm-tile" data-tile="3" data-color="blue"
+                  aria-label="Blue tile, keyboard 4" disabled></button>
+              </div>
+
+              <div class="sm-controls">
+                <button class="sm-button" id="sm-start" type="button">
+                  START GAME →
+                </button>
+                <button class="sm-button sm-button-secondary sm-hidden"
+                  id="sm-restart" type="button">RESTART</button>
+                <button class="sm-button sm-button-secondary" id="sm-sound"
+                  type="button" aria-pressed="true">SOUND ON ♫</button>
+              </div>
+
+              <p class="sm-message" id="sm-message" role="status" aria-live="polite">
+                Use your mouse, touch, or keys 1–4.
+              </p>
+
+              <form class="sm-record-form sm-hidden" id="sm-record-form">
+                <label for="sm-initials">SAVE YOUR PERSONAL RECORD</label>
+                <input id="sm-initials" class="sm-record-input"
+                  type="text" maxlength="3" minlength="3"
+                  pattern="[A-Z]{3}" placeholder="AAA"
+                  autocomplete="off" autocapitalize="characters"
+                  spellcheck="false" required>
+                <button class="sm-button" type="submit">SAVE RECORD</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sm-sidebar">
+          <section class="sm-side-card">
+            <p class="sm-side-kicker">YOUR RECORDS</p>
+            <h2 class="sm-side-title">High scores.</h2>
+            <div id="sm-leaderboard">
+              <p class="sm-empty">No records yet. Play your first game and claim the top spot.</p>
+            </div>
+            <p class="sm-side-note">
+              Personal records are saved on this device.
+            </p>
+          </section>
+
+          <section class="sm-side-card">
+            <p class="sm-side-kicker">THE RULES</p>
+            <h2 class="sm-side-title">How to play.</h2>
+
+            <div class="sm-rule">
+              <span class="sm-rule-number">01</span>
+              <div>
+                <strong>Watch</strong>
+                <p>Pay attention as the colored tiles light up in order.</p>
+              </div>
+            </div>
+            <div class="sm-rule">
+              <span class="sm-rule-number">02</span>
+              <div>
+                <strong>Repeat</strong>
+                <p>Tap the tiles in the exact same order.</p>
+              </div>
+            </div>
+            <div class="sm-rule">
+              <span class="sm-rule-number">03</span>
+              <div>
+                <strong>Advance</strong>
+                <p>Every correct sequence adds another tile to remember.</p>
+              </div>
+            </div>
+            <div class="sm-rule">
+              <span class="sm-rule-number">04</span>
+              <div>
+                <strong>Stay focused</strong>
+                <p>One incorrect tile ends the game.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="sm-side-card">
+            <p class="sm-side-kicker">QUICK TIP</p>
+            <h2 class="sm-side-title">Find your rhythm.</h2>
+            <p class="sm-side-note" style="margin-top:0">
+              Try remembering the pattern as a rhythm rather
+              than four separate colors. The longer the
+              sequence gets, the more this can help.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../../reading-challenges/">READING CHALLENGES</a>
+        <a href="../../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const tiles = [...document.querySelectorAll(".sm-tile")];
+
+  const ui = {
+    round:$("sm-round"),
+    score:$("sm-score"),
+    streak:$("sm-streak"),
+    best:$("sm-best"),
+    status:$("sm-status"),
+    statusText:$("sm-status-text"),
+    eyebrow:$("sm-stage-eyebrow"),
+    title:$("sm-stage-title"),
+    description:$("sm-stage-description"),
+    message:$("sm-message"),
+    start:$("sm-start"),
+    restart:$("sm-restart"),
+    sound:$("sm-sound"),
+    form:$("sm-record-form"),
+    initials:$("sm-initials"),
+    leaderboard:$("sm-leaderboard")
+  };
+
+  const STORAGE_KEY = "pandapages-sequencememory-records-v1";
+  const MAX_RECORDS = 5;
+  const BEST_STREAK_KEY = "pandapages-sequencememory-best-streak-v1";
+  const FREQUENCIES = [329.63,261.63,392,440];
+
+  const state = {
+    sequence:[],
+    inputIndex:0,
+    round:1,
+    score:0,
+    streak:0,
+    phase:"ready",
+    runId:0,
+    soundEnabled:true,
+    audioContext:null,
+    recordSaved:false
+  };
+
+  const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+
+  function setStatus(phase,label) {
+    state.phase = phase;
+    ui.status.dataset.state = phase;
+    ui.statusText.textContent = label;
+  }
+
+  function setStage(eyebrow,title,description) {
+    ui.eyebrow.textContent = eyebrow;
+    ui.title.textContent = title;
+    ui.description.textContent = description;
+  }
+
+  // Retain full scores and prevent long numbers from crowding adjacent columns.
+  let fitFrame = 0;
+  function fitNumbers() {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(() => {
+      document.querySelectorAll(".sm-stat-value,.sm-record-value").forEach(el => {
+        el.style.removeProperty("font-size");
+        el.style.removeProperty("white-space");
+        el.style.removeProperty("overflow-wrap");
+        if (!el.clientWidth) return;
+        const normal = parseFloat(getComputedStyle(el).fontSize);
+        let size = normal;
+        while (el.scrollWidth > el.clientWidth && size > 8) {
+          size = Math.max(8,size-.5);
+          el.style.fontSize = size+"px";
+        }
+        if (el.scrollWidth > el.clientWidth) {
+          el.style.whiteSpace = "normal";
+          el.style.overflowWrap = "anywhere";
+        }
+      });
+    });
+  }
+
+  function updateDashboard() {
+    ui.round.textContent = String(state.round).padStart(2,"0");
+    ui.score.textContent = state.score.toLocaleString();
+    ui.streak.textContent = state.streak;
+    ui.best.textContent = getBestStreak();
+    fitNumbers();
+  }
+
+  function setPlayable(enabled) {
+    tiles.forEach(tile => {
+      tile.disabled = !enabled;
+      tile.classList.toggle("is-playable",enabled);
+    });
+  }
+
+  function clearLights() {
+    tiles.forEach(tile => tile.classList.remove("is-lit"));
+  }
+
+  function playTone(index,duration=260) {
+    if (!state.soundEnabled) return;
+
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!state.audioContext) {
+        state.audioContext = new AudioContextClass();
+      }
+
+      if (state.audioContext.state === "suspended") {
+        state.audioContext.resume().catch(() => {});
+      }
+
+      const ctx = state.audioContext;
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = FREQUENCIES[index];
+
+      gain.gain.setValueAtTime(.0001,ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.09,ctx.currentTime+.015);
+      gain.gain.exponentialRampToValueAtTime(
+        .0001,
+        ctx.currentTime+duration/1000
+      );
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime+duration/1000+.02);
+    } catch {}
+  }
+
+  function flashTile(index,duration=360) {
+    const tile = tiles[index];
+    tile.classList.add("is-lit");
+    playTone(index,duration);
+
+    setTimeout(() => tile.classList.remove("is-lit"),duration);
+  }
+
+  async function playSequence(runId) {
+    setStatus("watch","WATCH CLOSELY");
+    setPlayable(false);
+    clearLights();
+
+    setStage(
+      "PHASE 01 / WATCH",
+      "Watch the pattern.",
+      "Remember the order in which the tiles light up."
+    );
+
+    ui.message.textContent = "Watch carefully. Your turn is coming.";
+
+    await wait(650);
+    if (runId !== state.runId) return;
+
+    const duration = Math.max(210,540-state.round*15);
+    const gap = Math.max(130,240-state.round*5);
+
+    for (const index of state.sequence) {
+      if (runId !== state.runId) return;
+
+      flashTile(index,duration);
+      await wait(duration+gap);
+    }
+
+    if (runId !== state.runId) return;
+
+    state.inputIndex = 0;
+    setStatus("repeat","YOUR TURN");
+    setPlayable(true);
+
+    setStage(
+      "PHASE 02 / REPEAT",
+      "Your turn.",
+      "Repeat the complete sequence in the correct order."
+    );
+
+    ui.message.textContent =
+      "STEP 1 OF "+state.sequence.length;
+  }
+
+  function beginRound() {
+    const runId = state.runId;
+
+    state.sequence.push(Math.floor(Math.random()*4));
+    state.inputIndex = 0;
+
+    updateDashboard();
+    playSequence(runId);
+  }
+
+  function startGame() {
+    state.runId++;
+    state.sequence = [];
+    state.inputIndex = 0;
+    state.round = 1;
+    state.score = 0;
+    state.streak = 0;
+    state.recordSaved = false;
+
+    ui.form.classList.add("sm-hidden");
+    ui.initials.value = "";
+    ui.start.classList.add("sm-hidden");
+    ui.restart.classList.remove("sm-hidden");
+
+    clearLights();
+    setPlayable(false);
+    updateDashboard();
+
+    beginRound();
+  }
+
+  function handleInput(index) {
+    if (state.phase !== "repeat") return;
+
+    flashTile(index,220);
+
+    const expected = state.sequence[state.inputIndex];
+
+    if (index !== expected) {
+      finishGame();
+      return;
+    }
+
+    state.inputIndex++;
+    state.score++;
+    ui.score.textContent = state.score.toLocaleString();
+    fitNumbers();
+
+    if (state.inputIndex === state.sequence.length) {
+      completeRound();
+    } else {
+      ui.message.textContent =
+        "STEP "+(state.inputIndex+1)+" OF "+state.sequence.length;
+    }
+  }
+
+  function completeRound() {
+    setPlayable(false);
+    setStatus("complete","ROUND COMPLETE");
+
+    const points = state.sequence.length;
+    state.streak++;
+    recordBestStreak();
+
+    updateDashboard();
+
+    setStage(
+      "PERFECT SEQUENCE",
+      "Beautifully remembered!",
+      "Get ready. The next round adds one more step."
+    );
+
+    ui.message.textContent = "+"+points+(points===1 ? " POINT" : " POINTS");
+
+    const runId = state.runId;
+
+    setTimeout(() => {
+      if (runId !== state.runId) return;
+      state.round++;
+      beginRound();
+    },1100);
+  }
+
+  function finishGame() {
+    state.runId++;
+    setPlayable(false);
+    setStatus("over","GAME OVER");
+
+    setStage(
+      "YOUR RUN IS COMPLETE",
+      "Well played.",
+      "One wrong tile ends the challenge. Try again and beat your best."
+    );
+
+    ui.message.textContent =
+      "FINAL SCORE: "+state.score.toLocaleString();
+
+    ui.start.textContent = "PLAY AGAIN →";
+    ui.start.classList.remove("sm-hidden");
+    ui.restart.classList.add("sm-hidden");
+
+    if (state.score > 0 && qualifiesForRecord(state.streak,state.score)) {
+      ui.form.classList.remove("sm-hidden");
+    }
+  }
+
+  function getRecords() {
+    try {
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+      if (!Array.isArray(records)) return [];
+
+      return records.filter(record =>
+        record &&
+        /^[A-Z]{3}$/.test(record.initials) &&
+        Number.isFinite(record.score) &&
+        record.score >= 0
+      ).map(record => {
+        if (Number.isSafeInteger(record.streak) && record.streak >= 0) {
+          return record;
+        }
+        // Old scores awarded 100 points per tile in completed rounds.
+        // Partial-round input was not recorded and cannot be recovered.
+        const score = Math.floor(record.score/100);
+        const streak = Math.floor((Math.sqrt(8*score+1)-1)/2);
+        return {...record,score,streak};
+      }).sort(compareRecords).slice(0,MAX_RECORDS);
+    } catch {
+      return [];
+    }
+  }
+
+  function compareRecords(a,b) {
+    return b.streak-a.streak || b.score-a.score;
+  }
+
+  let bestStreak = 0;
+  try {
+    bestStreak = Math.max(0,Math.floor(Number(localStorage.getItem(BEST_STREAK_KEY)))||0);
+  } catch {}
+
+  function getBestStreak() {
+    return Math.max(bestStreak,state.streak,0,...getRecords().map(record => record.streak));
+  }
+
+  function recordBestStreak() {
+    bestStreak = getBestStreak();
+    try {
+      localStorage.setItem(BEST_STREAK_KEY,String(bestStreak));
+    } catch {}
+  }
+
+  function qualifiesForRecord(streak,score) {
+    const records = getRecords();
+    return records.length < MAX_RECORDS ||
+      compareRecords({streak,score},records[records.length-1]) < 0;
+  }
+
+  function renderLeaderboard() {
+    ui.leaderboard.replaceChildren();
+
+    const records = getRecords();
+
+    if (!records.length) {
+      const p = document.createElement("p");
+      p.className = "sm-empty";
+      p.textContent =
+        "No records yet. Play your first game and claim the top spot.";
+      ui.leaderboard.appendChild(p);
+      return;
+    }
+
+    const header = document.createElement("div");
+    header.className = "sm-record-row sm-record-head";
+    ["#","Name","Streak","Score"].forEach((label,index) => {
+      const column = document.createElement("span");
+      if (index >= 2) column.style.textAlign = "right";
+      column.textContent = label;
+      header.appendChild(column);
+    });
+    ui.leaderboard.appendChild(header);
+
+    records.forEach((record,index) => {
+      const row = document.createElement("div");
+      row.className = "sm-record-row";
+
+      const rank = document.createElement("span");
+      rank.className = "sm-rank";
+      rank.textContent = String(index+1).padStart(2,"0");
+
+      const initials = document.createElement("span");
+      initials.className = "sm-initials";
+      initials.textContent = record.initials;
+
+      const streak = document.createElement("span");
+      streak.className = "sm-record-streak sm-record-value";
+      streak.textContent = record.streak.toLocaleString();
+
+      const score = document.createElement("span");
+      score.className = "sm-record-score sm-record-value";
+      score.textContent = record.score.toLocaleString();
+
+      row.append(rank,initials,streak,score);
+      ui.leaderboard.appendChild(row);
+    });
+    fitNumbers();
+  }
+
+  function saveRecord(initials) {
+    const records = getRecords();
+    records.push({
+      initials,
+      score:state.score,
+      streak:state.streak,
+      round:state.round,
+      date:new Date().toISOString()
+    });
+    records.sort(compareRecords);
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(records.slice(0,MAX_RECORDS))
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  tiles.forEach((tile,index) => {
+    tile.addEventListener("click",() => handleInput(index));
+  });
+
+  document.addEventListener("keydown",event => {
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement
+    ) return;
+
+    const index = ["1","2","3","4"].indexOf(event.key);
+    if (index !== -1) handleInput(index);
+  });
+
+  ui.start.addEventListener("click",startGame);
+
+  ui.restart.addEventListener("click",() => {
+    if (confirm("Restart the game? Your current progress will be lost.")) {
+      startGame();
+    }
+  });
+
+  ui.sound.addEventListener("click",() => {
+    state.soundEnabled = !state.soundEnabled;
+    ui.sound.textContent = state.soundEnabled ?
+      "SOUND ON ♫" : "SOUND OFF";
+    ui.sound.setAttribute("aria-pressed",String(state.soundEnabled));
+  });
+
+  ui.initials.addEventListener("input",() => {
+    ui.initials.value = ui.initials.value
+      .toUpperCase()
+      .replace(/[^A-Z]/g,"")
+      .slice(0,3);
+  });
+
+  ui.form.addEventListener("submit",event => {
+    event.preventDefault();
+
+    if (state.phase !== "over" || state.recordSaved) return;
+
+    const initials = ui.initials.value.trim().toUpperCase();
+    if (!/^[A-Z]{3}$/.test(initials)) return;
+    if (!qualifiesForRecord(state.streak,state.score)) return;
+
+    if (!saveRecord(initials)) {
+      ui.message.textContent = "Unable to save. Check browser storage settings.";
+      return;
+    }
+
+    state.recordSaved = true;
+    ui.form.classList.add("sm-hidden");
+    ui.message.textContent = "RECORD SAVED — WELL PLAYED!";
+    renderLeaderboard();
+    updateDashboard();
+  });
+
+  window.addEventListener("resize",fitNumbers);
+  if (document.fonts) document.fonts.ready.then(fitNumbers);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(fitNumbers);
+    observer.observe(ui.leaderboard);
+    observer.observe(ui.score.closest(".sm-dashboard"));
+  }
+
+  setPlayable(false);
+  updateDashboard();
+  renderLeaderboard();
+})();
+
+/* SHARED NAVIGATION */
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click",() => {
+    const open = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+  });
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    link.addEventListener("click",() => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+    });
+  });
+}
+
+const currentYear = document.getElementById("current-year");
+if (currentYear) currentYear.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

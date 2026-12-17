@@ -1,0 +1,1712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Time | Panda Pages</title>
+<meta name="description" content="Test your reaction speed. Wait for green, react quickly, and beat your personal records.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+
+<style>
+:root {
+  --rt-green:#476854;
+  --rt-green-dark:#36523f;
+  --rt-ink:#292b28;
+  --rt-muted:#777a74;
+  --rt-paper:#f7f7f4;
+  --rt-line:#e8e8e2;
+  --rt-red:#b95d57;
+}
+.rt-page {
+  background:var(--rt-paper);
+  color:var(--rt-ink);
+  font-family:'Manrope',sans-serif;
+}
+.rt-page *, .rt-page *::before, .rt-page *::after {
+  box-sizing:border-box;
+}
+.rt-section { padding:65px 0 90px; }
+.rt-container {
+  width:min(1200px,calc(100% - 48px));
+  margin:auto;
+}
+.rt-back {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:30px;
+  color:var(--rt-muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-decoration:none;
+}
+.rt-back:hover { color:var(--rt-green); }
+
+.rt-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:34px;
+}
+.rt-eyebrow {
+  margin:0 0 14px;
+  color:var(--rt-green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.rt-heading h2 {
+  margin:0;
+  font:500 clamp(36px,4.5vw,57px)/1.05 'Cormorant Garamond',serif;
+  letter-spacing:-1px;
+}
+.rt-heading h2 em {
+  color:var(--rt-green);
+  font-weight:400;
+}
+.rt-heading-description {
+  max-width:350px;
+  margin:0;
+  color:var(--rt-muted);
+  font-size:12px;
+  line-height:1.9;
+}
+.rt-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:24px;
+  align-items:start;
+}
+.rt-main { min-width:0; }
+
+/* DASHBOARD */
+
+.rt-dashboard {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding:23px 27px;
+  margin-bottom:20px;
+  background:white;
+  border:1px solid var(--rt-line);
+  border-radius:12px;
+}
+.rt-stat {
+  min-width:0;
+  padding:0 18px;
+  border-right:1px solid var(--rt-line);
+}
+.rt-stat:first-child { padding-left:0; }
+.rt-stat:last-child {
+  padding-right:0;
+  border-right:0;
+}
+.rt-stat-label {
+  display:block;
+  margin-bottom:9px;
+  color:var(--rt-muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.1px;
+}
+.rt-stat-value {
+  display:block;
+  font:600 35px/1 'Cormorant Garamond',serif;
+  font-variant-numeric:tabular-nums;
+}
+
+/* GAME PANEL */
+
+.rt-panel {
+  background:white;
+  border:1px solid var(--rt-line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.rt-panel-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:20px 27px;
+  border-bottom:1px solid var(--rt-line);
+}
+.rt-panel-label {
+  color:var(--rt-muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.4px;
+}
+.rt-status {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 13px;
+  border:1px solid var(--rt-line);
+  border-radius:30px;
+  background:var(--rt-paper);
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.rt-status-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a2aaa1;
+}
+.rt-status[data-state="waiting"] .rt-status-dot {
+  background:#c68178;
+}
+.rt-status[data-state="go"] .rt-status-dot,
+.rt-status[data-state="complete"] .rt-status-dot {
+  background:#69a579;
+}
+.rt-status[data-state="over"] .rt-status-dot {
+  background:var(--rt-red);
+}
+.rt-panel-body {
+  padding:29px 28px 33px;
+  text-align:center;
+}
+.rt-stage-eyebrow {
+  margin:0 0 9px;
+  color:var(--rt-green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.rt-stage-title {
+  margin:0 0 9px;
+  font:500 clamp(30px,4vw,42px)/1.1 'Cormorant Garamond',serif;
+}
+.rt-stage-description {
+  max-width:470px;
+  min-height:22px;
+  margin:0 auto 25px;
+  color:var(--rt-muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* LARGE TOUCH-FRIENDLY GAME AREA */
+
+.rt-field {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  width:100%;
+  min-height:370px;
+  padding:32px 20px;
+  overflow:hidden;
+  border:1px solid #dfe7db;
+  border-radius:13px;
+  background:#edf3eb;
+  color:var(--rt-green);
+  text-align:center;
+  cursor:pointer;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .12s ease,color .12s ease;
+}
+.rt-field::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(
+    circle at 50% 42%,
+    rgba(255,255,255,.24),
+    transparent 65%
+  );
+}
+.rt-field[data-phase="waiting"] {
+  background:#bb7771;
+  color:white;
+  border-color:#bb7771;
+}
+.rt-field[data-phase="go"] {
+  background:#689e78;
+  color:white;
+  border-color:#689e78;
+}
+.rt-field[data-phase="over"] {
+  background:#ead6d2;
+  color:#8f4843;
+  border-color:#ead6d2;
+}
+.rt-field[data-phase="result"],
+.rt-field[data-phase="complete"] {
+  background:#eaf1e9;
+  color:var(--rt-green);
+}
+.rt-field:focus-visible {
+  outline:3px solid var(--rt-green);
+  outline-offset:4px;
+}
+.rt-field-icon {
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:72px;
+  height:72px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font-size:30px;
+  opacity:.85;
+}
+.rt-field-title {
+  position:relative;
+  z-index:1;
+  margin:0;
+  font:500 clamp(42px,7vw,72px)/1 'Cormorant Garamond',serif;
+  letter-spacing:-1px;
+}
+.rt-field-description {
+  position:relative;
+  z-index:1;
+  max-width:340px;
+  margin:0;
+  font-size:12px;
+  line-height:1.9;
+  opacity:.9;
+}
+.rt-field-number {
+  position:relative;
+  z-index:1;
+  font:600 clamp(56px,9vw,90px)/1 'Cormorant Garamond',serif;
+  font-variant-numeric:tabular-nums;
+}
+.rt-field-number small {
+  font:500 16px 'Manrope',sans-serif;
+}
+.rt-field-hint {
+  position:absolute;
+  z-index:1;
+  bottom:20px;
+  left:15px;
+  right:15px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.3px;
+  opacity:.65;
+}
+.rt-hidden { display:none!important; }
+
+.rt-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:21px;
+}
+.rt-button {
+  min-height:46px;
+  padding:0 26px;
+  border:1px solid var(--rt-green);
+  border-radius:7px;
+  background:var(--rt-green);
+  color:white;
+  font:700 10px 'Manrope',sans-serif;
+  letter-spacing:1.3px;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.rt-button:hover {
+  background:var(--rt-green-dark);
+  transform:translateY(-2px);
+}
+.rt-button-secondary {
+  background:white;
+  color:var(--rt-ink);
+  border-color:var(--rt-line);
+}
+.rt-button-secondary:hover { background:var(--rt-paper); }
+
+.rt-sound-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  padding:0 17px;
+  border:1px solid var(--rt-line);
+  border-radius:7px;
+  background:white;
+  color:var(--rt-muted);
+  font:700 10px 'Manrope',sans-serif;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.rt-sound-button:hover {
+  background:var(--rt-paper);
+  color:var(--rt-green);
+}
+.rt-sound-button[aria-pressed="true"] {
+  color:var(--rt-green);
+}
+.rt-sound-icon {
+  font-size:15px;
+  line-height:1;
+}
+.rt-message {
+  min-height:20px;
+  margin:16px 0 0;
+  color:var(--rt-muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* FIVE ATTEMPTS */
+
+.rt-attempts {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin-top:21px;
+}
+.rt-attempt-dot {
+  width:30px;
+  height:5px;
+  border-radius:10px;
+  background:#e7e8e2;
+}
+.rt-attempt-dot.done { background:var(--rt-green); }
+.rt-attempt-dot.current { background:#d5b47b; }
+.rt-attempt-dot.failed { background:var(--rt-red); }
+
+/* SIDEBAR */
+
+.rt-sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.rt-side-card {
+  padding:25px 23px;
+  background:white;
+  border:1px solid var(--rt-line);
+  border-radius:12px;
+}
+.rt-side-kicker {
+  margin:0 0 9px;
+  color:var(--rt-green);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.7px;
+}
+.rt-side-title {
+  margin:0 0 18px;
+  font:500 29px/1.1 'Cormorant Garamond',serif;
+}
+.rt-record-row {
+  display:grid;
+  grid-template-columns:24px 1fr auto;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--rt-line);
+}
+.rt-record-row:last-child { border:0; }
+.rt-rank { color:var(--rt-muted); font-size:11px; }
+.rt-initials {
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+.rt-record-score {
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.rt-empty {
+  margin:0;
+  color:var(--rt-muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.rt-side-note {
+  margin:17px 0 0;
+  color:var(--rt-muted);
+  font-size:10px;
+  line-height:1.8;
+}
+.rt-side-divider {
+  height:1px;
+  margin:22px 0;
+  background:var(--rt-line);
+}
+.rt-rule {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+.rt-rule:last-child { margin-bottom:0; }
+.rt-rule-number {
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--rt-paper);
+  color:var(--rt-green);
+  font-size:10px;
+  font-weight:700;
+}
+.rt-rule strong {
+  display:block;
+  margin-bottom:4px;
+  font-size:11px;
+}
+.rt-rule p {
+  margin:0;
+  color:var(--rt-muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+/* SAVE RECORD */
+
+.rt-record-form {
+  width:min(270px,100%);
+  margin:23px auto 0;
+}
+.rt-record-form label {
+  display:block;
+  margin-bottom:9px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.rt-record-input {
+  width:100%;
+  height:47px;
+  margin-bottom:12px;
+  border:1px solid var(--rt-line);
+  border-radius:7px;
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:8px;
+  font:700 19px 'Manrope',sans-serif;
+}
+.rt-record-input:focus {
+  outline:2px solid var(--rt-green);
+  outline-offset:2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .rt-layout { grid-template-columns:minmax(0,1fr); }
+  .rt-sidebar {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:650px) {
+  .rt-container { width:calc(100% - 28px); }
+  .rt-section { padding:42px 0 60px; }
+  .rt-heading { display:block; margin-bottom:28px; }
+  .rt-heading-description { margin-top:16px; }
+  .rt-dashboard { padding:17px 12px; margin-bottom:14px; }
+  .rt-stat { padding:0 7px; }
+  .rt-stat-label { font-size:8px; letter-spacing:.4px; }
+  .rt-stat-value { font-size:28px; }
+  .rt-panel-top { padding:17px; }
+  .rt-panel-label { font-size:9px; }
+  .rt-status { font-size:9px; padding:8px 10px; }
+  .rt-panel-body { padding:23px 13px 27px; }
+  .rt-field {
+    min-height:clamp(340px,105vw,440px);
+    padding:28px 15px;
+  }
+  .rt-field-icon { width:65px; height:65px; }
+  .rt-field-title { font-size:clamp(40px,11vw,60px); }
+  .rt-sidebar { grid-template-columns:1fr; gap:14px; }
+  .rt-side-card { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rt-field,.rt-button { transition:none; }
+}
+</style>
+</head>
+
+<body class="game-interface">
+
+<header class="site-header">
+
+    <a href="../../" class="brand" aria-label="Home">
+      <img src="../../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../../">HOME</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../free-stuff/">FREE STUFF</a>
+      <a href="../" class="active" aria-current="page">GAMES</a>
+      <a href="../../blog/">BLOG</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+<main class="rt-page">
+
+  <section class="pg-hero">
+    <div class="pg-hero-image"></div>
+    <div class="pg-hero-shade"></div>
+
+    <div class="pg-hero-content">
+      <p class="pg-hero-kicker">FOCUS • REACT • IMPROVE</p>
+      <h1>REACTION TIME</h1>
+      <p class="pg-hero-subtitle">
+        Test your reflexes, challenge your speed,
+        and see how quickly you can react.
+      </p>
+    </div>
+
+    <div class="pg-hero-bottom">
+      <span>DISCOVER</span>
+      <span class="pg-hero-bottom-line"></span>
+      <span>PLAY &amp; ENJOY</span>
+    </div>
+  </section>
+
+  <section class="rt-section game-section" id="reaction-time">
+    <div class="rt-container game-container">
+
+      <a href="../" class="rt-back game-back">
+        <span aria-hidden="true">←</span> BACK TO ALL GAMES
+      </a>
+
+      <div class="rt-heading game-intro">
+        <div>
+          <p class="rt-eyebrow game-eyebrow">04 / THE REFLEX CHALLENGE</p>
+          <h2>How fast can you <em>react?</em></h2>
+        </div>
+        <p class="rt-heading-description game-intro-copy">
+          Wait for the screen to turn green, then tap as quickly
+          as you can. Five attempts. One average.
+          One false start ends the game.
+        </p>
+      </div>
+
+      <div class="rt-layout">
+        <div class="rt-main">
+
+          <div class="rt-dashboard game-dashboard" aria-label="Game statistics">
+            <div class="rt-stat game-stat">
+              <span class="rt-stat-label game-stat-label">ATTEMPT</span>
+              <span class="rt-stat-value game-stat-value" id="rt-attempt">01</span>
+            </div>
+            <div class="rt-stat game-stat">
+              <span class="rt-stat-label game-stat-label">AVERAGE</span>
+              <span class="rt-stat-value game-stat-value" id="rt-average">—</span>
+            </div>
+            <div class="rt-stat game-stat">
+              <span class="rt-stat-label game-stat-label">FASTEST</span>
+              <span class="rt-stat-value game-stat-value" id="rt-fastest">—</span>
+            </div>
+            <div class="rt-stat game-stat">
+              <span class="rt-stat-label game-stat-label">BEST AVG.</span>
+              <span class="rt-stat-value game-stat-value" id="rt-best">—</span>
+            </div>
+          </div>
+
+          <div class="rt-panel">
+            <div class="rt-panel-top">
+              <span class="rt-panel-label">REACTION TIME CHALLENGE</span>
+              <div class="rt-status" id="rt-status" data-state="ready">
+                <span class="rt-status-dot"></span>
+                <span id="rt-status-text">READY TO PLAY</span>
+              </div>
+            </div>
+
+            <div class="rt-panel-body">
+              <p class="rt-stage-eyebrow" id="rt-stage-eyebrow">
+                THE CHALLENGE
+              </p>
+
+              <h2 class="rt-stage-title" id="rt-stage-title">
+                Ready to react?
+              </h2>
+
+              <p class="rt-stage-description" id="rt-stage-description">
+                Wait for green. Tap as quickly as possible.
+              </p>
+
+              <div class="rt-field"
+                id="rt-field"
+                role="button"
+                tabindex="0"
+                aria-label="Reaction time test. Tap or press Space."
+                data-phase="ready">
+
+                <div class="rt-field-icon" id="rt-field-icon"
+                  aria-hidden="true">◎</div>
+
+                <div class="rt-field-title" id="rt-field-title">
+                  Ready?
+                </div>
+
+                <div class="rt-field-description" id="rt-field-description">
+                  Tap anywhere here to begin.
+                </div>
+
+                <div class="rt-field-number rt-hidden"
+                  id="rt-field-number"></div>
+
+                <div class="rt-field-hint" id="rt-field-hint">
+                  TAP OR CLICK ANYWHERE IN THIS AREA
+                </div>
+              </div>
+
+              <div class="rt-attempts" id="rt-attempts"
+                aria-label="Five attempt progress">
+                <span class="rt-attempt-dot current"></span>
+                <span class="rt-attempt-dot"></span>
+                <span class="rt-attempt-dot"></span>
+                <span class="rt-attempt-dot"></span>
+                <span class="rt-attempt-dot"></span>
+              </div>
+
+              <div class="rt-controls">
+                <button class="rt-button" id="rt-start" type="button">
+                  START TEST →
+                </button>
+
+                <button class="rt-button rt-button-secondary rt-hidden"
+                  id="rt-restart" type="button">
+                  RESTART TEST
+                </button>
+
+                <button class="rt-sound-button"
+                  id="rt-sound"
+                  type="button"
+                  aria-pressed="true"
+                  aria-label="Turn sound off">
+                  <span class="rt-sound-icon" id="rt-sound-icon"
+                    aria-hidden="true">♫</span>
+                  <span id="rt-sound-text">SOUND ON</span>
+                </button>
+              </div>
+
+              <p class="rt-message" id="rt-message"
+                role="status" aria-live="polite">
+                Complete five attempts without a false start.
+              </p>
+
+              <form class="rt-record-form rt-hidden" id="rt-record-form">
+                <label for="rt-initials">
+                  SAVE YOUR PERSONAL RECORD
+                </label>
+                <input
+                  id="rt-initials"
+                  class="rt-record-input"
+                  type="text"
+                  maxlength="3"
+                  minlength="3"
+                  pattern="[A-Z]{3}"
+                  placeholder="AAA"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  required>
+                <button class="rt-button" type="submit">
+                  SAVE RECORD
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rt-sidebar">
+
+          <section class="rt-side-card">
+            <p class="rt-side-kicker">YOUR RECORDS</p>
+            <h2 class="rt-side-title">Personal bests.</h2>
+
+            <p class="rt-side-kicker">FASTEST SINGLE REACTIONS</p>
+            <div id="rt-fastest-leaderboard">
+              <p class="rt-empty">No records yet.</p>
+            </div>
+
+            <div class="rt-side-divider"></div>
+
+            <p class="rt-side-kicker">BEST FIVE-ATTEMPT AVERAGES</p>
+            <div id="rt-average-leaderboard">
+              <p class="rt-empty">No records yet.</p>
+            </div>
+
+            <p class="rt-side-note">
+              Only completed five-attempt games qualify.
+              Records are saved in this browser.
+            </p>
+          </section>
+
+          <section class="rt-side-card">
+            <p class="rt-side-kicker">THE RULES</p>
+            <h2 class="rt-side-title">How to play.</h2>
+
+            <div class="rt-rule">
+              <span class="rt-rule-number">01</span>
+              <div>
+                <strong>Get ready</strong>
+                <p>Tap the game area to begin each attempt.</p>
+              </div>
+            </div>
+
+            <div class="rt-rule">
+              <span class="rt-rule-number">02</span>
+              <div>
+                <strong>Wait for green</strong>
+                <p>The screen turns red first. Don't tap yet.</p>
+              </div>
+            </div>
+
+            <div class="rt-rule">
+              <span class="rt-rule-number">03</span>
+              <div>
+                <strong>React quickly</strong>
+                <p>Tap the moment the screen turns green.</p>
+              </div>
+            </div>
+
+            <div class="rt-rule">
+              <span class="rt-rule-number">04</span>
+              <div>
+                <strong>No false starts</strong>
+                <p>Tapping too early ends the entire game. No score is saved.</p>
+              </div>
+            </div>
+
+            <div class="rt-rule">
+              <span class="rt-rule-number">05</span>
+              <div>
+                <strong>Beat your records</strong>
+                <p>Finish all five attempts to qualify for fastest time and best average.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="rt-side-card">
+            <p class="rt-side-kicker">QUICK TIP</p>
+            <h2 class="rt-side-title">Stay focused.</h2>
+            <p class="rt-side-note" style="margin-top:0">
+              Keep your finger or cursor ready, but don't
+              anticipate the green screen. React to the
+              color change rather than trying to predict it.
+            </p>
+          </section>
+
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../../reading-challenges/">READING CHALLENGES</a>
+        <a href="../../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const ui = {
+    field:$("rt-field"),
+    fieldIcon:$("rt-field-icon"),
+    fieldTitle:$("rt-field-title"),
+    fieldDescription:$("rt-field-description"),
+    fieldNumber:$("rt-field-number"),
+    fieldHint:$("rt-field-hint"),
+
+    attempt:$("rt-attempt"),
+    average:$("rt-average"),
+    fastest:$("rt-fastest"),
+    best:$("rt-best"),
+
+    status:$("rt-status"),
+    statusText:$("rt-status-text"),
+    eyebrow:$("rt-stage-eyebrow"),
+    title:$("rt-stage-title"),
+    description:$("rt-stage-description"),
+    message:$("rt-message"),
+
+    start:$("rt-start"),
+    restart:$("rt-restart"),
+    attempts:$("rt-attempts"),
+
+    sound:$("rt-sound"),
+    soundIcon:$("rt-sound-icon"),
+    soundText:$("rt-sound-text"),
+
+    form:$("rt-record-form"),
+    initials:$("rt-initials"),
+    fastestBoard:$("rt-fastest-leaderboard"),
+    averageBoard:$("rt-average-leaderboard")
+  };
+
+  const STORAGE_KEY = "pandapages-reactiontime-records-v2";
+  const OLD_STORAGE_KEY = "pandapages-reactiontime-records-v1";
+  const SOUND_KEY = "pandapages-reactiontime-sound-v1";
+
+  const ATTEMPTS = 5;
+  const MAX_RECORDS = 5;
+
+  // Random waiting range: 3 to 15 seconds.
+  const MIN_WAIT_MS = 3000;
+  const MAX_WAIT_MS = 20000;
+
+  const state = {
+    phase:"ready",
+    results:[],
+    timer:null,
+    greenAt:0,
+    runId:0,
+    recordSaved:false,
+    soundEnabled:true,
+    audioContext:null
+  };
+
+  /* ---------------------------------------
+     SECURE RANDOM WAITING TIME
+     A new independent delay is selected
+     for every attempt.
+  --------------------------------------- */
+
+  function getRandomDelay() {
+    const range = MAX_WAIT_MS-MIN_WAIT_MS;
+
+    // Secure random integer with rejection sampling.
+    // Avoids modulo bias and repeating sequences.
+    if (window.crypto && window.crypto.getRandomValues) {
+      const values = new Uint32Array(1);
+      const total = 4294967296;
+      const possibilities = range+1;
+      const limit = total-(total%possibilities);
+
+      let value;
+
+      do {
+        window.crypto.getRandomValues(values);
+        value = values[0];
+      } while (value >= limit);
+
+      return MIN_WAIT_MS+(value%possibilities);
+    }
+
+    // Fallback for browsers without Web Crypto.
+    return MIN_WAIT_MS+
+      Math.floor(Math.random()*(range+1));
+  }
+
+  /* ---------------------------------------
+     CALM SOUND EFFECTS
+     Generated with the Web Audio API.
+     No external audio files required.
+  --------------------------------------- */
+
+  function loadSoundPreference() {
+    try {
+      const saved = localStorage.getItem(SOUND_KEY);
+      if (saved !== null) {
+        state.soundEnabled = saved === "true";
+      }
+    } catch {}
+  }
+
+  function updateSoundButton() {
+    ui.sound.setAttribute(
+      "aria-pressed",
+      String(state.soundEnabled)
+    );
+
+    ui.sound.setAttribute(
+      "aria-label",
+      state.soundEnabled ? "Turn sound off" : "Turn sound on"
+    );
+
+    ui.soundIcon.textContent =
+      state.soundEnabled ? "♫" : "♪";
+
+    ui.soundText.textContent =
+      state.soundEnabled ? "SOUND ON" : "SOUND OFF";
+  }
+
+  function initializeAudio() {
+    if (!state.soundEnabled) return null;
+
+    try {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) return null;
+
+      if (!state.audioContext) {
+        state.audioContext = new AudioContextClass();
+      }
+
+      if (state.audioContext.state === "suspended") {
+        state.audioContext.resume().catch(() => {});
+      }
+
+      return state.audioContext;
+    } catch {
+      return null;
+    }
+  }
+
+  function playNote(
+    frequency,
+    duration=0.13,
+    volume=0.035,
+    delay=0,
+    type="sine"
+  ) {
+    if (!state.soundEnabled) return;
+
+    const ctx = initializeAudio();
+    if (!ctx) return;
+
+    try {
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      const start = ctx.currentTime+delay;
+      const end = start+duration;
+
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency,start);
+
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(
+        volume,
+        start+Math.min(0.025,duration/3)
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        end
+      );
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+
+      oscillator.start(start);
+      oscillator.stop(end+0.02);
+    } catch {}
+  }
+
+  function playSound(name) {
+    if (!state.soundEnabled) return;
+
+    switch(name) {
+      case "start":
+        playNote(392,0.15,0.022);
+        break;
+
+      case "go":
+        playNote(659.25,0.11,0.035);
+        break;
+
+      case "tap":
+        playNote(523.25,0.09,0.025);
+        break;
+
+      case "false":
+        playNote(329.63,0.17,0.028);
+        playNote(261.63,0.24,0.025,0.14);
+        break;
+
+      case "complete":
+        playNote(392,0.18,0.026);
+        playNote(493.88,0.18,0.027,0.14);
+        playNote(587.33,0.32,0.028,0.28);
+        break;
+    }
+  }
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+
+    try {
+      localStorage.setItem(
+        SOUND_KEY,
+        String(state.soundEnabled)
+      );
+    } catch {}
+
+    updateSoundButton();
+
+    if (state.soundEnabled) {
+      initializeAudio();
+      playNote(523.25,0.12,0.025);
+    } else if (state.audioContext) {
+      try {
+        state.audioContext.suspend().catch(() => {});
+      } catch {}
+    }
+  }
+
+  /* ---------------------------------------
+     GAME STATISTICS AND RECORDS
+  --------------------------------------- */
+
+  function averageOf(values) {
+    if (!values.length) return null;
+
+    return Math.round(
+      values.reduce((sum,value) => sum+value,0)/values.length
+    );
+  }
+
+  function validRecord(record) {
+    return record &&
+      /^[A-Z]{3}$/.test(record.initials) &&
+      Number.isFinite(record.average) &&
+      record.average > 0 &&
+      Number.isFinite(record.fastest) &&
+      record.fastest > 0;
+  }
+
+  function readStoredRecords(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key)||"[]");
+      return Array.isArray(data) ? data.filter(validRecord) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function getRecords() {
+    const current = readStoredRecords(STORAGE_KEY);
+
+    try {
+      if (localStorage.getItem(STORAGE_KEY) !== null) {
+        return current;
+      }
+    } catch {}
+
+    return readStoredRecords(OLD_STORAGE_KEY);
+  }
+
+  function getTopRecords(type) {
+    return [...getRecords()]
+      .sort((a,b) => a[type]-b[type])
+      .slice(0,MAX_RECORDS);
+  }
+
+  function getBestAverage() {
+    const records = getTopRecords("average");
+    return records.length ? records[0].average : null;
+  }
+
+  function qualifiesForRecord(average,fastest) {
+    const records = getRecords();
+
+    const averages = [...records]
+      .sort((a,b)=>a.average-b.average)
+      .slice(0,MAX_RECORDS);
+
+    const fastestTimes = [...records]
+      .sort((a,b)=>a.fastest-b.fastest)
+      .slice(0,MAX_RECORDS);
+
+    return (
+      averages.length < MAX_RECORDS ||
+      average < averages[averages.length-1].average ||
+      fastestTimes.length < MAX_RECORDS ||
+      fastest < fastestTimes[fastestTimes.length-1].fastest
+    );
+  }
+
+  function setStatus(phase,label) {
+    state.phase = phase;
+    ui.status.dataset.state = phase;
+    ui.statusText.textContent = label;
+    ui.field.dataset.phase = phase;
+  }
+
+  function setStage(eyebrow,title,description) {
+    ui.eyebrow.textContent = eyebrow;
+    ui.title.textContent = title;
+    ui.description.textContent = description;
+  }
+
+  function setField(
+    icon,
+    title,
+    description,
+    number=null,
+    hint="TAP TO CONTINUE"
+  ) {
+    ui.fieldIcon.textContent = icon;
+    ui.fieldTitle.textContent = title;
+    ui.fieldDescription.textContent = description;
+    ui.fieldHint.textContent = hint;
+
+    const hasNumber = number !== null;
+
+    ui.fieldNumber.classList.toggle("rt-hidden",!hasNumber);
+    ui.fieldTitle.classList.toggle("rt-hidden",hasNumber);
+    ui.fieldIcon.classList.toggle("rt-hidden",hasNumber);
+
+    ui.fieldNumber.textContent =
+      hasNumber ? number+" ms" : "";
+  }
+
+  function updateDashboard() {
+    const count = state.results.length;
+    const average = averageOf(state.results);
+    const fastest = count ? Math.min(...state.results) : null;
+    const best = getBestAverage();
+
+    ui.attempt.textContent =
+      String(Math.min(count+1,ATTEMPTS)).padStart(2,"0");
+
+    const showCurrent = state.phase !== "over";
+
+    ui.average.textContent =
+      showCurrent && average !== null ? average : "—";
+
+    ui.fastest.textContent =
+      showCurrent && fastest !== null ? fastest : "—";
+
+    ui.best.textContent =
+      best === null ? "—" : best;
+
+    [...ui.attempts.children].forEach((dot,index) => {
+      dot.classList.toggle(
+        "done",
+        index<count && state.phase !== "over"
+      );
+
+      dot.classList.toggle(
+        "current",
+        index===count &&
+        count<ATTEMPTS &&
+        state.phase !== "over"
+      );
+
+      dot.classList.toggle(
+        "failed",
+        state.phase==="over" && index===count
+      );
+    });
+  }
+
+  function clearTimer() {
+    if (state.timer !== null) {
+      clearTimeout(state.timer);
+      state.timer = null;
+    }
+  }
+
+  /* ---------------------------------------
+     GAME FLOW
+  --------------------------------------- */
+
+  function startTest() {
+    state.runId++;
+    clearTimer();
+
+    initializeAudio();
+
+    state.results = [];
+    state.greenAt = 0;
+    state.recordSaved = false;
+
+    ui.form.classList.add("rt-hidden");
+    ui.initials.value = "";
+
+    ui.start.classList.add("rt-hidden");
+    ui.restart.classList.remove("rt-hidden");
+
+    prepareAttempt();
+  }
+
+  function prepareAttempt() {
+    clearTimer();
+    state.greenAt = 0;
+
+    setStatus("ready","GET READY");
+
+    setStage(
+      "THE REFLEX CHALLENGE",
+      "Get ready.",
+      "Tap the area below to begin your next attempt."
+    );
+
+    setField(
+      "◎",
+      "Ready?",
+      "Tap anywhere here to begin.",
+      null,
+      "TAP OR CLICK TO BEGIN"
+    );
+
+    ui.message.textContent =
+      "ATTEMPT "+(state.results.length+1)+" OF "+ATTEMPTS;
+
+    updateDashboard();
+  }
+
+  function beginWaiting() {
+    if (state.phase !== "ready" &&
+        state.phase !== "result") return;
+
+    clearTimer();
+    initializeAudio();
+
+    setStatus("waiting","WAIT FOR GREEN");
+
+    setStage(
+      "PHASE 01 / WAIT",
+      "Wait for green.",
+      "Don't tap until the color changes."
+    );
+
+    setField(
+      "◌",
+      "WAIT",
+      "Keep your finger ready, but don't tap yet.",
+      null,
+      "DO NOT TAP YET"
+    );
+
+    ui.message.textContent =
+      "One early tap will end your game.";
+
+    playSound("start");
+
+    const runId = ++state.runId;
+
+    // IMPORTANT:
+    // A new secure random delay is generated for
+    // every single attempt, between 3 and 15 seconds.
+    const delay = getRandomDelay();
+
+    state.timer = setTimeout(() => {
+      if (runId !== state.runId ||
+          state.phase !== "waiting") return;
+
+      state.timer = null;
+
+      state.greenAt = performance.now();
+
+      setStatus("go","TAP NOW");
+
+      setStage(
+        "PHASE 02 / REACT",
+        "Now!",
+        "Tap as quickly as you can."
+      );
+
+      setField(
+        "✦",
+        "TAP NOW!",
+        "Tap anywhere in this area!",
+        null,
+        "TAP NOW"
+      );
+
+      playSound("go");
+    },delay);
+  }
+
+  function falseStart() {
+    if (state.phase !== "waiting") return;
+
+    clearTimer();
+    state.runId++;
+    state.greenAt = 0;
+
+    // A false start disqualifies the entire run.
+    state.results = [];
+
+    setStatus("over","GAME OVER");
+
+    setStage(
+      "FALSE START",
+      "Too early!",
+      "You tapped before the screen turned green."
+    );
+
+    setField(
+      "!",
+      "Game over.",
+      "A false start ends the entire test. Your score does not count.",
+      null,
+      "TAP TO PLAY AGAIN"
+    );
+
+    ui.message.textContent =
+      "RUN DISQUALIFIED — NO RECORD SAVED";
+
+    ui.form.classList.add("rt-hidden");
+
+    ui.start.textContent = "PLAY AGAIN →";
+    ui.start.classList.remove("rt-hidden");
+    ui.restart.classList.add("rt-hidden");
+
+    playSound("false");
+    updateDashboard();
+  }
+
+  function recordReaction() {
+    if (state.phase !== "go") return;
+
+    const elapsed = Math.max(
+      1,
+      Math.round(performance.now()-state.greenAt)
+    );
+
+    state.results.push(elapsed);
+    state.greenAt = 0;
+
+    if (state.results.length >= ATTEMPTS) {
+      finishTest();
+      return;
+    }
+
+    setStatus("result","ATTEMPT COMPLETE");
+
+    setStage(
+      "NICE REACTION",
+      "Keep it going.",
+      "Get ready for your next attempt."
+    );
+
+    setField(
+      "✓",
+      "",
+      "Nice reaction! Tap to continue.",
+      elapsed,
+      "TAP TO START THE NEXT ATTEMPT"
+    );
+
+    ui.message.textContent =
+      "ATTEMPT "+state.results.length+" COMPLETE — "+
+      (ATTEMPTS-state.results.length)+" REMAINING";
+
+    playSound("tap");
+    updateDashboard();
+  }
+
+  function finishTest() {
+    const average = averageOf(state.results);
+    const fastest = Math.min(...state.results);
+
+    setStatus("complete","TEST COMPLETE");
+
+    setStage(
+      "YOUR RESULTS",
+      "Test complete.",
+      "Five successful attempts. Can you beat these results?"
+    );
+
+    setField(
+      "✓",
+      "",
+      "Fastest reaction: "+fastest+
+      " ms. Five-attempt average: "+average+" ms.",
+      average,
+      "TAP TO PLAY AGAIN"
+    );
+
+    ui.message.textContent =
+      "BEST REACTION: "+fastest+
+      " ms · AVERAGE: "+average+" ms";
+
+    ui.start.textContent = "PLAY AGAIN →";
+    ui.start.classList.remove("rt-hidden");
+    ui.restart.classList.add("rt-hidden");
+
+    if (qualifiesForRecord(average,fastest)) {
+      ui.form.classList.remove("rt-hidden");
+    }
+
+    playSound("complete");
+    updateDashboard();
+  }
+
+  function handleFieldAction() {
+    switch(state.phase) {
+      case "ready":
+      case "result":
+        beginWaiting();
+        break;
+
+      case "waiting":
+        falseStart();
+        break;
+
+      case "go":
+        recordReaction();
+        break;
+
+      case "over":
+      case "complete":
+        startTest();
+        break;
+    }
+  }
+
+  /* ---------------------------------------
+     PERSONAL LEADERBOARDS
+  --------------------------------------- */
+
+  function renderRecordList(element,records,type) {
+    element.replaceChildren();
+
+    if (!records.length) {
+      const empty = document.createElement("p");
+      empty.className = "rt-empty";
+      empty.textContent = "No records yet.";
+      element.appendChild(empty);
+      return;
+    }
+
+    records.forEach((record,index) => {
+      const row = document.createElement("div");
+      row.className = "rt-record-row";
+
+      const rank = document.createElement("span");
+      rank.className = "rt-rank";
+      rank.textContent = String(index+1).padStart(2,"0");
+
+      const initials = document.createElement("span");
+      initials.className = "rt-initials";
+      initials.textContent = record.initials;
+
+      const score = document.createElement("span");
+      score.className = "rt-record-score";
+      score.textContent = record[type]+" ms";
+
+      row.append(rank,initials,score);
+      element.appendChild(row);
+    });
+  }
+
+  function renderLeaderboards() {
+    renderRecordList(
+      ui.fastestBoard,
+      getTopRecords("fastest"),
+      "fastest"
+    );
+
+    renderRecordList(
+      ui.averageBoard,
+      getTopRecords("average"),
+      "average"
+    );
+  }
+
+  function saveRecord(initials) {
+    if (state.phase !== "complete" ||
+        state.results.length !== ATTEMPTS) return false;
+
+    const average = averageOf(state.results);
+    const fastest = Math.min(...state.results);
+    const records = getRecords();
+
+    records.push({
+      initials,
+      average,
+      fastest,
+      date:new Date().toISOString()
+    });
+
+    const bestAverages = [...records]
+      .sort((a,b)=>a.average-b.average)
+      .slice(0,MAX_RECORDS);
+
+    const bestFastest = [...records]
+      .sort((a,b)=>a.fastest-b.fastest)
+      .slice(0,MAX_RECORDS);
+
+    const keep = new Set([
+      ...bestAverages,
+      ...bestFastest
+    ]);
+
+    const savedRecords =
+      records.filter(record=>keep.has(record));
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(savedRecords)
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /* ---------------------------------------
+     INPUT: MOUSE, TOUCH, KEYBOARD
+  --------------------------------------- */
+
+  ui.field.addEventListener("pointerdown",event => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    event.preventDefault();
+    initializeAudio();
+    handleFieldAction();
+  });
+
+  ui.field.addEventListener("keydown",event => {
+    if (event.repeat) return;
+
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      initializeAudio();
+      handleFieldAction();
+    }
+  });
+
+  ui.start.addEventListener("click",startTest);
+
+  ui.restart.addEventListener("click",() => {
+    if (confirm(
+      "Restart the test? Your current attempts will be lost."
+    )) {
+      startTest();
+    }
+  });
+
+  ui.sound.addEventListener("click",toggleSound);
+
+  ui.initials.addEventListener("input",() => {
+    ui.initials.value = ui.initials.value
+      .toUpperCase()
+      .replace(/[^A-Z]/g,"")
+      .slice(0,3);
+  });
+
+  ui.form.addEventListener("submit",event => {
+    event.preventDefault();
+
+    if (state.phase !== "complete" ||
+        state.recordSaved ||
+        state.results.length !== ATTEMPTS) return;
+
+    const initials = ui.initials.value.trim().toUpperCase();
+    if (!/^[A-Z]{3}$/.test(initials)) return;
+
+    const average = averageOf(state.results);
+    const fastest = Math.min(...state.results);
+
+    if (!qualifiesForRecord(average,fastest)) return;
+
+    if (!saveRecord(initials)) {
+      ui.message.textContent =
+        "Unable to save. Check your browser storage settings.";
+      return;
+    }
+
+    state.recordSaved = true;
+
+    ui.form.classList.add("rt-hidden");
+    ui.message.textContent =
+      "PERSONAL RECORD SAVED — WELL PLAYED!";
+
+    renderLeaderboards();
+    updateDashboard();
+  });
+
+  /* INITIAL STATE */
+
+  loadSoundPreference();
+  updateSoundButton();
+
+  setStatus("ready","READY TO PLAY");
+  updateDashboard();
+  renderLeaderboards();
+
+})();
+
+/* SHARED MOBILE NAVIGATION */
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click",() => {
+    const open = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+  });
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    link.addEventListener("click",() => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+    });
+  });
+}
+
+const currentYear = document.getElementById("current-year");
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

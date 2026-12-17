@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Games | Panda Pages</title>
+  <meta name="description" content="Explore fun, simple games at Panda Pages. Play memory games, arcade challenges, skill games, and more.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+
+  <style>
+    /* ==========================================
+       GAME CARD PREVIEWS
+       ========================================== */
+
+    .pg-game-preview {
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* MEMORY MATCH */
+
+    .pg-memory-preview {
+      gap: 12px;
+      background: #e9efe8;
+    }
+
+    .pg-memory-preview span {
+      width: 65px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #d9e3d7;
+      border-radius: 10px;
+      font-size: 34px;
+      box-shadow: 0 5px 15px rgba(40, 65, 45, .06);
+      transition: transform .3s ease;
+    }
+
+    .pg-game-card:hover .pg-memory-preview span:nth-child(1) {
+      transform: translateY(-5px) rotate(-5deg);
+    }
+
+    .pg-game-card:hover .pg-memory-preview span:nth-child(2) {
+      transform: translateY(4px);
+    }
+
+    .pg-game-card:hover .pg-memory-preview span:nth-child(3) {
+      transform: translateY(-5px) rotate(5deg);
+    }
+
+    /* FOOD CATCHER */
+
+    .pg-food-preview {
+      background: #f4ede3;
+    }
+
+    .pg-food-preview .pg-food {
+      position: absolute;
+      font-size: 37px;
+      transition: transform .3s ease;
+    }
+
+    .pg-food-preview .food-one {
+      top: 19%;
+      left: 25%;
+      transform: rotate(-14deg);
+    }
+
+    .pg-food-preview .food-two {
+      top: 28%;
+      right: 25%;
+      transform: rotate(12deg);
+    }
+
+    .pg-food-preview .food-three {
+      top: 53%;
+      left: 42%;
+      transform: rotate(-8deg);
+    }
+
+    .pg-food-preview .pg-basket {
+      position: absolute;
+      bottom: 13%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 43px;
+      background: #b58a62;
+      border: 4px solid #98704d;
+      border-top: 7px solid #98704d;
+      border-radius: 8px 8px 28px 28px;
+      box-shadow: inset 0 -10px 0 rgba(90, 55, 30, .08);
+    }
+
+    .pg-food-preview .pg-basket::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      top: 12px;
+      border-top: 2px solid rgba(255,255,255,.3);
+    }
+
+    .pg-game-card:hover .pg-food-preview .food-one {
+      transform: translateY(9px) rotate(-14deg);
+    }
+
+    .pg-game-card:hover .pg-food-preview .food-two {
+      transform: translateY(12px) rotate(12deg);
+    }
+
+    .pg-game-card:hover .pg-food-preview .food-three {
+      transform: translateY(8px) rotate(-8deg);
+    }
+
+    /* SEQUENCE MEMORY */
+
+    .pg-sequence-preview {
+      background: #e9edf3;
+    }
+
+    .pg-sequence-grid {
+      width: 152px;
+      height: 152px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      transform: rotate(-7deg);
+      transition: transform .3s ease;
+    }
+
+    .pg-sequence-grid span {
+      border-radius: 11px;
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,.09);
+    }
+
+    .pg-sequence-grid span:nth-child(1) {
+      background: #80a98d;
+    }
+
+    .pg-sequence-grid span:nth-child(2) {
+      background: #d6ad73;
+    }
+
+    .pg-sequence-grid span:nth-child(3) {
+      background: #b9889c;
+    }
+
+    .pg-sequence-grid span:nth-child(4) {
+      background: #879cc5;
+      box-shadow:
+        inset 0 -5px 0 rgba(0,0,0,.09),
+        0 0 0 5px rgba(255,255,255,.55);
+    }
+
+    .pg-game-card:hover .pg-sequence-grid {
+      transform: rotate(0deg) scale(1.04);
+    }
+
+    /* REACTION TIME */
+
+    .pg-reaction-preview {
+      background: #e5eee5;
+    }
+
+    .pg-reaction-screen {
+      width: 72%;
+      max-width: 230px;
+      height: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 13px;
+      background: #689e78;
+      color: #ffffff;
+      box-shadow: 0 9px 23px rgba(50, 85, 60, .13);
+      transition: transform .3s ease;
+    }
+
+    .pg-reaction-screen strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 39px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .pg-reaction-screen small {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .pg-game-card:hover .pg-reaction-screen {
+      transform: scale(1.05);
+    }
+
+    /* FLYING MONEY */
+
+    .pg-money-preview {
+      background: radial-gradient(circle at 50% 35%, #e4f2e6, #c7decf);
+    }
+
+    .pg-money-preview .pg-bill {
+      position: absolute;
+      font-size: 43px;
+      filter: drop-shadow(0 7px 6px rgba(29, 76, 42, .13));
+      transition: transform .3s ease;
+    }
+
+    .pg-money-preview .bill-one {
+      left: 20%;
+      top: 23%;
+      transform: rotate(-23deg);
+    }
+
+    .pg-money-preview .bill-two {
+      right: 17%;
+      top: 18%;
+      transform: rotate(18deg);
+    }
+
+    .pg-money-preview .bill-three {
+      left: 44%;
+      bottom: 18%;
+      transform: rotate(-9deg);
+    }
+
+    .pg-game-card:hover .pg-money-preview .bill-one {
+      transform: translateY(-10px) rotate(-30deg);
+    }
+
+    .pg-game-card:hover .pg-money-preview .bill-two {
+      transform: translateY(8px) rotate(25deg);
+    }
+
+    .pg-game-card:hover .pg-money-preview .bill-three {
+      transform: translateY(-9px) rotate(2deg);
+    }
+
+    /* SLIDING PUZZLE */
+
+    .pg-sliding-preview {
+      background: #f1e9db;
+    }
+
+    .pg-sliding-grid {
+      width: 152px;
+      height: 152px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      transform: rotate(-5deg);
+      transition: transform .3s ease;
+    }
+
+    .pg-sliding-grid span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      background: #c2a67a;
+      color: #fffaf0;
+      font: 600 26px 'Cormorant Garamond', serif;
+      box-shadow: inset 0 -4px 0 rgba(83, 57, 25, .14);
+    }
+
+    .pg-sliding-grid span:last-child {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .pg-game-card:hover .pg-sliding-grid {
+      transform: rotate(0deg) scale(1.04);
+    }
+
+    /* LIGHTS OUT */
+
+    .pg-lights-preview {
+      background: radial-gradient(circle at 50% 50%, #173c56, #06121e 75%);
+    }
+
+    .pg-lights-grid {
+      width: 152px;
+      height: 152px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      transform: rotate(-5deg);
+      transition: transform .3s ease;
+    }
+
+    .pg-lights-grid span {
+      border: 1px solid rgba(88, 170, 208, .25);
+      border-radius: 4px;
+      background: #15334a;
+    }
+
+    .pg-lights-grid span:nth-child(14),
+    .pg-lights-grid span:nth-child(10),
+    .pg-lights-grid span:nth-child(9),
+    .pg-lights-grid span:nth-child(5),
+    .pg-lights-grid span:nth-child(6),
+    .pg-lights-grid span:nth-child(2) {
+      background: #5adfff;
+      border-color: #b7f4ff;
+      box-shadow: 0 0 13px rgba(68, 216, 255, .65);
+    }
+
+    .pg-lights-grid span:nth-child(2) {
+      background: #f7d58c;
+      border-color: #ffebb7;
+    }
+
+    .pg-game-card:hover .pg-lights-grid {
+      transform: rotate(0deg) scale(1.04);
+    }
+
+    /* FILTER EMPTY STATE */
+
+    .pg-games-empty {
+      display: none;
+      padding: 55px 20px;
+      text-align: center;
+      color: #777a74;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 480px) {
+      .pg-game-preview {
+        min-height: 160px;
+      }
+
+      .pg-memory-preview {
+        gap: 8px;
+      }
+
+      .pg-memory-preview span {
+        width: 54px;
+        height: 65px;
+        font-size: 29px;
+      }
+
+      .pg-sequence-grid,
+      .pg-sliding-grid,
+      .pg-lights-grid {
+        width: 130px;
+        height: 130px;
+      }
+
+      .pg-reaction-screen {
+        height: 115px;
+      }
+
+      .pg-reaction-screen strong {
+        font-size: 33px;
+      }
+    }
+    /* Keep game descriptions visually balanced on narrow cards. */
+    .pg-game-info p {
+      text-wrap: balance;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       HEADER
+       ========================================== -->
+
+  <header class="site-header">
+
+    <a href="../" class="brand" aria-label="Home">
+      <img src="../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../">HOME</a>
+      <a href="../reading-challenges/">READING CHALLENGES</a>
+      <a href="../free-stuff/">FREE STUFF</a>
+      <a href="../games/" class="active" aria-current="page">GAMES</a>
+      <a href="../blog/">BLOG</a>
+      <a href="../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- ==========================================
+         HERO
+         ========================================== -->
+
+    <section class="pg-hero">
+
+      <div class="pg-hero-image"></div>
+      <div class="pg-hero-shade"></div>
+
+      <div class="pg-hero-content">
+
+        <p class="pg-hero-kicker">PLAY • THINK • EXPLORE</p>
+
+        <h1>GAMES</h1>
+
+        <p class="pg-hero-subtitle">
+          Simple games to play, think, test yourself,
+          and have a little fun.
+        </p>
+
+      </div>
+
+      <div class="pg-hero-bottom">
+        <span>DISCOVER</span>
+        <span class="pg-hero-bottom-line"></span>
+        <span>PLAY &amp; ENJOY</span>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         GAME COLLECTION
+         ========================================== -->
+
+    <section class="pg-games" id="game-collection">
+
+      <div class="pg-container">
+
+        <div class="pg-heading">
+
+          <div>
+            <p class="pg-eyebrow">01 / THE GAME COLLECTION</p>
+            <h2>Find something <em>fun.</em></h2>
+          </div>
+
+          <p class="pg-heading-description">
+            Explore our collection of games.
+            Choose a favorite, challenge yourself,
+            and enjoy a little playtime.
+          </p>
+
+        </div>
+
+        <!-- ======================================
+             GAME CATEGORY FILTERS
+             ====================================== -->
+
+        <div class="pg-categories"
+          role="group"
+          aria-label="Filter games by category">
+
+          <button type="button"
+            class="pg-category active"
+            data-category="all"
+            aria-pressed="true">
+            ALL GAMES
+          </button>
+
+          <button type="button"
+            class="pg-category"
+            data-category="brain-memory"
+            aria-pressed="false">
+            BRAIN &amp; MEMORY
+          </button>
+
+          <button type="button"
+            class="pg-category"
+            data-category="arcade"
+            aria-pressed="false">
+            ARCADE
+          </button>
+
+          <button type="button"
+            class="pg-category"
+            data-category="skill-reflex"
+            aria-pressed="false">
+            SKILL &amp; REFLEX
+          </button>
+
+        </div>
+
+        <!-- ======================================
+             COLLECTION TOOLBAR
+             ====================================== -->
+
+        <div class="pg-toolbar">
+
+          <span id="pg-active-category">
+            ALL GAMES
+          </span>
+
+          <span id="pg-game-count">
+            07 GAMES
+          </span>
+
+        </div>
+
+        <!-- ======================================
+             GAME GRID
+             ====================================== -->
+
+        <div class="pg-grid" id="pg-game-grid">
+
+          <!-- GAME 01 — MEMORY MATCH -->
+
+          <a href="./memory-match/"
+            class="pg-game-card"
+            data-category="brain-memory">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-memory-preview"
+                aria-hidden="true">
+                <span>🐼</span>
+                <span>🦊</span>
+                <span>🐼</span>
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                BRAIN &amp; MEMORY
+              </span>
+
+              <h3>Memory Match</h3>
+
+              <p>
+                Flip cards and find matching pairs.
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- GAME 02 — FOOD CATCHER -->
+
+          <a href="./food-catcher/"
+            class="pg-game-card"
+            data-category="arcade">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-food-preview"
+                aria-hidden="true">
+
+                <span class="pg-food food-one">🍎</span>
+                <span class="pg-food food-two">🍓</span>
+                <span class="pg-food food-three">🥕</span>
+
+                <div class="pg-basket"></div>
+
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                ARCADE
+              </span>
+
+              <h3>Food Catcher</h3>
+
+              <p>
+                Catch falling food and aim for a high score.
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- GAME 03 — SEQUENCE MEMORY -->
+
+          <a href="./sequence-memory/"
+            class="pg-game-card"
+            data-category="brain-memory">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-sequence-preview"
+                aria-hidden="true">
+
+                <div class="pg-sequence-grid">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                BRAIN &amp; MEMORY
+              </span>
+
+              <h3>Sequence Memory</h3>
+
+              <p>
+                Watch, remember, and repeat the pattern.
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- GAME 04 — REACTION TIME -->
+
+          <a href="./reaction-time/"
+            class="pg-game-card"
+            data-category="skill-reflex">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-reaction-preview"
+                aria-hidden="true">
+
+                <div class="pg-reaction-screen">
+                  <strong>Tap Now!</strong>
+                  <small>REACT QUICKLY</small>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                SKILL &amp; REFLEX
+              </span>
+
+              <h3>Reaction Time</h3>
+
+              <p>
+                React to the green light as fast as you can.
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- GAME 05 — FLYING MONEY -->
+
+          <a href="./money/"
+            class="pg-game-card"
+            data-category="arcade">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-money-preview"
+                aria-hidden="true">
+                <span class="pg-bill bill-one">💵</span>
+                <span class="pg-bill bill-two">💸</span>
+                <span class="pg-bill bill-three">💵</span>
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                ARCADE
+              </span>
+
+              <h3>Flying Money</h3>
+
+              <p>
+                Catch flying money and build your score.
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- GAME 06 — SLIDING PUZZLE -->
+
+          <a href="./sliding-puzzle/"
+            class="pg-game-card"
+            data-category="brain-memory">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-sliding-preview"
+                aria-hidden="true">
+
+                <div class="pg-sliding-grid">
+                  <span>1</span>
+                  <span>2</span>
+                  <span>3</span>
+                  <span>4</span>
+                  <span>5</span>
+                  <span>6</span>
+                  <span>7</span>
+                  <span>8</span>
+                  <span></span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                BRAIN &amp; MEMORY
+              </span>
+
+              <h3>Sliding Puzzle</h3>
+
+              <p>
+                Slide the tiles to complete the puzzle.
+              </p>
+
+            </div>
+
+          </a>
+
+          <!-- GAME 07 — LIGHTS OUT -->
+
+          <a href="./lights-out/"
+            class="pg-game-card"
+            data-category="brain-memory">
+
+            <div class="pg-game-image">
+
+              <div class="pg-game-preview pg-lights-preview"
+                aria-hidden="true">
+
+                <div class="pg-lights-grid">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="pg-game-info">
+
+              <span class="pg-game-category">
+                BRAIN &amp; MEMORY
+              </span>
+
+              <h3>Lights Out</h3>
+
+              <p>
+                Remember the glowing path to the golden key.
+              </p>
+
+            </div>
+
+          </a>
+
+        </div>
+
+        <div class="pg-games-empty" id="pg-games-empty">
+          No games are available in this category yet.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+
+  <footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../reading-challenges/">READING CHALLENGES</a>
+        <a href="../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script>
+    /* ==========================================
+       MOBILE NAVIGATION
+       ========================================== */
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+      });
+
+      document.querySelectorAll(".main-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    /* ==========================================
+       GAME CATEGORY FILTERS
+       ========================================== */
+
+    const categoryButtons =
+      document.querySelectorAll(".pg-category");
+
+    const gameCards =
+      document.querySelectorAll(".pg-game-card");
+
+    const activeCategoryLabel =
+      document.getElementById("pg-active-category");
+
+    const gameCountLabel =
+      document.getElementById("pg-game-count");
+
+    const emptyMessage =
+      document.getElementById("pg-games-empty");
+
+    function filterGames(category) {
+      let visibleCount = 0;
+
+      gameCards.forEach(card => {
+        const cardCategory = card.dataset.category;
+
+        const visible =
+          category === "all" ||
+          cardCategory === category;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) {
+          visibleCount++;
+        }
+      });
+
+      categoryButtons.forEach(button => {
+        const active =
+          button.dataset.category === category;
+
+        button.classList.toggle("active", active);
+        button.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+      });
+
+      const selectedButton = document.querySelector(
+        '.pg-category[data-category="' + category + '"]'
+      );
+
+      if (selectedButton) {
+        activeCategoryLabel.textContent =
+          selectedButton.textContent.trim();
+      }
+
+      gameCountLabel.textContent =
+        String(visibleCount).padStart(2, "0") +
+        (visibleCount === 1 ? " GAME" : " GAMES");
+
+      emptyMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
+    }
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterGames(button.dataset.category);
+      });
+    });
+
+    filterGames("all");
+
+    /* ==========================================
+       FOOTER YEAR
+       ========================================== */
+
+    const currentYear =
+      document.getElementById("current-year");
+
+    if (currentYear) {
+      currentYear.textContent = new Date().getFullYear();
+    }
+  </script>
+
+</body>
+</html>

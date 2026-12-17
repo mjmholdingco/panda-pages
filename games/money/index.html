@@ -1,0 +1,1989 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Flying Money | Panda Pages</title>
+<meta name="description" content="Play Flying Money at Panda Pages. Collect rare treasures, dodge floating islands, and fly all the way to outer space.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+
+<style>
+/* =========================================
+   FLYING MONEY
+   ========================================= */
+
+.fm-section {
+  background: #f8f9f6;
+  padding: 78px 20px 100px;
+  color: #293c30;
+  font-family: Manrope, sans-serif;
+}
+
+.fm-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.fm-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 32px;
+}
+
+.fm-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  color: #78917c;
+  margin: 0 0 13px;
+}
+
+.fm-intro h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 6vw, 65px);
+  font-weight: 500;
+  line-height: 1;
+  margin: 0;
+}
+
+.fm-intro h2 em {
+  color: #719078;
+  font-weight: 400;
+}
+
+.fm-description {
+  max-width: 315px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #718075;
+  margin: 0;
+}
+
+.fm-game {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.fm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 13px;
+}
+
+.fm-stat {
+  background: #fff;
+  border: 1px solid #e1e8df;
+  border-radius: 11px;
+  padding: 15px 12px;
+  text-align: center;
+}
+
+.fm-stat-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #849187;
+}
+
+.fm-stat-value {
+  display: block;
+  margin-top: 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #365641;
+}
+
+.fm-stage-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  color: #6f8475;
+}
+
+.fm-stage-label span:last-child {
+  color: #a1aca3;
+  text-align: right;
+}
+
+.fm-field {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d7e3d9;
+  border-radius: 15px;
+  background: #deeee6;
+  box-shadow: 0 18px 40px rgba(40,65,45,.07);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+#fm-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 470;
+}
+
+.fm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: rgba(241,247,240,.79);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.fm-overlay[hidden] {
+  display: none;
+}
+
+.fm-overlay-card {
+  width: min(355px, 94%);
+  padding: 25px 22px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 15px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 35px rgba(50,70,55,.09);
+}
+
+.fm-overlay-icon {
+  font-size: 43px;
+  line-height: 1.2;
+}
+
+.fm-overlay h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(34px,5vw,46px);
+  font-weight: 600;
+  margin: 8px 0;
+  line-height: 1;
+}
+
+.fm-overlay p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #728075;
+  margin: 10px 0 18px;
+}
+
+.fm-button {
+  appearance: none;
+  border: 1px solid #456e51;
+  background: #456e51;
+  color: #fff;
+  border-radius: 7px;
+  padding: 13px 25px;
+  font: 700 10px Manrope, sans-serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.fm-button:hover {
+  background: #35583f;
+  transform: translateY(-1px);
+}
+
+.fm-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 2px;
+}
+
+.fm-instructions {
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: .5px;
+  color: #748577;
+}
+
+.fm-sound {
+  border: 1px solid #d8e3d7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 10px 15px;
+  font: 600 10px Manrope, sans-serif;
+  letter-spacing: 1px;
+  color: #50715a;
+  cursor: pointer;
+}
+
+.fm-collection {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.fm-item {
+  min-width: 112px;
+  padding: 13px 15px;
+  background: #fff;
+  border: 1px solid #e0e8df;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.fm-item-icon {
+  font-size: 26px;
+  display: block;
+  height: 34px;
+}
+
+.fm-item-name {
+  display: block;
+  font-size: 10px;
+  color: #647568;
+  margin-top: 6px;
+}
+
+.fm-item-points {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #426b4c;
+  margin-top: 5px;
+}
+
+.fm-ingot {
+  display: inline-block;
+  width: 34px;
+  height: 21px;
+  margin-top: 3px;
+  border-radius: 5px 5px 7px 7px;
+  transform: perspective(60px) rotateX(15deg);
+  box-shadow:
+    inset 0 3px 3px rgba(255,255,255,.6),
+    inset 0 -4px 3px rgba(0,0,0,.12);
+}
+
+.fm-ingot.silver {
+  background: linear-gradient(
+    135deg,#f5f7fa,#9daab8,#e2e7eb
+  );
+  border: 1px solid #9caab4;
+}
+
+.fm-ingot.gold {
+  background: linear-gradient(
+    135deg,#fff0a5,#dba93c,#f8cf64
+  );
+  border: 1px solid #c39a3d;
+}
+
+.fm-bottom-note {
+  text-align: center;
+  margin: 22px 0 0;
+  font-size: 10px;
+  color: #99a59b;
+  line-height: 1.7;
+}
+
+@media(max-width:650px) {
+  .fm-section {
+    padding: 48px 12px 70px;
+  }
+
+  .fm-intro {
+    display: block;
+  }
+
+  .fm-description {
+    margin-top: 15px;
+  }
+
+  .fm-stats {
+    gap: 6px;
+  }
+
+  .fm-stat {
+    padding: 12px 4px;
+  }
+
+  .fm-stat-label {
+    font-size: 8px;
+    letter-spacing: .6px;
+  }
+
+  .fm-stat-value {
+    font-size: 27px;
+  }
+
+  .fm-item {
+    min-width: calc(50% - 6px);
+  }
+
+  .fm-overlay-card {
+    padding: 15px;
+  }
+
+  .fm-overlay-icon {
+    font-size: 30px;
+  }
+
+  .fm-overlay p {
+    margin: 7px 0 11px;
+    line-height: 1.5;
+  }
+
+  .fm-button {
+    padding: 11px 19px;
+  }
+}
+</style>
+</head>
+
+<body class="game-interface">
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+    <a href="../../" class="brand" aria-label="Home">
+      <img src="../../assets/images/logo.svg" alt="Book Collection">
+    </a>
+
+    <button class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="../../">HOME</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../free-stuff/">FREE STUFF</a>
+      <a href="../" class="active" aria-current="page">GAMES</a>
+      <a href="../../blog/">BLOG</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="pg-hero">
+
+  <div class="pg-hero-image"></div>
+  <div class="pg-hero-shade"></div>
+
+  <div class="pg-hero-content">
+    <p class="pg-hero-kicker">
+      PLAY • COLLECT • EXPLORE
+    </p>
+
+    <h1>FLYING MONEY</h1>
+
+    <p class="pg-hero-subtitle">
+      Fly higher, collect treasure, and discover
+      where the journey takes you.
+    </p>
+  </div>
+
+  <div class="pg-hero-bottom">
+    <span>DISCOVER</span>
+    <span class="pg-hero-bottom-line"></span>
+    <span>PLAY &amp; ENJOY</span>
+  </div>
+
+</section>
+
+<!-- GAME -->
+
+<section class="fm-section game-section">
+
+  <div class="fm-container game-container">
+
+    <a href="../" class="game-back"><span aria-hidden="true">←</span> BACK TO ALL GAMES</a>
+
+    <div class="fm-intro game-intro">
+
+      <div>
+        <p class="fm-eyebrow game-eyebrow">
+          01 / THE GAME COLLECTION
+        </p>
+
+        <h2>Catch your <em>fortune.</em></h2>
+      </div>
+
+      <p class="fm-description game-intro-copy">
+        Guide your flying money through floating islands,
+        collect rare treasures, and see how far you can travel.
+      </p>
+
+    </div>
+
+    <div class="fm-game">
+
+      <div class="fm-stats game-dashboard">
+
+        <div class="fm-stat game-stat">
+          <span class="fm-stat-label game-stat-label">SCORE</span>
+          <strong class="fm-stat-value game-stat-value" id="fm-score">$0</strong>
+        </div>
+
+        <div class="fm-stat game-stat">
+          <span class="fm-stat-label game-stat-label">COLLECTED</span>
+          <strong class="fm-stat-value game-stat-value" id="fm-collected">0</strong>
+        </div>
+
+        <div class="fm-stat game-stat">
+          <span class="fm-stat-label game-stat-label">DISTANCE</span>
+          <strong class="fm-stat-value game-stat-value" id="fm-distance">0</strong>
+        </div>
+
+        <div class="fm-stat game-stat">
+          <span class="fm-stat-label game-stat-label">BEST SCORE</span>
+          <strong class="fm-stat-value game-stat-value" id="fm-best">$0</strong>
+        </div>
+
+      </div>
+
+      <div class="fm-stage-label">
+        <span id="fm-world">01 / MORNING SKY</span>
+        <span id="fm-progress">KEEP FLYING</span>
+      </div>
+
+      <div class="fm-field" id="fm-field">
+
+        <canvas
+          id="fm-canvas"
+          width="800"
+          height="470"
+          aria-label="Flying Money game area">
+        </canvas>
+
+        <div class="fm-overlay" id="fm-overlay">
+
+          <div class="fm-overlay-card">
+
+            <div class="fm-overlay-icon"
+              id="fm-overlay-icon">💸</div>
+
+            <h3 id="fm-overlay-title">
+              Ready to fly?
+            </h3>
+
+            <p id="fm-overlay-message">
+              Tap, click, or press Space to stay airborne.
+              Avoid floating islands and collect treasure.
+            </p>
+
+            <button
+              type="button"
+              class="fm-button"
+              id="fm-play">
+              START GAME
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="fm-toolbar">
+
+        <span class="fm-instructions">
+          TAP / CLICK / SPACE TO FLY · AVOID THE ISLANDS
+        </span>
+
+        <button
+          type="button"
+          class="fm-sound"
+          id="fm-sound"
+          aria-pressed="true">
+          SOUND ON
+        </button>
+
+      </div>
+
+      <div class="fm-collection">
+
+        <div class="fm-item">
+          <span class="fm-item-icon">💰</span>
+          <span class="fm-item-name">Money Bag</span>
+          <span class="fm-item-points">+1 POINT</span>
+        </div>
+
+        <div class="fm-item">
+          <span class="fm-item-icon">💎</span>
+          <span class="fm-item-name">Diamond</span>
+          <span class="fm-item-points">+10 POINTS</span>
+        </div>
+
+        <div class="fm-item">
+          <span class="fm-item-icon">
+            <span class="fm-ingot silver"></span>
+          </span>
+          <span class="fm-item-name">Silver</span>
+          <span class="fm-item-points">+25 POINTS</span>
+        </div>
+
+        <div class="fm-item">
+          <span class="fm-item-icon">
+            <span class="fm-ingot gold"></span>
+          </span>
+          <span class="fm-item-name">Gold</span>
+          <span class="fm-item-points">+100 POINTS</span>
+        </div>
+
+      </div>
+
+      <p class="fm-bottom-note">
+        Rare treasures are harder to find.
+        ⭐ Collect a rare golden star for 2× treasure earnings.
+        Collect five consecutive moving treasures to increase the multiplier; miss one and the bonus ends.
+        Difficulty increases as you travel farther.
+        Your best score is saved on this device.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <a href="../../" class="footer-brand"
+         aria-label="Book Collection Home">
+        <img src="../../assets/images/logo.svg" alt="Book Collection">
+      </a>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../">HOME</a>
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+        <a href="../../reading-challenges/">READING CHALLENGES</a>
+        <a href="../../about/">ABOUT</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © <span id="current-year"></span>
+        BOOK COLLECTION. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="affiliate-disclosure">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+
+    </div>
+
+  </footer>
+
+<script>
+(() => {
+"use strict";
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+const menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
+
+if (menu && nav) {
+  menu.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(open));
+  });
+
+  nav.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+document.getElementById("current-year").textContent =
+  new Date().getFullYear();
+
+/* =========================================
+   ELEMENTS
+   ========================================= */
+
+const canvas = document.getElementById("fm-canvas");
+const ctx = canvas.getContext("2d");
+
+const field = document.getElementById("fm-field");
+const overlay = document.getElementById("fm-overlay");
+const playBtn = document.getElementById("fm-play");
+
+const scoreEl = document.getElementById("fm-score");
+const collectedEl = document.getElementById("fm-collected");
+const distanceEl = document.getElementById("fm-distance");
+const bestEl = document.getElementById("fm-best");
+
+const worldEl = document.getElementById("fm-world");
+const progressEl = document.getElementById("fm-progress");
+const soundBtn = document.getElementById("fm-sound");
+
+const overlayTitle = document.getElementById("fm-overlay-title");
+const overlayMessage = document.getElementById("fm-overlay-message");
+const overlayIcon = document.getElementById("fm-overlay-icon");
+
+/* =========================================
+   GAME SETTINGS
+   ========================================= */
+
+const W = 800;
+const H = 470;
+
+const PLAYER_X = 165;
+
+// Small hitbox to prevent unfair collisions.
+const HIT_RADIUS = 13;
+
+const GRAVITY = 0.31;
+const FLAP_POWER = -5.65;
+
+const ISLAND_WIDTH = 90;
+const SPAWN_INTERVAL = 145;
+
+const BEST_KEY =
+  "pandapages-flyingmoney-best-v1";
+
+const SOUND_KEY =
+  "pandapages-flyingmoney-sound-v1";
+
+/*
+  DIFFICULTY PROGRESSION
+
+  Speed increases smoothly with active play time,
+  independently of worlds or passed islands, without a cap.
+
+  The original safe-gap milestones remain unchanged.
+*/
+
+// Speed units are pixels per nominal 60 FPS frame.
+const INITIAL_SPEED = 2.45;
+const SPEED_INCREASE_PER_SECOND = 0.008;
+
+const DIFFICULTIES = [
+  {
+    at: 0,
+    gap: 215
+  },
+  {
+    at: 20,
+    gap: 205
+  },
+  {
+    at: 45,
+    gap: 195
+  },
+  {
+    at: 80,
+    gap: 185
+  },
+  {
+    at: 120,
+    gap: 180
+  }
+];
+
+/*
+  WORLD PROGRESSION
+
+  Outer space is the final environment.
+  It never cycles back to morning sky.
+*/
+
+const WORLDS = [
+  {
+    name: "MORNING SKY",
+    at: 0,
+    top: "#dcefe7",
+    bottom: "#b9ded1"
+  },
+  {
+    name: "GOLDEN HOUR",
+    at: 20,
+    top: "#f7d6b2",
+    bottom: "#f3b99d"
+  },
+  {
+    name: "TWILIGHT",
+    at: 45,
+    top: "#6d779d",
+    bottom: "#c4a8bd"
+  },
+  {
+    name: "OUTER SPACE",
+    at: 80,
+    top: "#080c19",
+    bottom: "#161d36"
+  }
+];
+
+/*
+  TREASURE RARITY
+
+  Money Bag: 93%
+  Diamond:    4%
+  Silver:   1.5%
+  Gold:     0.5%
+  Golden Star: 1%
+
+  These probabilities remain the same
+  throughout the game.
+*/
+
+const TREASURES = [
+  {
+    name: "Money Bag",
+    emoji: "💰",
+    points: 1,
+    weight: 930
+  },
+  {
+    name: "Diamond",
+    emoji: "💎",
+    points: 10,
+    weight: 40
+  },
+  {
+    name: "Silver",
+    emoji: null,
+    points: 25,
+    weight: 15
+  },
+  {
+    name: "Gold",
+    emoji: null,
+    points: 100,
+    weight: 5
+  },
+  {
+    name: "Golden Star",
+    emoji: "⭐",
+    points: 0,
+    weight: 10
+  }
+];
+
+/* =========================================
+   STORAGE
+   ========================================= */
+
+let best = 0;
+let sound = true;
+
+try {
+  best = Math.max(
+    0,
+    Number(localStorage.getItem(BEST_KEY)) || 0
+  );
+
+  sound =
+    localStorage.getItem(SOUND_KEY) !== "off";
+} catch (e) {}
+
+bestEl.textContent = "$" + best;
+
+soundBtn.textContent =
+  sound ? "SOUND ON" : "SOUND OFF";
+
+soundBtn.setAttribute(
+  "aria-pressed",
+  String(sound)
+);
+
+/* =========================================
+   AUDIO
+   ========================================= */
+
+let audioContext = null;
+
+function tone(freq, duration = .08, volume = .025) {
+  if (!sound) return;
+
+  try {
+    const AC =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AC) return;
+
+    audioContext = audioContext || new AC();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator =
+      audioContext.createOscillator();
+
+    const gain =
+      audioContext.createGain();
+
+    const now =
+      audioContext.currentTime;
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+      freq,
+      now
+    );
+
+    gain.gain.setValueAtTime(volume, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      now + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + duration + .01);
+
+  } catch (e) {}
+}
+
+function soundEffect(type) {
+  if (type === "flap") {
+    tone(380, .045, .014);
+  }
+
+  if (type === "collect") {
+    tone(650, .12, .035);
+  }
+
+  if (type === "rare") {
+    tone(760, .15, .035);
+    setTimeout(() => tone(950, .18, .035), 90);
+  }
+
+  if (type === "end") {
+    tone(240, .2, .035);
+  }
+
+  if (type === "world") {
+    tone(520, .15);
+    setTimeout(() => tone(780, .2), 110);
+  }
+}
+
+soundBtn.addEventListener("click", () => {
+  sound = !sound;
+
+  soundBtn.textContent =
+    sound ? "SOUND ON" : "SOUND OFF";
+
+  soundBtn.setAttribute(
+    "aria-pressed",
+    String(sound)
+  );
+
+  try {
+    localStorage.setItem(
+      SOUND_KEY,
+      sound ? "on" : "off"
+    );
+  } catch (e) {}
+});
+
+/* =========================================
+   GAME STATE
+   ========================================= */
+
+let mode = "ready";
+
+let player;
+let islands;
+let treasures;
+let particles;
+
+let score = 0;
+let collected = 0;
+let distance = 0;
+let passed = 0;
+
+// Golden Star challenge state; normal island scoring is unchanged.
+const TREASURES_PER_UPGRADE = 5;
+let multiplier = 1;
+let multiplierStreak = 0;
+
+let worldIndex = 0;
+let difficultyIndex = 0;
+
+let ticks = 0;
+let spawnTimer = 0;
+let lastTime = 0;
+let raf = 0;
+
+let stars = [];
+
+function random(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function createStars() {
+  stars = [];
+
+  for (let i = 0; i < 90; i++) {
+    stars.push({
+      x: random(0, W),
+      y: random(0, H),
+      r: random(.5, 1.8),
+      alpha: random(.25, .9)
+    });
+  }
+}
+
+createStars();
+
+function getDifficulty() {
+  return DIFFICULTIES[difficultyIndex];
+}
+
+function reset() {
+  player = {
+    y: H * .45,
+    vy: 0
+  };
+
+  islands = [];
+  treasures = [];
+  particles = [];
+
+  score = 0;
+  collected = 0;
+  distance = 0;
+  passed = 0;
+  multiplier = 1;
+  multiplierStreak = 0;
+
+  ticks = 0;
+  spawnTimer = 0;
+  worldIndex = 0;
+  difficultyIndex = 0;
+  lastTime = 0;
+
+  scoreEl.textContent = "$0";
+  collectedEl.textContent = "0";
+  distanceEl.textContent = "0";
+
+  updateWorldLabels();
+}
+
+function updateWorldLabels() {
+  const world = WORLDS[worldIndex];
+
+  worldEl.textContent =
+    String(worldIndex + 1).padStart(2, "0") +
+    " / " + world.name;
+
+  if (worldIndex === WORLDS.length - 1) {
+    progressEl.textContent =
+      "FINAL DESTINATION";
+  } else {
+    const next =
+      WORLDS[worldIndex + 1].at;
+
+    progressEl.textContent =
+      (next - passed) +
+      " ISLANDS TO NEXT WORLD";
+  }
+}
+
+function startGame() {
+  reset();
+
+  mode = "playing";
+  overlay.hidden = true;
+
+  flap();
+
+  if (!raf) {
+    raf = requestAnimationFrame(loop);
+  }
+}
+
+function flap() {
+  if (mode !== "playing") return;
+
+  player.vy = FLAP_POWER;
+  soundEffect("flap");
+}
+
+function endGame() {
+  if (mode !== "playing") return;
+
+  mode = "over";
+  soundEffect("end");
+
+  if (score > best) {
+    best = score;
+    bestEl.textContent = "$" + best;
+
+    try {
+      localStorage.setItem(
+        BEST_KEY,
+        String(best)
+      );
+    } catch (e) {}
+  }
+
+  overlayIcon.textContent = "💸";
+  overlayTitle.textContent =
+    "The journey ends.";
+
+  overlayMessage.textContent =
+    "You earned $" + score +
+    ", collected " + collected +
+    " treasures, and passed " + passed +
+    " islands. Ready for another flight?";
+
+  playBtn.textContent = "PLAY AGAIN";
+  overlay.hidden = false;
+}
+
+/* =========================================
+   TREASURE SELECTION
+   ========================================= */
+
+function chooseTreasure() {
+  const total = TREASURES.reduce(
+    (sum, item) => sum + item.weight,
+    0
+  );
+
+  let roll = Math.random() * total;
+
+  for (const item of TREASURES) {
+    roll -= item.weight;
+
+    if (roll < 0) {
+      return item;
+    }
+  }
+
+  return TREASURES[0];
+}
+
+/* =========================================
+   FLOATING ISLANDS
+   ========================================= */
+
+function spawnIslandPair() {
+  const difficulty = getDifficulty();
+
+  const gap = difficulty.gap;
+
+  const topHeight = random(
+    60,
+    H - gap - 60
+  );
+
+  const bottomStart =
+    topHeight + gap;
+
+  const x = W + 35;
+
+  islands.push({
+    x,
+    topHeight,
+    bottomStart,
+    passed: false
+  });
+
+  const treasureType = chooseTreasure();
+  const baseY = random(
+    topHeight + 55,
+    bottomStart - 55
+  );
+
+  treasures.push({
+    x: x + ISLAND_WIDTH / 2,
+    y: baseY,
+    baseY,
+    safeTop: topHeight + 48,
+    safeBottom: bottomStart - 48,
+    waveMix: 0,
+    missed: false,
+    type: treasureType,
+    collected: false
+  });
+}
+
+/* =========================================
+   GOLDEN STAR CHALLENGE
+   ========================================= */
+
+function advanceMultiplier() {
+  multiplierStreak++;
+  if (multiplierStreak >= TREASURES_PER_UPGRADE) {
+    multiplier++;
+    multiplierStreak = 0;
+  }
+}
+
+function collectGoldenTreasure(treasure) {
+  if (treasure.type.name === "Golden Star") {
+    if (multiplier === 1) {
+      multiplier = 2;
+      multiplierStreak = 0;
+    } else {
+      advanceMultiplier();
+    }
+    return 0;
+  }
+
+  const earnings = treasure.type.points * multiplier;
+  if (multiplier > 1) advanceMultiplier();
+  return earnings;
+}
+
+function updateTreasureMotion(treasure, dt) {
+  const targetMix = multiplier > 1 &&
+    treasure.type.name !== "Golden Star" ? 1 : 0;
+
+  // Blend the wave in and out without suddenly moving a treasure.
+  treasure.waveMix +=
+    (targetMix - treasure.waveMix) * Math.min(1, dt * .10);
+  if (targetMix === 0 && treasure.waveMix < .001) {
+    treasure.waveMix = 0;
+    treasure.y = treasure.baseY;
+    return;
+  }
+
+  const center = (treasure.safeTop + treasure.safeBottom) / 2;
+  const amplitude = (treasure.safeBottom - treasure.safeTop) / 2;
+  const waveY = center + amplitude *
+    Math.sin(ticks * .13 + treasure.baseY * .08);
+
+  treasure.y =
+    treasure.baseY + (waveY - treasure.baseY) * treasure.waveMix;
+}
+
+function missGoldenTreasure(treasure) {
+  if (treasure.missed) return;
+  treasure.missed = true;
+  if (multiplier > 1) {
+    multiplier = 1;
+    multiplierStreak = 0;
+  }
+}
+
+/* =========================================
+   COLLISION DETECTION
+   ========================================= */
+
+function circleRectCollision(
+  cx, cy, radius, rect
+) {
+  const closestX = Math.max(
+    rect.x,
+    Math.min(cx, rect.x + rect.w)
+  );
+
+  const closestY = Math.max(
+    rect.y,
+    Math.min(cy, rect.y + rect.h)
+  );
+
+  const dx = cx - closestX;
+  const dy = cy - closestY;
+
+  return (
+    dx * dx + dy * dy <
+    radius * radius
+  );
+}
+
+function islandCollision(island) {
+  const margin = 10;
+
+  const upper = {
+    x: island.x + margin,
+    y: 0,
+    w: ISLAND_WIDTH - margin * 2,
+    h: Math.max(
+      0,
+      island.topHeight - margin
+    )
+  };
+
+  const lower = {
+    x: island.x + margin,
+    y: island.bottomStart + margin,
+    w: ISLAND_WIDTH - margin * 2,
+    h: H - island.bottomStart
+  };
+
+  return (
+    circleRectCollision(
+      PLAYER_X,
+      player.y,
+      HIT_RADIUS,
+      upper
+    ) ||
+    circleRectCollision(
+      PLAYER_X,
+      player.y,
+      HIT_RADIUS,
+      lower
+    )
+  );
+}
+
+/* =========================================
+   PARTICLES
+   ========================================= */
+
+function addParticles(x, y, color, amount = 9) {
+  for (let i = 0; i < amount; i++) {
+    particles.push({
+      x,
+      y,
+      vx: random(-2.4, 2.4),
+      vy: random(-2.4, 2.4),
+      life: 25,
+      color
+    });
+  }
+}
+
+/* =========================================
+   DIFFICULTY & WORLD UPDATES
+   ========================================= */
+
+function updateProgression() {
+  let nextWorld = worldIndex;
+
+  for (let i = 0; i < WORLDS.length; i++) {
+    if (passed >= WORLDS[i].at) {
+      nextWorld = i;
+    }
+  }
+
+  if (nextWorld > worldIndex) {
+    worldIndex = nextWorld;
+    soundEffect("world");
+  }
+
+  let nextDifficulty = difficultyIndex;
+
+  for (let i = 0; i < DIFFICULTIES.length; i++) {
+    if (passed >= DIFFICULTIES[i].at) {
+      nextDifficulty = i;
+    }
+  }
+
+  difficultyIndex = nextDifficulty;
+
+  updateWorldLabels();
+}
+
+/* =========================================
+   GAME UPDATE
+   ========================================= */
+
+function update(dt) {
+  ticks += dt;
+  spawnTimer += dt;
+
+  if (spawnTimer >= SPAWN_INTERVAL) {
+    spawnTimer -= SPAWN_INTERVAL;
+    spawnIslandPair();
+  }
+
+  player.vy += GRAVITY * dt;
+  player.y += player.vy * dt;
+
+  if (
+    player.y < 17 ||
+    player.y > H - 22
+  ) {
+    endGame();
+    return;
+  }
+
+  const speed =
+    INITIAL_SPEED + (ticks / 60) * SPEED_INCREASE_PER_SECOND;
+
+  distance += speed * dt;
+
+  distanceEl.textContent =
+    Math.floor(distance / 10);
+
+  // Move islands
+  for (const island of islands) {
+    island.x -= speed * dt;
+
+    if (islandCollision(island)) {
+      endGame();
+      return;
+    }
+
+    if (
+      !island.passed &&
+      island.x + ISLAND_WIDTH <
+      PLAYER_X - HIT_RADIUS
+    ) {
+      island.passed = true;
+      passed++;
+
+      score++;
+      scoreEl.textContent = "$" + score;
+
+      updateProgression();
+    }
+  }
+
+  islands = islands.filter(
+    island =>
+      island.x + ISLAND_WIDTH > -30
+  );
+
+  // Move treasures
+  for (const treasure of treasures) {
+    treasure.x -= speed * dt;
+
+    if (treasure.collected) continue;
+
+    updateTreasureMotion(treasure, dt);
+    if (treasure.missed) continue;
+
+    const dx =
+      treasure.x - PLAYER_X;
+
+    const dy =
+      treasure.y - player.y;
+
+    if (Math.hypot(dx, dy) < 28) {
+      treasure.collected = true;
+
+      score += collectGoldenTreasure(treasure);
+      collected++;
+
+      scoreEl.textContent = "$" + score;
+      collectedEl.textContent = collected;
+
+      const isRare =
+        treasure.type.points > 1 ||
+        treasure.type.name === "Golden Star";
+
+      addParticles(
+        treasure.x,
+        treasure.y,
+        (treasure.type.name === "Gold" ||
+         treasure.type.name === "Golden Star")
+          ? "#f5d16d"
+          : "#ffffff",
+        isRare ? 18 : 9
+      );
+
+      soundEffect(
+        isRare ? "rare" : "collect"
+      );
+    } else if (treasure.x < PLAYER_X - 28) {
+      // The target is now beyond the player's collection radius.
+      missGoldenTreasure(treasure);
+    }
+  }
+
+  treasures = treasures.filter(
+    treasure =>
+      !treasure.collected &&
+      treasure.x > -40
+  );
+
+  // Update particles
+  for (const p of particles) {
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt;
+  }
+
+  particles = particles.filter(
+    p => p.life > 0
+  );
+}
+
+/* =========================================
+   DRAWING HELPERS
+   ========================================= */
+
+function roundedRect(
+  x, y, w, h, r, fill
+) {
+  if (w <= 0 || h <= 0) return;
+
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+/* =========================================
+   BACKGROUNDS
+   ========================================= */
+
+function drawBackground() {
+  const world = WORLDS[worldIndex];
+
+  const gradient =
+    ctx.createLinearGradient(0,0,0,H);
+
+  gradient.addColorStop(0, world.top);
+  gradient.addColorStop(1, world.bottom);
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+
+  if (worldIndex === 3) {
+    drawStars();
+  } else {
+    drawClouds();
+
+    if (worldIndex === 1) {
+      drawSun("#fff1c3");
+    }
+
+    if (worldIndex === 2) {
+      drawSun("#e6e5f8");
+    }
+  }
+}
+
+function drawSun(color) {
+  ctx.save();
+
+  ctx.globalAlpha = .65;
+  ctx.fillStyle = color;
+
+  ctx.beginPath();
+  ctx.arc(655,95,37,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawClouds() {
+  ctx.save();
+
+  ctx.fillStyle =
+    "rgba(255,255,255,.40)";
+
+  for (let i = 0; i < 6; i++) {
+    const range = W + 200;
+
+    const x =
+      ((i * 185 + 70 - ticks * .28)
+      % range + range) % range - 80;
+
+    const y =
+      65 + (i % 3) * 110;
+
+    ctx.beginPath();
+    ctx.ellipse(
+      x,y,52,13,0,0,Math.PI*2
+    );
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(
+      x-17,y-9,17,0,Math.PI*2
+    );
+    ctx.arc(
+      x+14,y-12,23,0,Math.PI*2
+    );
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+function drawStars() {
+  ctx.save();
+
+  for (const star of stars) {
+    ctx.globalAlpha =
+      star.alpha *
+      (.85 + Math.sin(
+        ticks*.03 + star.x
+      )*.15);
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.beginPath();
+    ctx.arc(
+      star.x,
+      star.y,
+      star.r,
+      0,
+      Math.PI*2
+    );
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/* =========================================
+   FLOATING ISLAND DRAWING
+   ========================================= */
+
+function drawIslandShape(
+  x, y, w, h, upsideDown
+) {
+  if (h <= 0) return;
+
+  const space = worldIndex === 3;
+
+  ctx.save();
+
+  ctx.shadowColor =
+    "rgba(0,0,0,.10)";
+
+  ctx.shadowBlur = 12;
+
+  const bodyColor =
+    space ? "#4c536a" : "#8b9c79";
+
+  const edgeColor =
+    space ? "#737c98" : "#5e8a68";
+
+  roundedRect(
+    x,y,w,h,13,bodyColor
+  );
+
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = space
+    ? "rgba(210,215,245,.13)"
+    : "rgba(255,255,255,.13)";
+
+  for (let i = 0; i < 4; i++) {
+    const px =
+      x + 17 + i * 18;
+
+    const py =
+      y + 18 + (i % 2) * 18;
+
+    if (py < y + h - 12) {
+      ctx.beginPath();
+      ctx.arc(
+        px,py,5+(i%3),0,Math.PI*2
+      );
+      ctx.fill();
+    }
+  }
+
+  const edgeY =
+    upsideDown ? y+h-12 : y;
+
+  roundedRect(
+    x-7,
+    edgeY,
+    w+14,
+    13,
+    6,
+    edgeColor
+  );
+
+  ctx.fillStyle = bodyColor;
+
+  if (upsideDown) {
+    ctx.beginPath();
+    ctx.moveTo(x+16,y+h-2);
+    ctx.lineTo(x+36,y+h+15);
+    ctx.lineTo(x+47,y+h-2);
+    ctx.fill();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(x+43,y+4);
+    ctx.lineTo(x+57,y-13);
+    ctx.lineTo(x+68,y+4);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+function drawIslands() {
+  for (const island of islands) {
+    drawIslandShape(
+      island.x,
+      -20,
+      ISLAND_WIDTH,
+      island.topHeight+20,
+      true
+    );
+
+    drawIslandShape(
+      island.x,
+      island.bottomStart,
+      ISLAND_WIDTH,
+      H-island.bottomStart+20,
+      false
+    );
+  }
+}
+
+/* =========================================
+   TREASURE DRAWING
+   ========================================= */
+
+function drawIngot(x,y,gold) {
+  ctx.save();
+  ctx.translate(x,y);
+
+  const gradient =
+    ctx.createLinearGradient(
+      -17,-10,17,12
+    );
+
+  if (gold) {
+    gradient.addColorStop(
+      0,"#fff2b2"
+    );
+    gradient.addColorStop(
+      .5,"#efc353"
+    );
+    gradient.addColorStop(
+      1,"#b98223"
+    );
+  } else {
+    gradient.addColorStop(
+      0,"#ffffff"
+    );
+    gradient.addColorStop(
+      .5,"#c5d0dc"
+    );
+    gradient.addColorStop(
+      1,"#8193a5"
+    );
+  }
+
+  ctx.shadowColor = gold
+    ? "rgba(255,205,80,.5)"
+    : "rgba(220,235,255,.4)";
+
+  ctx.shadowBlur = 12;
+
+  roundedRect(
+    -18,-11,36,23,5,gradient
+  );
+
+  ctx.shadowBlur = 0;
+
+  ctx.strokeStyle = gold
+    ? "#bb8d2f"
+    : "#8b9aa9";
+
+  ctx.lineWidth = 1.3;
+  ctx.strokeRect(
+    -13,-7,26,14
+  );
+
+  ctx.restore();
+}
+
+function drawTreasures() {
+  for (const treasure of treasures) {
+    if (treasure.collected) continue;
+
+    const x = treasure.x;
+
+    const y =
+      treasure.y +
+      Math.sin(
+        ticks*.045 + treasure.x*.01
+      )*3;
+
+    ctx.save();
+
+    ctx.fillStyle =
+      "rgba(255,255,255,.22)";
+
+    ctx.beginPath();
+    ctx.arc(
+      x,y,23,0,Math.PI*2
+    );
+    ctx.fill();
+
+    ctx.restore();
+
+    if (treasure.type.name === "Silver") {
+      drawIngot(x,y,false);
+    } else if (
+      treasure.type.name === "Gold"
+    ) {
+      drawIngot(x,y,true);
+    } else {
+      ctx.save();
+
+      ctx.globalAlpha = 1;
+
+      ctx.font =
+        '34px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      ctx.fillText(
+        treasure.type.emoji,
+        x,
+        y
+      );
+
+      ctx.restore();
+    }
+  }
+}
+
+/* =========================================
+   PLAYER & PARTICLES
+   ========================================= */
+
+function drawPlayer() {
+  ctx.save();
+
+  ctx.translate(
+    PLAYER_X,
+    player.y
+  );
+
+  const rotation = Math.max(
+    -.3,
+    Math.min(
+      .45,
+      player.vy*.055
+    )
+  );
+
+  ctx.rotate(rotation);
+
+  ctx.font =
+    '45px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  ctx.fillText("💸",0,0);
+
+  ctx.restore();
+}
+
+function drawParticles() {
+  for (const p of particles) {
+    ctx.save();
+
+    ctx.globalAlpha =
+      Math.max(0,p.life/25);
+
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(
+      p.x,p.y,3,0,Math.PI*2
+    );
+    ctx.fill();
+
+    ctx.restore();
+  }
+}
+
+/* =========================================
+   GOLDEN STAR HUD
+   ========================================= */
+
+function drawMultiplier() {
+  if (multiplier === 1) return;
+
+  ctx.save();
+
+  const label = "⭐ " + multiplier + "×";
+  ctx.font = '700 29px "Manrope", sans-serif';
+  const width = Math.max(208, ctx.measureText(label).width + 44);
+  const x = W - width - 12;
+
+  roundedRect(x,12,width,60,12,"rgba(24,31,26,.88)");
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffe39a";
+  ctx.fillText(label,x + width/2,34);
+
+  const barWidth = (width - 36) / TREASURES_PER_UPGRADE;
+  for (let i = 0; i < TREASURES_PER_UPGRADE; i++) {
+    roundedRect(
+      x + 12 + i * (barWidth + 3),55,barWidth,7,3,
+      i < multiplierStreak ? "#f4c761" : "rgba(255,255,255,.24)"
+    );
+  }
+
+  ctx.restore();
+}
+
+/* =========================================
+   MAIN DRAW
+   ========================================= */
+
+function draw() {
+  ctx.clearRect(
+    0,0,W,H
+  );
+
+  drawBackground();
+  drawIslands();
+  drawTreasures();
+  drawParticles();
+  drawPlayer();
+  drawMultiplier();
+}
+
+/* =========================================
+   ANIMATION LOOP
+   ========================================= */
+
+function loop(time) {
+  raf = 0;
+
+  if (mode !== "playing") {
+    draw();
+    return;
+  }
+
+  const dt = Math.min(
+    (time - (lastTime || time))
+      / 16.6667,
+    2
+  );
+
+  lastTime = time;
+
+  update(dt);
+  draw();
+
+  if (mode === "playing") {
+    raf = requestAnimationFrame(loop);
+  }
+}
+
+/* =========================================
+   CONTROLS
+   ========================================= */
+
+playBtn.addEventListener(
+  "click",
+  e => {
+    e.stopPropagation();
+    startGame();
+  }
+);
+
+field.addEventListener(
+  "pointerdown",
+  e => {
+    if (e.target.closest("button")) {
+      return;
+    }
+
+    if (mode === "playing") {
+      e.preventDefault();
+      flap();
+    }
+  }
+);
+
+document.addEventListener(
+  "keydown",
+  e => {
+    if (
+      e.code !== "Space" &&
+      e.code !== "ArrowUp"
+    ) return;
+
+    if (
+      e.target &&
+      ["BUTTON","INPUT","TEXTAREA"]
+        .includes(e.target.tagName)
+    ) return;
+
+    e.preventDefault();
+
+    if (e.repeat) return;
+
+    if (mode === "playing") {
+      flap();
+    } else {
+      startGame();
+    }
+  }
+);
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+    if (
+      document.hidden &&
+      mode === "playing"
+    ) {
+      endGame();
+    }
+  }
+);
+
+/* =========================================
+   INITIAL DISPLAY
+   ========================================= */
+
+reset();
+draw();
+
+})();
+</script>
+
+</body>
+</html>
