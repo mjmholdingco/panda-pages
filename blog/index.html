@@ -28,6 +28,79 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
 
   <style>
+    /* A quiet editorial sort control next to the existing story count. */
+    #archive .jr-archive-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 14px;
+      margin: 9px 0 11px;
+    }
+    #archive .jr-archive-meta .jr-count {
+      flex: 1 1 125px;
+      margin: 0;
+      min-width: 0;
+    }
+    #archive .jr-archive-sort {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      max-width: 100%;
+      margin-left: auto;
+      color: var(--jr-ink);
+    }
+    #archive .jr-archive-sort::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      top: calc(50% - 4px);
+      width: 6px;
+      height: 6px;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    #archive .jr-archive-sort select {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      box-sizing: border-box;
+      width: 128px;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 8px 18px 8px 4px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font: 600 9px/1.4 var(--jr-sans);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-align: right;
+      text-align-last: right;
+      cursor: pointer;
+    }
+    #archive .jr-archive-sort:hover,
+    #archive .jr-archive-sort:focus-within {
+      color: var(--jr-bronze);
+    }
+    #archive .jr-archive-sort select:focus-visible {
+      outline: 1px solid var(--jr-bronze);
+      outline-offset: 2px;
+    }
+    @media (forced-colors: active) {
+      #archive .jr-archive-sort select {
+        -webkit-appearance: auto;
+        appearance: auto;
+      }
+      #archive .jr-archive-sort::after {
+        display: none;
+      }
+    }
+
     /* The quotation itself forms a subtle subtitle beneath Journal, without a rule. */
     .jr-masthead h2 {
       margin-bottom: 8px !important;
@@ -284,27 +357,21 @@
             <div id="front-briefs"></div>
 
  
-<!-- SMALL ADVERTISEMENT -->
+<!-- DAILY REFLECTION JOURNAL COVER -->
 
-<div class="jr-small-ad" aria-label="Advertisement">
-  <span class="jr-ad-label">ADVERTISEMENT</span>
-
-  <div class="jr-small-ad-content">
-    <a
-      href="https://www.amazon.com/dp/B0H9FJ9TZB"
-      target="_blank"
-      rel="noopener noreferrer sponsored"
-      style="display: block;"
-    >
-      <img
-        src="../assets/images/blog-square-ad.webp"
-        alt="Advertisement"
-        style="display: block; width: 100%; height: auto;"
-        loading="lazy"
-      >
-    </a>
-  </div>
-</div>
+<a
+  href="https://www.amazon.com/dp/B0HSK9B6W9"
+  target="_blank"
+  rel="noopener noreferrer sponsored"
+  style="display: block; margin-top: 20px; padding: 0; border: 0; background: transparent; box-shadow: none;"
+>
+  <img
+    src="../assets/images/dailyreflectionjournal.webp"
+    alt="Daily Reflection Journal"
+    style="display: block; width: 100%; height: auto; padding: 0; border: 0; background: transparent; box-shadow: none;"
+    loading="lazy"
+  >
+</a>
 
           </aside>
 
@@ -355,7 +422,7 @@
 
         </div>
 
-        <!-- CATEGORY FILTERS AND SEARCH -->
+        <!-- CATEGORY FILTERS, SEARCH AND SORTING -->
 
         <div class="jr-archive-tools">
 
@@ -393,8 +460,19 @@
 
         </div>
 
-        <p class="jr-count" id="article-count"
-          role="status" aria-live="polite"></p>
+        <div class="jr-archive-meta">
+          <p class="jr-count" id="article-count"
+            role="status" aria-live="polite"></p>
+
+          <label class="jr-archive-sort">
+            <span class="jr-visually-hidden">Sort articles</span>
+            <select id="article-sort">
+              <option value="newest" selected>Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="alphabetical">Title: A–Z</option>
+            </select>
+          </label>
+        </div>
 
         <!-- ARTICLES ARE INSERTED AUTOMATICALLY -->
 
@@ -539,10 +617,14 @@
   2. Add its WebP image to your assets/images/ folder.
   3. Copy an article entry below.
   4. Update its title, category, image, description, URL.
-  5. Choose its order number.
+  5. Give it the next unused order number (highest existing number + 1).
 
   ORDER:
-  Lower numbers appear first in the archive.
+  Higher numbers appear first in the archive by default.
+  Readers can switch to oldest first or alphabetical order.
+  For equal order numbers, the later array entry is treated as newer.
+  This is an editorial sequence, not a verified publication date.
+  Existing front-page featured placements still use the original ascending order.
 
   FEATURED:
   featured: true makes an article eligible for the
@@ -656,6 +738,110 @@
       excerpt: "Simple ways to read more consistently, discover books you enjoy, and make reading part of everyday life.",
       url: "./reading-habit/",
       featured: false
+    },
+
+    {
+      "id": "the-power-of-concentration",
+      "title": "The Power of Concentration: A 10-Minute Summary",
+      "category": "Books",
+      "order": 8,
+      "image": "../assets/images/the-power-of-concentration.webp",
+      "imageAlt": "Illustration for The Power of Concentration",
+      "caption": "",
+      "excerpt": "A 10-minute summary of The Power of Concentration by Theron Q. Dumont. Explore its key lessons on focus, willpower, self-control, habits and mental discipline.",
+      "url": "./the-power-of-concentration/",
+      "featured": false
+    },
+
+    {
+      "id": "as-a-man-thinketh",
+      "title": "As a Man Thinketh: A 10-Minute Summary",
+      "category": "Books",
+      "order": 9,
+      "image": "../assets/images/as-a-man-thinketh.webp",
+      "imageAlt": "Illustration for As a Man Thinketh",
+      "caption": "",
+      "excerpt": "A 10-minute summary of As a Man Thinketh by James Allen. Explore the book’s key lessons on thoughts, character, purpose, personal growth, achievement and serenity.",
+      "url": "./as-a-man-thinketh/",
+      "featured": false
+    },
+
+    {
+      "id": "the-way-of-peace",
+      "title": "The Way of Peace: A 10-Minute Summary",
+      "category": "Books",
+      "order": 10,
+      "image": "../assets/images/the-way-of-peace.webp",
+      "imageAlt": "Illustration for The Way of Peace",
+      "caption": "",
+      "excerpt": "A 10-minute summary of The Way of Peace by James Allen. Explore its key lessons on meditation, selflessness, spiritual growth, love, service, and inner peace.",
+      "url": "./the-way-of-peace/",
+      "featured": false
+    },
+
+    {
+      "id": "intentions",
+      "title": "Intentions: A 10-Minute Summary",
+      "category": "Books",
+      "order": 11,
+      "image": "../assets/images/intentions.webp",
+      "imageAlt": "Illustration for Intentions",
+      "caption": "",
+      "excerpt": "A 10-minute summary of Intentions by Oscar Wilde. Explore his four essays on art, imagination, criticism, morality, aestheticism, and the truth of masks.",
+      "url": "./intentions/",
+      "featured": false
+    },
+
+    {
+      "id": "the-four-agreements",
+      "title": "The Four Agreements: A 10-Minute Summary",
+      "category": "Books",
+      "order": 12,
+      "image": "../assets/images/the-four-agreements.webp",
+      "imageAlt": "Illustration for The Four Agreements",
+      "caption": "",
+      "excerpt": "A 10-minute summary and original commentary on The Four Agreements by Don Miguel Ruiz, with practical ideas for communication, self-awareness, relationships and personal freedom.",
+      "url": "./the-four-agreements/",
+      "featured": false
+    },
+
+    {
+      "id": "the-righteous-mind",
+      "title": "The Righteous Mind: A 10-Minute Summary",
+      "category": "Books",
+      "order": 13,
+      "image": "../assets/images/the-righteous-mind.webp",
+      "imageAlt": "Illustration for The Righteous Mind",
+      "caption": "",
+      "excerpt": "A 10-minute summary of The Righteous Mind by Jonathan Haidt, exploring moral psychology, intuition and reason, moral foundations, and why people disagree about politics and religion.",
+      "url": "./the-righteous-mind/",
+      "featured": false
+    },
+
+    {
+      "id": "supercommunicators",
+      "title": "Supercommunicators: A 10-Minute Summary",
+      "category": "Books",
+      "order": 14,
+      "image": "../assets/images/supercommunicators.webp",
+      "imageAlt": "Illustration for Supercommunicators",
+      "caption": "",
+      "excerpt": "A 10-minute summary of Supercommunicators by Charles Duhigg, exploring three types of conversation, listening skills, empathy, and how to build meaningful human connections.",
+      "url": "./supercommunicators/",
+      "featured": false
+    },
+
+    {
+      "id": "higher-powers-of-mind-and-spirit",
+      "title": "Higher Powers of Mind & Spirit: A 10-Minute Summary",
+      "category": "Books",
+      "order": 15,
+      "image": "../assets/images/higher-powers-of-mind-and-spirit.webp",
+      "imageAlt": "Illustration for Higher Powers of Mind and Spirit",
+      "caption": "",
+      "excerpt": "A 10-minute summary of The Higher Powers of Mind and Spirit by Ralph Waldo Trine, exploring the power of thought, the subconscious mind, spiritual awareness, and purposeful living.",
+      "url": "./higher-powers-of-mind-and-spirit/",
+      "featured": false
     }
 
   ];
@@ -675,6 +861,7 @@
 
   let category = "All";
   let visibleCount = 6;
+  let archiveSort = "newest";
 
   const pageSize = 6;
 
@@ -866,6 +1053,16 @@
       return categoryMatch && searchMatch;
     });
 
+    // Only reorder the filtered archive, never the featured front page.
+    // The existing ascending order is stable for equal order numbers.
+    if (archiveSort === "newest") {
+      filtered.reverse();
+    } else if (archiveSort === "alphabetical") {
+      filtered.sort((a, b) =>
+        a.title.localeCompare(b.title, "en", { sensitivity: "base" })
+      );
+    }
+
     const visible = filtered.slice(0, visibleCount);
 
     $("#article-grid").innerHTML =
@@ -908,6 +1105,13 @@
   });
 
   $("#article-search").addEventListener("input", () => {
+    visibleCount = pageSize;
+    renderArchive();
+  });
+
+  $("#article-sort").value = archiveSort;
+  $("#article-sort").addEventListener("change", event => {
+    archiveSort = event.target.value;
     visibleCount = pageSize;
     renderArchive();
   });
