@@ -188,6 +188,34 @@ body {
   letter-spacing: .12em;
 }
 
+/* The quotation itself forms a subtle subtitle beneath Journal, without a rule. */
+.jr-masthead h2 {
+  margin-bottom: 8px !important;
+}
+.jr-masthead .jr-journal-word {
+  white-space: nowrap;
+}
+.jr-masthead .jr-masthead-subtitle {
+  display: block;
+  position: relative;
+  left: var(--jr-subtitle-shift, 0px);
+  width: fit-content;
+  max-width: 94%;
+  margin: 9px auto 0 !important;
+  padding: 0;
+  border: 0 !important;
+  color: #77736a;
+  font: 400 clamp(10px, 1.05vw, 12px)/1.4 'Manrope', sans-serif !important;
+  letter-spacing: .015em !important;
+  text-transform: none !important;
+  text-align: center;
+  text-wrap: balance;
+}
+.jr-masthead-subtitle cite {
+  font-style: normal;
+  white-space: nowrap;
+}
+
 .jr-double-rule {
   height: 5px;
   border-top: 2px solid var(--jr-ink);
@@ -1054,7 +1082,13 @@ body {
   }
 
   .jr-hero-subtitle {
-    max-width: 320px;
+    max-width: min(100%, 280px);
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   .jr-paper {
@@ -1077,15 +1111,46 @@ body {
     font-size: clamp(64px, 14vw, 95px);
   }
 
-  .jr-topicbar {
-    justify-content: center;
-    gap: 12px 20px;
-    font-size: 7px;
-  }
-
-  .jr-topicbar-label {
-    width: 100%;
+  /* Center the masthead quotation and balance the collection topics on phones.
+     The desktop quotation alignment and all other layouts remain unchanged. */
+  .jr-masthead .jr-masthead-subtitle {
+    position: static;
+    box-sizing: border-box;
+    left: auto !important;
+    width: min(100%, 390px);
+    max-width: 100%;
+    margin: 22px auto 0 !important;
+    padding: 0 10px;
+    font: 400 11px/1.65 'Manrope', sans-serif !important;
     text-align: center;
+    text-wrap: balance;
+  }
+  .jr-masthead-subtitle cite {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+  }
+  .jr-topicbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 12px 10px;
+    padding: 17px 0;
+    font-size: 8px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .jr-topicbar > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .jr-topicbar > .jr-topicbar-label {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: 1px;
   }
 
   .jr-frontpage {
