@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emoji Flag Quiz: How Many Country Flags Can You Recognize? | Panda Pages</title>
+<meta name="description" content="Test your geography knowledge with an interactive emoji flag quiz. Guess flags from around the world, choose your difficulty, and review your results.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pandapages.org/blog/emoji-flag-quiz/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Panda Pages">
+<meta property="og:title" content="Emoji Flag Quiz: How Many Country Flags Can You Recognize?">
+<meta property="og:description" content="Test your geography knowledge with an interactive emoji flag quiz. Guess flags from around the world, choose your difficulty, and review your results.">
+<meta property="og:image" content="https://pandapages.org/assets/images/emoji-flag-quiz-banner.webp">
+<meta property="og:url" content="https://pandapages.org/blog/emoji-flag-quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:section" content="Learning">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/article.css">
+<style>
+  /* Keep the opening word together on this page instead of using a drop cap. */
+  .ar-introduction > .ar-opening::first-letter {
+    float: none;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+  }
+
+  /* Compact sidebar presentation when it stacks below the article. */
+  @media (max-width: 700px) {
+    .ar-right-sidebar .ar-sidebar-ad {
+      width: min(100%, 300px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .ar-left-sidebar .ar-related-card strong {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (max-width: 450px) {
+    /* Keep the third related story the same width as the other cards. */
+    .ar-left-sidebar > .ar-side-section:first-child
+    .ar-related-card:last-of-type {
+      grid-column: auto;
+    }
+  }
+
+/* Page-local responsive quiz styles. Shared stylesheets are untouched. */
+.ar-article .fq{
+  --fq-paper:#f8f5ef;--fq-ink:#302f29;--fq-muted:#706b60;--fq-rule:#d9d3c7;
+  --fq-green:#315f48;--fq-red:#993c36;--fq-accent:#826b50;
+  margin:24px 0 35px;min-width:0;max-width:100%;background:var(--fq-paper);
+  border:1px solid var(--fq-rule);padding:clamp(14px,3vw,30px);color:var(--fq-ink);
+  font-family:Manrope,system-ui,sans-serif;container-type:inline-size;
+}
+.fq *{box-sizing:border-box;min-width:0}
+.fq [hidden]{display:none!important}
+.fq h3,.fq h4,.fq p{margin:0!important;color:inherit;letter-spacing:normal;text-transform:none;overflow-wrap:break-word}
+.fq h3{font:500 clamp(29px,5vw,43px)/1.08 "Cormorant Garamond",Georgia,serif}
+.fq h4{font:600 18px/1.3 Manrope,sans-serif}
+.fq p{font:400 14px/1.65 Manrope,system-ui,sans-serif}
+.fq .fq-label{font:700 11px/1.5 Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--fq-muted)}
+.fq .fq-muted{font-size:12px;color:var(--fq-muted)}
+.fq .fq-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:11px;border-bottom:1px solid var(--fq-rule)}
+.fq .fq-progress{height:5px;background:#e6e0d5;margin:0 0 24px;overflow:hidden;border-radius:6px}
+.fq .fq-progress span{display:block;height:100%;background:#867456;width:0%;transition:width .2s ease}
+.fq .fq-intro{display:grid;gap:15px}
+.fq .fq-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.fq label{display:grid;gap:6px}
+.fq select,.fq button{font:600 14px/1.4 Manrope,system-ui,sans-serif;color:var(--fq-ink);max-width:100%;min-height:48px;border:1px solid var(--fq-rule);border-radius:5px;background:#fffdfa;padding:12px;white-space:normal;text-align:left;overflow-wrap:break-word}
+.fq select{font-size:16px;width:100%;padding-right:8px}
+.fq button{cursor:pointer;transition:background .15s,border-color .15s;touch-action:manipulation}
+.fq button:focus-visible,.fq select:focus-visible,.fq h3:focus-visible{outline:3px solid #80643c;outline-offset:3px}
+.fq button:disabled{cursor:default;opacity:.64}
+.fq button.fq-primary{background:#302f29;color:#fffefa;border-color:#302f29;text-align:center;min-height:52px;letter-spacing:.025em}
+.fq button.fq-primary:disabled{background:#5c5950}
+.fq .fq-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fq .fq-actions button{flex:1 1 130px;text-align:center}
+.fq .fq-flag-stage{background:#eee9df;border:1px solid #e0dace;border-radius:6px;display:grid;place-items:center;margin:15px 0 17px;min-height:153px;padding:12px}
+.fq .fq-flag{display:block;width:min(100%,218px);aspect-ratio:136/128;background-image:url('../../assets/images/emoji-flag-quiz-flags.webp');background-size:1600% 1700%;background-repeat:no-repeat}
+.fq .fq-question{display:grid;gap:0}
+.fq .fq-question h3{text-align:center;scroll-margin-top:100px}
+.fq .fq-answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fq .fq-answer{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 13px;font-size:14px;line-height:1.35;width:100%;text-align:left}
+.fq .fq-answer .fq-letter{flex:0 0 25px;height:25px;display:grid;place-items:center;background:#eeeae1;border-radius:3px;color:#605b50;font-size:12px;font-weight:700}
+.fq .fq-answer .fq-answer-name{flex:1;overflow-wrap:anywhere}
+.fq .fq-answer[aria-disabled=true]{cursor:default}
+.fq .fq-answer.fq-correct{background:#e8f1e8;border-color:#499268;color:#234f37}
+.fq .fq-answer.fq-wrong{background:#faeae7;border-color:#b96a62;color:#852f2a}
+.fq .fq-answer.fq-correct .fq-letter,.fq .fq-answer.fq-wrong .fq-letter{background:transparent;color:inherit}
+.fq .fq-feedback{min-height:0;display:grid;gap:4px;margin:14px 0!important;padding:12px 14px;border-left:3px solid var(--fq-accent);background:#f0ece3}
+.fq .fq-feedback[data-state=correct]{border-color:var(--fq-green)}
+.fq .fq-feedback[data-state=wrong]{border-color:var(--fq-red)}
+.fq .fq-next-row{display:grid;margin-top:16px}
+.fq .fq-result{display:grid;gap:16px}
+.fq .fq-result h3{scroll-margin-top:100px}
+.fq .fq-score-display{padding:18px 12px;text-align:center;background:#eee9df;border:1px solid var(--fq-rule);border-radius:5px}
+.fq .fq-score-display strong{display:block;font:600 clamp(45px,9vw,70px)/1.1 "Cormorant Garamond",Georgia,serif}
+.fq .fq-score-display p{font-size:13px}
+.fq .fq-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;text-align:center}
+.fq .fq-stat{background:#fffdfa;border:1px solid var(--fq-rule);padding:10px 6px}
+.fq .fq-stat b{display:block;font-size:21px}
+.fq .fq-review{border-top:1px solid var(--fq-rule);padding-top:13px}
+.fq .fq-review summary{cursor:pointer;font-size:14px;font-weight:700;padding:7px 0;min-height:44px}
+.fq .fq-review-list{display:grid;gap:6px;margin:8px 0;max-height:440px;overflow:auto}
+.fq .fq-review-item{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:8px;background:#fffdfa;border:1px solid var(--fq-rule)}
+.fq .fq-review-item .fq-flag{width:64px}
+.fq .fq-review-item p{font-size:12px}
+.fq .fq-review-item strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.fq .fq-review-item p{overflow-wrap:anywhere}
+.fq .fq-error{color:var(--fq-red);font-size:13px}
+@media(hover:hover){.fq button:not(:disabled):not([aria-disabled=true]):hover{border-color:#9d886c;background:#eae4d9}.fq button.fq-primary:not(:disabled):hover{background:#49443a;color:#fff}}
+@container (max-width:475px){
+ .fq .fq-settings,.fq .fq-answers{grid-template-columns:1fr}
+ .fq .fq-answer{min-height:52px;padding:11px 12px;font-size:15px}
+ .fq .fq-flag-stage{margin:12px 0 14px;padding:7px;min-height:130px}
+ .fq .fq-flag{width:min(100%,195px)}
+ .fq .fq-review-item .fq-flag{width:64px}
+ .fq .fq-actions{display:grid;grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .ar-article .fq{padding:13px}
+ .fq .fq-settings,.fq .fq-answers{grid-template-columns:1fr}
+ .fq .fq-answer{min-height:52px;font-size:15px}
+ .fq .fq-actions{display:grid;grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.fq *{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Emoji Flag Quiz: How Many Country Flags Can You Recognize?",
+  "description": "Test your geography knowledge with an interactive emoji flag quiz. Guess flags from around the world, choose your difficulty, and review your results.",
+  "mainEntityOfPage": "https://pandapages.org/blog/emoji-flag-quiz/",
+  "image": [
+    "https://pandapages.org/assets/images/emoji-flag-quiz-banner.webp"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Panda Pages"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Panda Pages",
+    "url": "https://pandapages.org/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<!-- SHARED SITE HEADER -->
+<header class="site-header">
+  <a href="../../" class="brand" aria-label="Panda Pages Home">
+    <img src="../../assets/images/logo.webp" alt="Panda Pages">
+  </a>
+
+  <button class="menu-toggle" type="button"
+    aria-label="Open navigation menu"
+    aria-controls="main-nav" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+    <a href="../../">HOME</a>
+    <a href="../../reading-challenges/">READING CHALLENGES</a>
+    <a href="../../free-stuff/">FREE STUFF</a>
+    <a href="../../games/">GAMES</a>
+    <a href="../" class="active" aria-current="page">BLOG</a>
+    <a href="../../about/">ABOUT</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- JOURNAL HERO -->
+  <section class="ar-hero" aria-label="Panda Pages Journal">
+    <div class="ar-hero-content">
+      <p class="ar-hero-kicker">THE JOURNAL</p>
+      <h2>Panda Pages</h2>
+      <p class="ar-hero-subtitle">
+        Exploring books, history, ideas, and the
+        endless pursuit of knowledge.
+      </p>
+    </div>
+
+    <div class="ar-hero-bottom">
+      <span>READ</span>
+      <span class="ar-hero-line"></span>
+      <span>EXPLORE</span>
+      <span class="ar-hero-line"></span>
+      <span>DISCOVER</span>
+    </div>
+  </section>
+
+  <!-- ARTICLE HEADER -->
+  <section class="ar-header">
+    <div class="ar-wide">
+      <nav class="ar-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">HOME</a>
+        <span>/</span>
+        <a href="../">THE JOURNAL</a>
+        <span>/</span>
+        <span>LEARNING</span>
+      </nav>
+
+      <div class="ar-heading">
+        <p class="ar-kicker">GEOGRAPHY · INTERACTIVE QUIZ</p>
+
+        <h1>
+          Emoji Flag Quiz
+          <em>How Many Country Flags Can You Recognize?</em>
+        </h1>
+
+        <p class="ar-deck">
+          Test your geography knowledge with a quiz on national flags, territories and regions from around the world.
+        </p>
+
+        <div class="ar-byline">
+          <span>BY PANDA PAGES</span>
+          <span class="ar-byline-mark">✳</span>
+          <span>THE JOURNAL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD IMAGE -->
+  <figure class="ar-lead-image ar-wide">
+    <img
+      src="../../assets/images/emoji-flag-quiz-banner.webp"
+      alt="Editorial illustration for the emoji flag quiz"
+      width="2000"
+      height="500"
+      fetchpriority="high"
+    >
+  </figure>
+
+  <!-- THREE-COLUMN ARTICLE LAYOUT -->
+  <div class="ar-page-grid">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="ar-left-sidebar"
+      aria-label="Explore more from Panda Pages">
+
+      <section class="ar-side-section">
+        <div class="ar-side-heading">
+          <span>FROM THE JOURNAL</span>
+          <span>✳</span>
+        </div>
+
+        <a class="ar-related-card" href="../philosophy-overview/">
+          <img src="../../assets/images/philosophy-overview.webp" alt="Illustration for A Bird’s-Eye View of Philosophy"
+            width="1600" height="1000" loading="lazy">
+          <span class="ar-related-category">PHILOSOPHY</span>
+          <strong>A Bird’s-Eye View of Philosophy</strong>
+          <span class="ar-related-action">READ STORY ↗</span>
+        </a>
+
+        <a class="ar-related-card" href="../the-righteous-mind/">
+          <img src="../../assets/images/the-righteous-mind.webp" alt="Illustration for The Righteous Mind"
+            width="1600" height="1000" loading="lazy">
+          <span class="ar-related-category">10-MINUTE SUMMARY</span>
+          <strong>The Righteous Mind</strong>
+          <span class="ar-related-action">READ STORY ↗</span>
+        </a>
+
+        <a class="ar-related-card" href="../philosopher-quiz/">
+          <img src="../../assets/images/philosopher-quiz.webp" alt="Which Philosopher Are You? quiz" width="1600" height="1000" loading="lazy">
+          <span class="ar-related-category">INTERACTIVE QUIZ</span>
+          <strong>Which Philosopher Are You?</strong>
+          <span class="ar-related-action">READ STORY ↗</span>
+        </a>
+
+        <a class="ar-side-all" href="../">
+          VIEW ALL ARTICLES <span>↗</span>
+        </a>
+      </section>
+
+      <section class="ar-side-promo">
+        <p class="ar-promo-eyebrow">PANDA PAGES</p>
+        <span class="ar-promo-ornament">✳</span>
+
+        <h2>Make room for <em>new perspectives.</em></h2>
+
+        <p>
+          Explore books and ideas that challenge
+          the way you see the world.
+        </p>
+
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+          EXPLORE BOOKS <span>↗</span>
+        </a>
+      </section>
+
+      <section class="ar-side-section ar-side-links">
+        <div class="ar-side-heading">
+          <span>EXPLORE PANDA PAGES</span>
+          <span>↗</span>
+        </div>
+
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+          Book Finder <span>↗</span>
+        </a>
+
+        <a href="../../free-stuff/">
+          Free Resources <span>↗</span>
+        </a>
+
+        <a href="../../games/">
+          Games & Quizzes <span>↗</span>
+        </a>
+
+        <a href="../../about/">
+          About Panda Pages <span>↗</span>
+        </a>
+      </section>
+    </aside>
+
+    <!-- MAIN ARTICLE -->
+    <article class="ar-article" id="article">
+
+      <div class="ar-prose ar-introduction">
+        <p class="ar-opening">Find out how well you know the flags of the world.</p>
+        <p>Recognize the emoji flag, choose the place it represents and see how many you can get right. Choose a quick round or put your geography knowledge to the test with flags from across the world.</p>
+      </div>
+      <section class="ar-chapter" id="quiz">
+        <p class="ar-chapter-kicker">THE FLAG CHALLENGE</p>
+        <h2>Guess the Emoji Flag</h2>
+        <div class="fq" id="flag-quiz" aria-label="Emoji flag recognition quiz">
+          <div class="fq-top"><p class="fq-label" id="fq-progress-text">WORLD FLAG QUIZ</p><p class="fq-label" id="fq-score-text" hidden></p></div>
+          <div class="fq-progress" id="fq-progress" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fq-fill"></span></div>
+          <div class="fq-intro" id="fq-start">
+            <h3>Choose your challenge.</h3>
+            <div class="fq-settings">
+              <label><span class="fq-label">Difficulty</span><select id="fq-level">
+                <option value="1">Beginner</option>
+                <option value="2">Intermediate</option>
+                <option value="3">Expert / worldwide</option>
+                <option value="4">Ultimate / all flags</option>
+              </select></label>
+              <label><span class="fq-label">Round length</span><select id="fq-length">
+                <option value="10">10 flags</option><option value="25" selected>25 flags</option><option value="50">50 flags</option><option value="all">All in this level</option>
+              </select></label>
+            </div>
+            <p class="fq-muted" id="fq-mode-description"></p>
+            <button type="button" class="fq-primary" id="fq-begin" disabled>LOADING FLAGS…</button>
+            <p class="fq-error" id="fq-load-error" role="alert" hidden>Flag artwork could not load. Check that emoji-flag-quiz-flags.webp is in assets/images/, then reload this page.</p>
+            <p class="fq-muted">No timer. No account needed. Every round is shuffled.</p>
+          </div>
+          <div class="fq-question" id="fq-question" hidden>
+            <h3 id="fq-question-title" tabindex="-1">Which place is this?</h3>
+            <div class="fq-flag-stage"><div class="fq-flag" id="fq-flag" role="img" aria-label="Flag to identify"></div></div>
+            <div class="fq-answers" id="fq-answers" role="group" aria-label="Choose the place" ></div>
+            <div class="fq-feedback" id="fq-feedback" role="status" aria-live="polite" hidden><p><strong id="fq-verdict"></strong></p><p id="fq-explanation"></p></div>
+            <div class="fq-next-row"><button type="button" class="fq-primary" id="fq-next" hidden>NEXT FLAG</button></div>
+            <button type="button" id="fq-quit" style="margin-top:12px;text-align:center;background:transparent;border:0;min-height:44px;color:#706b60">End round</button>
+          </div>
+          <div class="fq-result" id="fq-result" hidden>
+            <h3 id="fq-result-title" tabindex="-1">Your results</h3>
+            <div class="fq-score-display"><strong id="fq-final-score"></strong><p id="fq-final-text"></p></div>
+            <div class="fq-stats"><div class="fq-stat"><b id="fq-correct"></b><span class="fq-label">Correct</span></div><div class="fq-stat"><b id="fq-incorrect"></b><span class="fq-label">Incorrect</span></div></div>
+            <p id="fq-result-description"></p>
+            <details class="fq-review" id="fq-review"><summary id="fq-review-title">Review missed flags</summary><div class="fq-review-list" id="fq-review-list"></div></details>
+            <div class="fq-actions"><button class="fq-primary" id="fq-replay" type="button">PLAY AGAIN</button><button id="fq-retry" type="button">RETRY MISSED FLAGS</button></div>
+            <button id="fq-settings" type="button" style="text-align:center">CHANGE DIFFICULTY OR LENGTH</button>
+          </div>
+          <noscript><p>Enable JavaScript to play the quiz. The article below remains available.</p></noscript>
+        </div>
+      </section>
+
+      <figure class="ar-inline-image">
+        <img src="../../assets/images/emoji-flag-quiz-world.webp" alt="Illustration accompanying the world flag quiz" width="1500" height="1000" loading="lazy" decoding="async">
+      </figure>
+
+      <section class="ar-chapter" id="flags">
+        <p class="ar-chapter-kicker">A WORLD OF SYMBOLS</p>
+        <h2>What Flags Tell Us</h2>
+        <p>Flags do more than identify places. They carry the history, beliefs and aspirations of the people who use them. The same colors can have very different meanings depending on the flag and the culture it represents.</p>
+        <p>Some flags share a visual language. The Nordic cross links the designs of Denmark, Sweden, Norway, Finland and Iceland. In other parts of the world, common combinations of colors reflect shared histories and political movements. Recognizing those connections can make it easier to remember unfamiliar flags.</p>
+        <p>Emoji flags simplify those designs to fit a tiny space. Learning to recognize them involves looking closely at the order of colors, the placement of shapes and the details of the emblem.</p>
+      </section>
+
+      <aside class="ar-inline-ad" aria-label="Explore the Panda Pages Reading Challenges">
+        <a href="../../reading-challenges/"><img src="../../assets/images/readingchallengesbanner.webp" alt="Explore the Panda Pages Reading Challenges" width="1200" height="300" loading="lazy"></a>
+      </aside>
+
+      <section class="ar-chapter" id="how-it-works">
+        <p class="ar-chapter-kicker">HOW TO PLAY</p>
+        <h2>How the Flag Quiz Works</h2>
+        <p>Beginner mode focuses on familiar national flags. Intermediate mode expands to the national flags of the 195 commonly counted sovereign states, grouped where necessary. Expert mode adds geographic territories, regions and organizations, while Ultimate mode challenges you with the entire collection.</p>
+        <p>Each round draws questions without repetition. Both the order of the flags and the positions of the four answers are shuffled independently, so memorizing the pattern of answers will not help. Some distractors are selected because their flags have similar colors or shapes.</p>
+        <p>There are 262 geographic flag emoji entries in the collection, including the three standardized subdivision flags of England, Scotland and Wales. A few share identical or virtually indistinguishable emoji designs. These are combined into a single answer group, giving 252 distinct quiz questions in a full round. Where a group has multiple flag entries, the quiz can display any of them.</p>
+        <p>At the end of your round, review your mistakes and retry only the flags you missed. Recalling a name before seeing the answer is a useful way to practice, rather than simply reading a list.</p>
+      </section>
+
+      <section class="ar-chapter" id="learn">
+        <p class="ar-chapter-kicker">BUILD YOUR KNOWLEDGE</p>
+        <h2>How to Remember Flags</h2>
+        <p>Start by noticing the overall pattern. Is the design a tricolor, a cross, a single emblem or a field of stars? Then look for the feature that distinguishes it from a similar flag. A stripe may run in the opposite direction, a symbol may appear in a different corner, or a familiar color may be replaced by another.</p>
+        <p>Connecting a flag to its location on a map can help you build a richer understanding of the place behind it. Explore nearby nations, read about the origins of their flags and return to the quiz after a few days.</p>
+        <p>Flag emoji represent geographic entries rather than a political classification. Renderings can vary by platform and change over time. This quiz uses consistent Google Noto Emoji artwork so the same illustrations appear on phones and computers.</p>
+      </section>
+
+      <aside class="ar-inline-ad" aria-label="Advertisement">
+        <span class="ar-ad-label">ADVERTISEMENT</span>
+        <a href="https://liveultimate.com/discount/9h?afmc=9h&amp;redirect=%2F%3Fafmc%3D9h" target="_blank" rel="sponsored noopener noreferrer">
+          <img src="../../assets/images/liveultimatebanner.webp" alt="Live Ultimate advertisement" width="1200" height="300" loading="lazy">
+        </a>
+      </aside>
+
+      <section class="ar-conclusion" id="faq">
+        <p class="ar-chapter-kicker">COMMON QUESTIONS</p>
+        <h2>About Flag Emojis</h2>
+        <p><strong>Are all world flags available as emojis?</strong> National flags and many territory flags are available, but most local, provincial and historical flags are not standardized emoji. The European Union and United Nations also have geographic flag emoji sequences.</p>
+        <p><strong>Why do some answers include more than one place?</strong> Some geographic emoji share the same artwork, and some flag designs are nearly indistinguishable at emoji size. Combining those names makes the game fair without relying on tiny differences.</p>
+        <p><strong>Can I play on my phone?</strong> Yes. The quiz uses a single-column answer layout on narrow screens and a local image sheet rather than relying on the device's emoji font.</p>
+        <p style="font-size:12px;color:#706b60">Flag data: Unicode Emoji geographic flag sequences (including Sark), with artwork from Google Noto Emoji. The geographic artwork is arranged in a local image sheet; flag names do not imply a position on sovereignty or status.</p>
+      </section>
+
+      <div class="ar-article-end">
+        <span></span>
+        <span>✳</span>
+        <span></span>
+      </div>
+
+      <div class="ar-author">
+        <p>FROM THE PANDA PAGES JOURNAL</p>
+        <h2>For the endlessly curious.</h2>
+        <span>
+          Panda Pages celebrates books,
+          meaningful ideas, and the
+          lifelong pursuit of knowledge.
+        </span>
+      </div>
+
+    </article>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="ar-right-sidebar"
+      aria-label="Featured resources and advertisements">
+
+      <div class="ar-right-sticky">
+
+        <section class="ar-side-section" aria-label="Panda Pages">
+          <div class="ar-sidebar-ad">
+            <a href="../../" aria-label="Panda Pages Home">
+              <img src="../../assets/images/logosquare.webp" alt="Panda Pages logo"
+                width="600" height="600" loading="lazy" style="background: transparent;">
+            </a>
+          </div>
+        </section>
+
+        <section class="ar-book-promo">
+          <p class="ar-promo-eyebrow">THE BOOK COLLECTION</p>
+
+          <h2>
+            Looking for your
+            <em>next great read?</em>
+          </h2>
+
+          <p>
+            Explore books across genres
+            and discover something
+            worth opening.
+          </p>
+
+          <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+            EXPLORE BOOKS <span>↗</span>
+          </a>
+        </section>
+
+        <section class="ar-side-section" aria-label="Panda Pages publication">
+          <span class="ar-ad-label">FROM PANDA PAGES</span>
+          <div class="ar-sidebar-ad">
+            <a href="https://www.amazon.com/dp/B0HTH5TY5L" target="_blank" rel="noopener noreferrer">
+              <img src="../../assets/images/randomcoloringbook-side-ad.webp" alt="Random Coloring Book" loading="lazy">
+            </a>
+          </div>
+        </section>
+
+        <section class="ar-side-section ar-side-contents">
+          <div class="ar-side-heading">
+            <span>IN THIS ARTICLE</span>
+            <span>↗</span>
+          </div>
+
+          <nav aria-label="Article contents">
+            <a href="#quiz">Guess the Emoji Flag</a>
+            <a href="#flags">What Flags Tell Us</a>
+            <a href="#how-it-works">How the Flag Quiz Works</a>
+            <a href="#learn">How to Remember Flags</a>
+            <a href="#faq">About Flag Emojis</a>
+          </nav>
+        </section>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- BOTTOM PROMOTION -->
+  <section class="ar-bottom-promo">
+    <div class="ar-wide ar-bottom-grid">
+
+      <div>
+        <p class="ar-kicker">BEYOND THE ARTICLE</p>
+
+        <h2>
+          Keep your curiosity
+          <em>alive.</em>
+        </h2>
+
+        <p>
+          Discover more thoughtful articles
+          and find books that inspire
+          your next adventure.
+        </p>
+      </div>
+
+      <div class="ar-bottom-links">
+        <a href="../">
+          EXPLORE THE JOURNAL <span>↗</span>
+        </a>
+
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+          FIND YOUR NEXT BOOK <span>↗</span>
+        </a>
+
+        <a href="../../reading-challenges/">
+          READING CHALLENGES <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- SHARED FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <a href="../../" class="footer-brand"
+      aria-label="Book Collection Home">
+      <img src="../../assets/images/logo.webp" alt="Book Collection">
+    </a>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../../">HOME</a>
+      <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      © <span id="current-year"></span>
+      BOOK COLLECTION. ALL RIGHTS RESERVED.
+    </p>
+
+    <p class="affiliate-disclosure">
+      As an Amazon Associate I earn from qualifying purchases.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // MOBILE NAVIGATION
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // COPYRIGHT YEAR
+  document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+</script>
+
+<script>
+(() => {
+'use strict';
+const FLAGS = [{"id":"AC","names":["Ascension Island"],"tiles":[0],"codes":["AC"],"level":3,"near":["PN","MS","GS","KY","VG","TA","NZ","FK","SH","TC","AI","CK","AU","TF","EU","XK","TV","GU","NR","SA","CX","TM","CW","MO","BD","SB","MP","UN","MQ","SO","IS","GM","MR","AW","MH"]},{"id":"AD","names":["Andorra"],"tiles":[1],"codes":["AD"],"level":2,"near":["RO","MD","SN","ML","BB","FR","MX","BJ","CG","IT","TL","PT","WS","MA","VC","CM","GD","IM","BA","BY","VN","IE","LK","KG","TK","BE","WF","BZ","ME","HK","CN","BM","AO"]},{"id":"AE","names":["United Arab Emirates"],"tiles":[2],"codes":["AE"],"level":1,"near":["PS","EH","JO","KW","SY","YE","LV","EG","SD","IQ","NL","HU","IR","GQ","UZ","PY","SV","GY","SL","ET","IN","MQ","AT","ST","TJ","HR","MN","TM","BO","GH","BS","LS","NI","HK","ER","KH"]},{"id":"AF","names":["Afghanistan"],"tiles":[3],"codes":["AF"],"level":2,"near":["BD","BB","MW","GP","GN","MR","AO","SA","RO","MA","VU","TL","LA","DM","ME","BZ","CM","MO","LY","KE","TK","GD","PT","IM","GU","LK","WS","BS","VN","CC","SS","CN","LI","ZM","AD"]},{"id":"AG","names":["Antigua and Barbuda"],"tiles":[4],"codes":["AG"],"level":2,"near":["MA","IM","MV","HK","ME","LI","WS","MN","TN","HT","KG","VN","ET","AL","MW","CN","TT","KH","GD","DE","AM","LA","UG","TR","LV","KN","SZ","MR","KE","TL","MZ","BY","RO","ES","BM"]},{"id":"AI","names":["Anguilla"],"tiles":[5],"codes":["AI"],"level":3,"near":["TC","SH","FK","AC","KY","MS","GS","PN","VG","TA","NZ","CK","AU","TF","EU","TV","XK","GU","NR","SA","CX","TM","MP","MH","MO","SB","UN","BD","IS","CW","SO","GM","FJ","AW","BZ"]},{"id":"AL","names":["Albania"],"tiles":[6],"codes":["AL"],"level":2,"near":["MA","CN","IM","ME","KG","VN","TR","HK","WS","TL","TN","TT","MV","MK","WF","BM","MN","TW","TO","BY","ES","LK","AO","LI","LT","AM","VE","NO","PT","LV","DE","MW","GH"]},{"id":"AM","names":["Armenia"],"tiles":[7],"codes":["AM"],"level":2,"near":["GM","LT","VE","MA","MV","LA","GD","AL","IM","ME","NO","CN","RS","TL","BY","LY","VN","HK","MR","WS","KG","LK","BM","TR","MZ","MN","VU","TH","AG","AO","TT","LI","TN","BF"]},{"id":"AO","names":["Angola"],"tiles":[8],"codes":["AO"],"level":2,"near":["BF","MA","VU","ME","BY","IM","CN","VN","GH","LY","KG","GW","TL","AL","GM","BO","MV","HK","MW","TR","LK","MR","LT","PG","SX","CO","TN","MN","PN","AF","BM","TO","KE","TT","ES"]},{"id":"AQ","names":["Antarctica"],"tiles":[9],"codes":["AQ"],"level":3,"near":["GT","FM","SO","AR","UN","PW","MP","AW","HN","FJ","LC","BZ","NI","TV","SV","NG","XK","KZ","gbsct","SL","GR","UZ","BW","IL","IE","SM","DG","LU","IT","NF","DJ","IS","MO","TM","US"]},{"id":"AR","names":["Argentina"],"tiles":[10],"codes":["AR"],"level":1,"near":["FM","HN","NI","SV","LC","AQ","SL","IL","SM","GT","UZ","SO","FJ","PW","CY","GR","LU","YT","TV","AW","BL","LS","HU","KR","NL","VI","DJ","PY","JE","BW","UN","KZ","GA","JP","IR","UY"]},{"id":"AS","names":["American Samoa"],"tiles":[11],"codes":["AS"],"level":3,"near":["KW","XK","SV","LV","NL","PS","KH","EH","BZ","CV","SD","MO","BS","NI","HU","AQ","SO","JO","HN","MP","TV","UN","CX","SL","PY","SY","UZ","GU","GQ","LS","SA","NR","BD","AW","YE","MH"]},{"id":"AT","names":["Austria"],"tiles":[12],"codes":["AT"],"level":1,"near":["HU","LV","PF","LB","NL","IR","YE","EG","IQ","PY","HR","TJ","GQ","IN","DK","ES","HK","WF","NO","BT","LU","BM","IM","KG","VN","SD","MM","MA","GI","TN","NE","DO","TR"]},{"id":"AU","names":["Australia","Heard and McDonald Islands"],"tiles":[13,101],"codes":["AU","HM"],"level":1,"near":["NZ","MS","GS","CK","AC","PN","KY","SH","VG","TA","TC","FK","AI","EU","TF","GU","XK","NR","TV","CX","CW","SA","BD","SB","TM","MO","MP","GM","MQ","AO","UN","SO","MN","IS","MH"]},{"id":"AW","names":["Aruba"],"tiles":[14],"codes":["AW"],"level":3,"near":["FM","SO","UN","TV","MP","XK","LC","KZ","FJ","GT","TM","BW","PW","AQ","AR","GR","EU","MO","DG","CW","DJ","CV","gbsct","TA","RW","SB","FK","HN","BZ","PM","TF","CK","NI","KY","UZ"]},{"id":"AX","names":["Åland Islands"],"tiles":[15],"codes":["AX"],"level":3,"near":["SE","IS","NC","DM","AZ","BD","XK","BS","GA","MW","BY","KH","GY","ST","TM","ER","MO","GH","SA","BR","CX","PW","TV","BB","SS","MP","AC","NR","TC","PN","KE","BO","BZ","KP","SH","VG"]},{"id":"AZ","names":["Azerbaijan"],"tiles":[16],"codes":["AZ"],"level":2,"near":["NC","AX","BS","RW","SR","XK","ST","TM","UZ","SE","KH","DM","BD","IS","MO","GA","GY","SB","BY","OM","SA","MW","BR","HT","TV","NR","KP","AW","CV","MQ","SO","LI","PW","CR","BW","MP"]},{"id":"BA","names":["Bosnia and Herzegovina"],"tiles":[17],"codes":["BA"],"level":2,"near":["XK","CX","BB","BZ","MP","SA","EU","GU","MO","VC","PN","TK","TA","GS","VG","BD","MD","KY","AC","FK","AD","TC","MS","RO","SH","MR","NZ","TF","TM","CK","AI","NR","TV","BS","UN"]},{"id":"BB","names":["Barbados"],"tiles":[18],"codes":["BB"],"level":2,"near":["RO","MD","AD","XK","BD","BZ","AF","GN","GP","VC","MO","BA","SA","MR","SN","MP","ML","TK","GU","EU","NF","NG","DM","CX","TM","NZ","AC","NR","AX","PN","GD","CW","CK","GS","MS"]},{"id":"BD","names":["Bangladesh"],"tiles":[19],"codes":["BD"],"level":1,"near":["SA","MO","XK","DM","GU","CX","AF","EU","NR","BR","BB","MW","TM","GP","SB","NZ","CW","MR","CC","NA","PN","AC","MS","GS","AX","SS","MP","BS","BZ","NC","VG","CK","KY","SH","KE","TA"]},{"id":"BE","names":["Belgium"],"tiles":[20],"codes":["BE"],"level":1,"near":["RO","SN","ML","AD","MD","BJ","PG","BY","CH","DK","VN","MX","MA","ME","FR","KG","CM","IE","IT","IM","HK","PT","LK","CG","CN","ES","WS","NU","BB","TL","US"]},{"id":"BF","names":["Burkina Faso"],"tiles":[21],"codes":["BF"],"level":2,"near":["AO","BY","VU","GH","BO","GW","GM","SX","LY","KI","MA","MW","TM","MU","LK","TV","PN","ZA","IM","SA","TC","GS","ME","MG","VN","MV","MR","CO","VG","SH","KY","NZ","AC","MN","CK","CN"]},{"id":"BG","names":["Bulgaria"],"tiles":[22],"codes":["BG"],"level":2,"near":["RU","SI","SK","LT","CZ","VE","PL","CL","MM","GI","CO","TH","GL","AW","TV","TM","RE","gbwls","EC","FM","GD","BM","OM","BW","MV","FI","DJ","SM","BQ","NO","BT","BN","MR","MA"]},{"id":"BH","names":["Bahrain"],"tiles":[23],"codes":["BH"],"level":2,"near":["MT","QA","MG","BY","WF","MA","TO","CN","SX","TR","IM","KG","VN","BM","AL","PH","LK","BT","IC","LV","WS","ES","HK","TL","ZW","ME","NO","KP","PK","AT","TT","ML","MD"]},{"id":"BI","names":["Burundi"],"tiles":[24],"codes":["BI"],"level":2,"near":["MM","gbsct","TV","GD","FM","TM","BZ","LA","US","BT","AQ","GT","CG","LT","VC","FJ","LK","AW","TH","SO","IE","BY","GB","LV","RS","NG","NU","XK","MR","PW","LR","CM","HK","BW","MO"]},{"id":"BJ","names":["Benin"],"tiles":[25],"codes":["BJ"],"level":2,"near":["CM","ML","CG","SN","RO","PT","MD","AD","TL","KM","WS","LK","LT","ZM","KN","CO","MA","CZ","MX","IE","EC","IT","GD","CL","MM","VN","CN","VE","BY","BM","MR","ES","BE","WF"]},{"id":"BL","names":["St. Barthélemy"],"tiles":[26],"codes":["BL"],"level":3,"near":["YT","CY","JP","VI","KR","SM","gbeng","JE","AR","FM","GG","FO","NP","VA","LC","SG","GE","FJ","CQ","IL","ID","UY","FI","IC","GT","TV","QA","GI","BW","US","PW","AW","GR","RS","LB"]},{"id":"BM","names":["Bermuda"],"tiles":[27],"codes":["BM"],"level":3,"near":["MA","IM","WF","CN","KG","WS","VN","AL","TO","HK","ME","TR","BY","TL","LK","ES","TW","LV","MV","TT","TN","NO","LI","AO","MN","LT","MK","NU","GD","HT","VE","KP","TV"]},{"id":"BN","names":["Brunei"],"tiles":[28],"codes":["BN"],"level":2,"near":["NU","BT","LT","CO","EC","MM","LK","KM","GW","BY","WF","VE","BM","MA","IN","CL","BJ","GD","PL","BG","CN","ML","CG","CZ","TM","VN","CM","US","ES","HK","TV","LV","GN","RU"]},{"id":"BO","names":["Bolivia"],"tiles":[29],"codes":["BO"],"level":2,"near":["GH","BF","BY","ES","AO","HU","ST","EG","IQ","MU","GW","NL","YE","VU","VN","IN","PY","MA","LV","LK","SD","HR","CN","NC","MW","TJ","HK","ME","IM","MK","KG","GM","ML","AX","LU"]},{"id":"BQ","names":["Caribbean Netherlands"],"tiles":[30],"codes":["BQ"],"level":3,"near":["DJ","TV","FM","SO","SX","TM","AW","FJ","XK","CK","NZ","BW","BY","MS","GS","PW","GT","MG","SM","AC","PN","MP","KY","UN","SH","FK","TA","VG","KM","KZ","SK","TC","RU","DG","OM"]},{"id":"BR","names":["Brazil"],"tiles":[31],"codes":["BR"],"level":1,"near":["SA","TM","BD","MO","DM","CC","ZM","SE","NR","ST","NC","MQ","EU","SB","MW","CX","MP","ET","BS","AZ","TZ","TC","VC","GY","AX","VG","PN","MR","KN","KY","AC","XK","TV","BZ","SH","GS"]},{"id":"BS","names":["Bahamas"],"tiles":[32],"codes":["BS"],"level":2,"near":["MO","SA","CX","NC","XK","BD","AZ","GY","DM","AX","ST","SE","NR","GU","TM","KH","MW","SS","EU","TK","GA","ZM","BR","IS","MH","GP","SB","JO","PN","TC","AC","CC","MP","KE","MQ","EH"]},{"id":"BT","names":["Bhutan"],"tiles":[33],"codes":["BT"],"level":2,"near":["HK","MM","NU","ES","VN","CN","WF","KG","MA","EC","IM","LK","AT","CO","CG","MK","ML","TR","LV","BM","TN","BY","PE","TL","ME","PL","LT","GL","GD","SN","BH","AL","MT","KM","NO"]},{"id":"NO","names":["Norway","Bouvet Island","Svalbard and Jan Mayen"],"tiles":[173,34,207],"codes":["NO","BV","SJ"],"level":1,"near":["MA","IM","BM","HK","KG","VN","CN","AL","TR","MV","AT","GM","WF","LV","AM","LT","WS","ME","MN","BY","US","VE","ES","TN","TL","GD","LK","MM","LA","TT","BT","CO"]},{"id":"BW","names":["Botswana"],"tiles":[35],"codes":["BW"],"level":2,"near":["FM","TV","SO","AW","FJ","GT","PW","GR","XK","LC","KZ","UN","TM","MP","FI","AR","GB","AQ","SM","gbeng","FO","gbsct","IS","CU","DG","EU","TA","AZ","PM","CK","CX","DJ","ZA","FK","BY"]},{"id":"BY","names":["Belarus"],"tiles":[36],"codes":["BY"],"level":2,"near":["MA","BF","GH","IM","AO","MW","CN","BO","VN","SX","ME","LK","VU","KG","MU","GM","AL","SR","MN","KI","HK","BM","TV","GW","LV","TR","SZ","TT","KP","WF","TL","ES","NC","MG","ER"]},{"id":"BZ","names":["Belize"],"tiles":[37],"codes":["BZ"],"level":2,"near":["XK","MP","MO","BB","AQ","GU","UN","SO","SA","BD","EU","NF","NG","TV","TM","GT","BA","CX","AW","FM","NR","IS","TK","PW","CV","MR","AC","VC","FK","KZ","PN","TA","SB","MS","TF","KY"]},{"id":"CA","names":["Canada"],"tiles":[38],"codes":["CA"],"level":1,"near":["PE","KG","CN","MA","TR","VN","IM","BT","WF","BM","BY","AL","HK","ME","KP","NU","TL","NO","LK","ES","TN","OM","MK","MX","GE","TO","US","TT","MN","SR","WS","GD"]},{"id":"CC","names":["Cocos (Keeling) Islands"],"tiles":[39],"codes":["CC"],"level":3,"near":["ZM","SA","TM","MQ","MO","BR","MR","BD","DM","ST","GP","CX","JM","VU","MW","TZ","AO","GU","PN","SB","LY","NZ","BS","KE","BF","GS","VG","NR","MS","NC","GY","AC","CW","KN","SS","KY"]},{"id":"CD","names":["Democratic Republic of the Congo"],"tiles":[40],"codes":["CD"],"level":2,"near":["SO","NA","FM","XK","AW","UN","KZ","MH","TV","PW","PM","BW","MP","TM","FJ","GA","AR","SM","LC","SB","EU","CX","MO","GT","AQ","SV","gbsct","CV","NI","HN","GU","GR","TZ","NR","IS","CK"]},{"id":"CF","names":["Central African Republic"],"tiles":[41],"codes":["CF"],"level":2,"near":["BM","LV","IR","TM","TV","BY","GF","UA","LK","PF","NU","WF","ET","MA","PH","AW","CM","MZ","GD","GQ","SA","ES","LB","LS","RE","US","CL","BD","FM","DJ","UZ","AZ","HU","AT"]},{"id":"CG","names":["Republic of the Congo"],"tiles":[42],"codes":["CG"],"level":2,"near":["ML","BJ","SN","RO","LK","CM","WS","MD","TL","PT","AD","NU","BT","IT","MA","IE","GD","MX","VN","ZM","MM","KN","HK","GQ","IM","LT","CN","WF","TK","US","ES","BM","ET"]},{"id":"CH","names":["Switzerland"],"tiles":[43],"codes":["CH"],"level":1,"near":["DK","HK","AT","KG","LV","VN","IM","TN","BE","MA","ES","ME","CN","BY","BT","WF","MM","TR","LK","MK","NU","HU","AL","PF","BM","LB","US","NE","TT","TL","ID","NO"]},{"id":"CI","names":["Côte d’Ivoire"],"tiles":[44],"codes":["CI"],"level":2,"near":["NG","GN","PE","GT","NF","TM","TV","MM","FM","IT","GF","AQ","GY","IE","FJ","BT","BZ","ER","MX","GW","BY","AW","PW","BI","DJ","GD","BQ","DG","HK","SO","PM","AR","BW","LV","US"]},{"id":"CK","names":["Cook Islands"],"tiles":[45],"codes":["CK"],"level":3,"near":["NZ","GS","AC","MS","PN","TA","KY","VG","AU","SH","FK","TC","AI","EU","TF","XK","TV","GU","NR","CX","SA","TM","MO","BD","MP","CW","SB","UN","SO","AW","GM","MQ","IS","FJ","AO"]},{"id":"CL","names":["Chile"],"tiles":[46],"codes":["CL"],"level":1,"near":["CZ","PL","SK","SI","BG","RU","GL","BM","KM","BJ","OM","WF","CG","US","WS","GI","IE","NU","HT","BT","LR","MA","AZ","RW","RO","FR","RE","CM","IM","SN","LV","IR","AD"]},{"id":"CM","names":["Cameroon"],"tiles":[47],"codes":["CM"],"level":2,"near":["BJ","PT","CG","TL","ML","LK","RO","MD","MA","WS","SN","BY","AD","NU","CN","WF","ES","BM","AF","VN","IM","KN","LT","ZM","BD","ME","GD","LV","BF","BO","MR","GH","AL","MK"]},{"id":"CN","names":["China"],"tiles":[48],"codes":["CN"],"level":1,"near":["MA","KG","VN","IM","ME","AL","TR","HK","TL","TN","MK","ES","WF","BM","TO","LK","WS","BY","AO","TT","TW","MV","PT","BT","MN","LV","LT","GD","GH","UG","NO","DE","VE"]},{"id":"CO","names":["Colombia"],"tiles":[49],"codes":["CO"],"level":1,"near":["EC","LT","VE","MM","GW","AO","MA","CN","BT","BJ","VN","LK","GD","MV","BF","IM","HK","BM","BY","ES","ME","TL","KG","LV","SK","AL","BG","KM","WF","SX","LA","NO","ML"]},{"id":"FR","names":["France","Clipperton Island","St. Martin"],"tiles":[80,50,147],"codes":["FR","CP","MF"],"level":1,"near":["IT","MX","IE","SN","RO","PE","AD","NG","MD","ML","GT","NF","BZ","AQ","BJ","CG","US","BB","BE","FM","TV","CL","XK","CZ","SO","MP","LR","FJ","BA","LA","DO","AW"]},{"id":"CQ","names":["Sark"],"tiles":[51],"codes":["CQ"],"level":3,"near":["gbeng","GE","GG","FO","SG","VI","BL","YT","JP","ID","RS","GB","BW","NP","VA","CY","FJ","BY","US","FI","TV","LR","MY","NU","KR","SR","CR","BT","TH","FM","SM","JE","MA","ER"]},{"id":"CR","names":["Costa Rica"],"tiles":[52],"codes":["CR"],"level":1,"near":["SR","CU","KP","TH","BY","AZ","TG","BW","SZ","KH","TV","XK","ER","ZW","GB","NC","FM","UG","AX","AW","MA","PW","CV","FJ","OM","GG","US","TM","GY","GA","MN","SO","KI","AQ","BM"]},{"id":"CU","names":["Cuba"],"tiles":[53],"codes":["CU"],"level":1,"near":["CR","SR","TG","BW","TV","AW","XK","FM","KH","SO","AQ","TM","CW","FJ","GB","CV","SZ","FK","KP","GM","MP","TA","ER","UN","PW","GY","ZA","KY","BY","MN","CK","TH","AC","BZ","GT","VG"]},{"id":"CV","names":["Cabo Verde"],"tiles":[54],"codes":["CV"],"level":2,"near":["XK","CW","RW","NR","EU","MO","UN","GU","MP","SO","AW","HT","CX","KH","LI","BD","TV","BZ","TM","TF","KZ","IS","AC","SB","SV","SA","NC","MU","MH","TA","KY","SS","FM","NI","AZ","FK"]},{"id":"CW","names":["Curaçao"],"tiles":[55],"codes":["CW"],"level":3,"near":["EU","XK","GU","CV","NR","SA","MO","AC","SB","TF","MS","BD","KY","GS","VG","NZ","PN","LI","CX","TA","TM","FK","HT","AW","CK","RW","MP","SH","MR","TC","UN","TK","KH","MQ","GP","MH"]},{"id":"CX","names":["Christmas Island"],"tiles":[56],"codes":["CX"],"level":3,"near":["XK","MO","GU","EU","SA","NR","SB","TM","BD","PN","MP","MS","NZ","UN","GS","AC","VG","TC","SH","CK","MH","KY","BS","FK","TA","KZ","SO","TF","AI","CW","BA","DM","MR","TV","MQ","NA"]},{"id":"CY","names":["Cyprus"],"tiles":[57],"codes":["CY"],"level":2,"near":["YT","BL","JP","VI","KR","SM","JE","AR","gbeng","VA","GG","NP","FM","FO","LC","SG","GE","GT","FJ","IL","PW","ID","UY","CQ","FI","US","BW","GR","AQ","TV","GI","GL","AW","IC","PL"]},{"id":"CZ","names":["Czechia"],"tiles":[58],"codes":["CZ"],"level":2,"near":["CL","PL","BG","RU","SI","SK","KM","BJ","GL","RE","OM","GI","CG","BM","IE","LT","CO","WF","gbwls","CM","US","VE","SN","TV","RO","AD","LK","FR","MD","BT","FM","MA","MM"]},{"id":"DE","names":["Germany"],"tiles":[59],"codes":["DE"],"level":1,"near":["MW","MZ","MA","ME","CN","AL","WS","VN","KE","IM","LI","KG","UG","AG","TL","BY","GF","TR","HK","HT","MK","LK","TW","UA","ET","PT","SS","TN","TT","ES","ZM","NC","AM","ST","MN"]},{"id":"DG","names":["Diego Garcia","British Indian Ocean Territory"],"tiles":[60,112],"codes":["DG","IO"],"level":3,"near":["TV","FJ","FM","AW","SO","TM","XK","TA","CK","GT","FK","PN","AC","PW","KY","AR","MS","GS","BW","MP","UN","VG","AQ","SH","BY","NZ","TC","LC","AI","GR","LR","KI","KZ","BZ","CV"]},{"id":"DJ","names":["Djibouti"],"tiles":[61],"codes":["DJ"],"level":2,"near":["FM","TV","AW","SO","TM","UZ","AR","BQ","PW","LC","SM","FJ","KZ","MG","UN","RW","GT","AZ","BW","AQ","gbwls","HN","NI","LS","XK","SB","MP","SV","IN","PM","GR","HU","gbsct","BY","IC","PH"]},{"id":"DK","names":["Denmark"],"tiles":[62],"codes":["DK"],"level":1,"near":["LV","AT","IM","MA","KG","VN","HK","BY","CH","HU","WF","CN","BM","TR","ME","LK","ES","TN","NL","TO","BT","PF","AL","BE","TL","PE","NE","MT","LB","US","MK","LR","NO"]},{"id":"DM","names":["Dominica"],"tiles":[63],"codes":["DM"],"level":2,"near":["BD","SA","MO","AX","BR","TM","MW","XK","CC","NC","CX","BS","IS","ZM","GU","MR","AZ","SS","ST","MQ","EU","SE","SB","NR","PN","BY","BB","TZ","AC","KE","SY","VG","GS","TC","MS","NZ"]},{"id":"DO","names":["Dominican Republic"],"tiles":[64],"codes":["DO"],"level":2,"near":["LV","HU","NL","AT","PY","SC","EG","US","WS","YE","SV","NA","BY","BZ","IQ","IR","TT","HR","MA","XK","BM","IM","SD","SY","GQ","HK","WF","DK","UZ","MH","AG","IN","TM","TV","ET"]},{"id":"DZ","names":["Algeria"],"tiles":[65],"codes":["DZ"],"level":2,"near":["FM","CM","IE","TV","FJ","US","AW","PW","AS","AR","BJ","KM","FO","SO","BW","MY","LC","FI","AQ","GT","BS","CL","VA","CZ","NP","KZ","TM","SM","XK","GR","MP","UN","VI","SN","IT"]},{"id":"ES","names":["Spain","Ceuta and Melilla"],"tiles":[72,66],"codes":["ES","EA"],"level":1,"near":["VN","CN","KG","HK","MA","IM","ME","TR","MK","TN","BO","AL","TL","WF","GH","BT","BM","LK","LV","BY","NU","MV","AO","AT","MM","GD","TO","TT","WS","ET","TG","PF","PT","ML","NO"]},{"id":"EC","names":["Ecuador"],"tiles":[67],"codes":["EC"],"level":2,"near":["CO","LT","MM","VE","GW","BT","MA","CN","GD","LK","VN","HK","AO","BJ","MV","ES","IM","TL","ME","KG","BM","AL","BY","LV","BF","MK","WF","ML","NO","TR","LA","BN","SK"]},{"id":"EE","names":["Estonia"],"tiles":[68],"codes":["EE"],"level":2,"near":["MZ","RS","BW","FI","AW","XK","UA","TH","TM","CW","SR","TV","EU","KZ","FM","SO","CR","LI","MP","HT","UN","TK","FJ","CV","PW","AZ","FO","LC","GU","SB","GT","NR","MO","MY","MR","SZ"]},{"id":"EG","names":["Egypt"],"tiles":[69],"codes":["EG"],"level":1,"near":["YE","IQ","HU","NL","PY","HR","IN","TJ","SD","LV","AT","SY","GH","LU","BO","NE","PS","EH","SV","AE","GM","JO","PF","LS","IR","SL","UZ","GQ","BY","LB","BF","DO","NI","AO","ES"]},{"id":"EH","names":["Western Sahara"],"tiles":[70],"codes":["EH"],"level":3,"near":["PS","JO","AE","SY","NL","SD","HU","KW","EG","YE","MW","SV","IQ","LS","PY","LV","SL","UZ","BS","GH","ST","TJ","SS","GY","DM","BO","HR","NI","KE","MO","KH","NC","GQ","BY","GM","SA"]},{"id":"ER","names":["Eritrea"],"tiles":[71],"codes":["ER"],"level":2,"near":["GY","BY","KP","MA","GN","MW","BD","SR","KH","ST","AX","TM","SZ","TV","MQ","IM","MN","NC","XK","PM","CN","DM","TG","ME","GA","VN","GW","KE","NA","LK","AZ","LI","IS","AC","KY","PN"]},{"id":"ET","names":["Ethiopia"],"tiles":[73],"codes":["ET"],"level":2,"near":["MN","LI","IR","KN","MA","LV","HT","MQ","WS","ZM","TM","ES","BR","LK","KW","GQ","PH","ST","AG","DM","AL","IM","SY","MV","GF","CN","BM","HK","GA","VN","AZ","SA","AX","CG","ME"]},{"id":"EU","names":["European Union"],"tiles":[74],"codes":["EU"],"level":3,"near":["GU","NR","XK","NZ","TF","MS","MP","CX","GS","MO","AC","CW","UN","CK","SA","PN","KY","SH","VG","FK","TC","TA","SB","AU","AI","BD","SO","CV","KZ","TM","MH","AW","BZ","MR","TV"]},{"id":"FI","names":["Finland"],"tiles":[75],"codes":["FI"],"level":1,"near":["FO","BW","FM","YT","AW","LC","RS","VI","SM","gbeng","FJ","TH","TV","BL","RU","GG","SO","GT","SI","EE","JP","BG","CY","UY","SK","gbsct","CQ","KR","DG","PW","DZ","NP","GR","US"]},{"id":"FJ","names":["Fiji"],"tiles":[76],"codes":["FJ"],"level":2,"near":["TV","FM","SO","DG","AW","AR","GT","BW","AQ","LC","PW","UN","MP","TM","SM","KZ","GR","XK","TA","LU","HN","gbsct","FK","VI","SL","NI","UY","CK","KY","AC","PN","PM","SV","TC","VG"]},{"id":"FK","names":["Falkland Islands"],"tiles":[77],"codes":["FK"],"level":3,"near":["KY","MS","GS","AC","AI","VG","SH","TC","TA","PN","NZ","CK","AU","TF","EU","TV","XK","GU","SA","NR","CX","TM","CW","MP","MO","SB","UN","BD","SO","AW","GM","MQ","IS","MH","FJ"]},{"id":"FM","names":["Federated States of Micronesia"],"tiles":[78],"codes":["FM"],"level":2,"near":["SO","AR","GT","LC","AW","FJ","AQ","TV","UN","PW","SM","KZ","BW","MP","GR","HN","NI","XK","DJ","gbsct","UY","TM","YT","SV","DG","IL","SL","VI","UZ","BL","KR","CY","BZ","US"]},{"id":"FO","names":["Faroe Islands"],"tiles":[79],"codes":["FO"],"level":3,"near":["FI","gbeng","YT","BL","GG","VI","CY","FM","JP","BW","SM","CQ","GE","FJ","KR","NP","LC","VA","GT","TV","RS","AR","AW","UY","PW","JE","TH","US","SG","SO","DG","SK","DZ","AQ"]},{"id":"GA","names":["Gabon"],"tiles":[81],"codes":["GA"],"level":2,"near":["SL","SE","AX","ST","NI","PW","SV","HN","AZ","NC","AR","TM","BS","UZ","PM","TV","IS","FM","ET","DM","XK","GY","KZ","ER","BO","BY","SO","MO","FJ","BR","CX","GH","RW","CV","KH","BW"]},{"id":"GB","names":["United Kingdom"],"tiles":[82],"codes":["GB"],"level":1,"near":["BW","BY","TV","KP","MA","WF","XK","BM","FM","ER","AX","gbeng","FJ","SR","gbsct","AZ","GM","PW","AR","GE","CR","AW","CQ","CU","IM","NC","KH","US","TM","IS","LK","SO","SC","MN","NO"]},{"id":"GD","names":["Grenada"],"tiles":[83],"codes":["GD"],"level":2,"near":["LT","MV","MA","VE","MR","TL","MM","VN","AM","GN","CN","ML","IM","LA","LK","RO","KG","HK","BY","BM","ES","SN","ME","AO","EC","CO","CG","UG","GM","AD","MD","WF","AL","TH"]},{"id":"GE","names":["Georgia"],"tiles":[84],"codes":["GE"],"level":2,"near":["gbeng","GG","CQ","JP","YT","VI","BL","CY","FO","NP","GB","BW","KR","JE","SG","SM","VA","NU","BT","QA","BY","ID","US","LR","FM","AR","PL","BH","CA","WF","GL","FJ","RS","FI","TV"]},{"id":"GF","names":["French Guiana"],"tiles":[85],"codes":["GF"],"level":3,"near":["MZ","TM","UA","GN","ET","ST","CC","DE","NU","PH","LK","BR","MQ","GD","BY","ZM","GY","CF","CI","MR","TG","LI","MA","BD","ER","SA","BT","DM","CG","PM","AZ","PK","ZW","NC","MO","CN"]},{"id":"GG","names":["Guernsey"],"tiles":[86],"codes":["GG"],"level":3,"near":["gbeng","GE","CQ","YT","JP","BL","FO","VI","CY","SM","NP","VA","SG","KR","FI","BW","FM","JE","LR","AR","NU","CR","LC","RS","FJ","BT","QA","ID","GB","PW","PL","US","SR","TV","TH"]},{"id":"GH","names":["Ghana"],"tiles":[87],"codes":["GH"],"level":2,"near":["BO","BY","BF","AO","ES","MA","EG","IQ","VU","HU","PY","MU","NL","MW","YE","HR","ST","LV","GW","LK","GM","IN","CN","VN","ME","IM","SX","NC","SD","KG","HK","TJ","MN","AX","TL"]},{"id":"GI","names":["Gibraltar"],"tiles":[88],"codes":["GI"],"level":3,"near":["PL","GL","SK","IR","PF","BG","AT","LB","SI","RU","CZ","CL","BM","IN","WF","LV","BL","YT","SM","gbwls","JP","JE","AR","NP","BT","HU","KR","BH","CO","RE","VI","GQ","NU","CY","FM","QA"]},{"id":"GL","names":["Greenland"],"tiles":[89],"codes":["GL"],"level":3,"near":["PL","GI","SK","CL","CZ","BT","SI","BG","RU","WF","gbwls","BM","US","NP","SM","AT","TV","OM","FM","LV","AR","MM","IR","NU","MA","KM","CO","PF","IM","BY","JE","KG","LR","EC","YT"]},{"id":"GM","names":["Gambia"],"tiles":[90],"codes":["GM"],"level":2,"near":["BY","BF","AM","AO","VU","ZA","MA","TV","GH","MV","PN","IQ","GS","MR","HU","MU","TA","AC","NZ","LA","VG","KY","CK","MS","TG","IM","FK","NO","LY","SX","TM","SD","MN","LT"]},{"id":"GN","names":["Guinea"],"tiles":[91],"codes":["GN"],"level":2,"near":["GW","CI","BB","GY","GD","AF","MA","VN","TM","BY","ER","IM","ME","KG","VC","HK","CN","TG","GF","ST","LK","BD","AO","ES","RO","LT","MM","MR","BM","TV","LV","MQ","BZ","MV"]},{"id":"GP","names":["Guadeloupe"],"tiles":[92],"codes":["GP"],"level":3,"near":["BD","MO","TK","BB","MR","SA","GU","XK","AF","LI","CC","ZM","CW","SB","HT","EU","MQ","NR","BS","LY","AO","DM","RO","MW","VU","CX","JM","LA","TM","BZ","WS","NA","NC","NZ","KE"]},{"id":"GQ","names":["Equatorial Guinea"],"tiles":[93],"codes":["GQ"],"level":2,"near":["IR","KW","AT","LV","SY","HU","NL","ET","SL","SD","AE","CG","PF","UZ","YE","MM","EG","IN","LB","LK","PS","IQ","EH","SV","PY","BJ","BZ","BM","WF","TJ","CM","JO","TM","BT","DO","TV"]},{"id":"GR","names":["Greece"],"tiles":[94],"codes":["GR"],"level":1,"near":["FM","SO","AR","BW","AW","FJ","LC","TV","GT","AQ","HN","UN","NI","SV","PW","MP","KZ","XK","SL","SM","gbsct","UZ","DG","TM","DJ","IS","US","LU","HU","NL","MH","PM","YT","BL"]},{"id":"GS","names":["South Georgia and South Sandwich Islands"],"tiles":[95],"codes":["GS"],"level":3,"near":["MS","NZ","VG","KY","PN","AC","FK","SH","TC","TA","CK","AI","AU","EU","TF","GU","TV","XK","SA","NR","CX","TM","CW","MO","BD","SB","MP","MQ","UN","GM","MR","AO","SO","MN","IS"]},{"id":"GT","names":["Guatemala"],"tiles":[96],"codes":["GT"],"level":2,"near":["FM","AQ","SO","NG","LC","PW","AR","AW","FJ","TV","MP","UN","BW","NF","KZ","IE","SM","IT","XK","GR","BZ","FR","CI","MX","UY","DG","HN","gbsct","NI","YT","TM","VI","BB"]},{"id":"GU","names":["Guam"],"tiles":[97],"codes":["GU"],"level":3,"near":["EU","XK","NR","MO","CX","SA","NZ","MS","GS","CW","AC","CK","PN","VG","KY","BD","SH","SB","TF","MR","TC","FK","MP","TA","UN","AU","AI","BZ","HT","TM","MQ","LA","CV","SO","GP"]},{"id":"GW","names":["Guinea-Bissau"],"tiles":[98],"codes":["GW"],"level":2,"near":["BF","AO","CO","BY","GN","BO","LT","MA","GH","VU","EC","TM","OM","VN","ME","IM","CN","TG","GY","ST","HK","LK","ES","GM","MV","VE","MM","KG","GD","MN","KM","ZA","BM","TV","SZ"]},{"id":"GY","names":["Guyana"],"tiles":[99],"codes":["GY"],"level":2,"near":["ST","TM","ER","BS","GN","NC","MQ","BD","BY","AZ","SA","MW","AX","JO","TG","MO","DM","BR","GW","SE","SR","SZ","XK","TV","CC","NA","KH","CX","GA","PM","KE","EH","BO","IS","PW","TK"]},{"id":"HK","names":["Hong Kong"],"tiles":[100],"codes":["HK"],"level":3,"near":["VN","TN","KG","IM","CN","ME","MA","TR","ES","AL","TL","MK","WF","BM","LK","BY","BT","LV","TT","WS","MM","AO","MV","TO","PE","PT","MN","NO","TW","LA","AG","GD","AT"]},{"id":"HN","names":["Honduras"],"tiles":[102],"codes":["HN"],"level":2,"near":["NI","SV","SL","UZ","AR","LS","SO","FM","UN","AQ","NL","KZ","SY","IS","IL","MP","LU","AW","PW","PY","GA","HU","GR","FJ","XK","TV","LC","GT","CV","SE","DJ","MH","IR","MO","AZ","RW"]},{"id":"HR","names":["Croatia"],"tiles":[103],"codes":["HR"],"level":2,"near":["PY","NL","HU","EG","YE","IQ","LU","TJ","IN","AT","LV","GH","SD","BO","NE","PF","SV","SL","GM","BY","EH","SX","PS","LB","SY","KI","JO","BF","LS","DO","NI","TV","DK","AR","AE","IR"]},{"id":"HT","names":["Haiti"],"tiles":[104],"codes":["HT"],"level":2,"near":["LI","WS","PH","GU","XK","UA","CW","MA","CV","NR","TK","EU","IM","LA","MN","BM","TW","SB","ET","RW","MQ","GP","KN","MV","AG","BD","MR","KH","AZ","MZ","RE","ME","MO","AL","SA","MW"]},{"id":"HU","names":["Hungary"],"tiles":[105],"codes":["HU"],"level":2,"near":["NL","PY","YE","EG","IN","IQ","TJ","LU","HR","AT","LV","SD","NE","SV","SL","PF","UZ","GH","BO","LS","IR","SY","PS","AR","LB","EH","NI","BY","GM","GQ","HN","TV","JO","AE","DO","DK"]},{"id":"IC","names":["Canary Islands"],"tiles":[106],"codes":["IC"],"level":3,"near":["MG","QA","BH","MN","FM","MT","BL","DJ","TV","YT","AR","FJ","SM","VI","TM","BY","AW","NU","KR","JP","BW","PK","ET","US","BT","PM","PH","CY","GA","DG","gbeng","LB","SO","IL"]},{"id":"ID","names":["Indonesia","Monaco"],"tiles":[107,144],"codes":["ID","MC"],"level":1,"near":["SG","KI","RS","CQ","BY","LU","US","VI","KG","FJ","AT","NU","MA","VN","IM","HK","BL","JE","LR","SC","HU","ES","CN","PF","LV","MY","TV","BF","GG","TR","NL","PE","BT"]},{"id":"IE","names":["Ireland"],"tiles":[108],"codes":["IE"],"level":1,"near":["IT","FR","MX","SN","NG","GT","ML","PE","RO","NF","CG","BJ","AD","FM","AQ","US","MD","NU","TV","KM","BT","FJ","CM","MM","CL","AR","CZ","LR","BZ","PA","BE","CI"]},{"id":"IL","names":["Israel"],"tiles":[109],"codes":["IL"],"level":1,"near":["AR","FM","UY","HN","NI","SV","SM","LS","SO","AQ","SL","LC","FJ","YT","GT","UZ","AW","TV","BL","LU","PF","PW","KR","CY","HU","NL","LB","VI","IR","JE","UN","PY","DJ","BW","NP","KZ"]},{"id":"IM","names":["Isle of Man"],"tiles":[110],"codes":["IM"],"level":3,"near":["MA","KG","VN","ME","CN","HK","TR","TN","AL","TL","WF","WS","BM","MK","ES","BY","AO","TT","MV","TO","LK","TW","LV","MN","LA","NO","PT","LI","GD","AM","KP","MW","LT"]},{"id":"IN","names":["India"],"tiles":[111],"codes":["IN"],"level":1,"near":["HU","EG","YE","IQ","NL","PY","TJ","NE","LU","HR","AT","SD","LV","BO","UZ","GH","SL","SY","PF","IR","GM","BY","LS","LB","AR","KM","TV","SV","BF","GQ","DJ","GW","GI","BT","gbwls","FM"]},{"id":"IQ","names":["Iraq"],"tiles":[113],"codes":["IQ"],"level":2,"near":["EG","YE","HU","NL","PY","HR","IN","TJ","SD","LV","AT","SY","GH","LU","BO","GM","PS","EH","NE","SV","AE","JO","PF","LS","IR","SL","BF","BY","UZ","GQ","LB","AO","DO","SX","ES"]},{"id":"IR","names":["Iran"],"tiles":[114],"codes":["IR"],"level":2,"near":["GQ","AT","SY","PF","LV","KW","LB","HU","UZ","ET","SL","SV","NL","LS","IN","AE","AR","EG","TJ","YE","GI","IQ","NI","PY","HN","BT","CF","PH","DO","BM","ES","WF","PS","EH","RE"]},{"id":"IS","names":["Iceland"],"tiles":[115],"codes":["IS"],"level":1,"near":["SE","AX","XK","SO","SV","MP","NR","UN","TV","NC","DM","NI","EU","MO","BD","HN","AZ","AC","BZ","PN","CX","TA","AI","TC","TM","GS","NZ","PW","MS","GU","KY","AW","FM","SH","MH","FK"]},{"id":"IT","names":["Italy"],"tiles":[116],"codes":["IT"],"level":1,"near":["MX","IE","FR","SN","NG","ML","PE","RO","NF","GT","AD","MD","CG","BJ","BZ","AQ","FM","TV","US","CI","BB","KM","MO","MM","MP","BE","XK","SO","FJ","BT","AW","PT"]},{"id":"JE","names":["Jersey"],"tiles":[117],"codes":["JE"],"level":3,"near":["CY","VI","BL","YT","JP","KR","AR","SM","FM","SG","VA","gbeng","GT","ID","IL","US","NP","FJ","GE","LC","PF","GG","GI","FO","LB","AT","UY","TV","GL","PW","LR","MT","PL","HU","NU"]},{"id":"JM","names":["Jamaica"],"tiles":[118],"codes":["JM"],"level":1,"near":["ZM","CC","SA","TM","BD","GP","SB","MO","MR","ST","VU","CG","BS","TK","GY","AO","GD","LK","MQ","BY","MW","NA","LY","LT","TL","MA","BF","GW","ML","SZ","BR","MN","CX","GN","SR","XK"]},{"id":"JO","names":["Jordan"],"tiles":[119],"codes":["JO"],"level":2,"near":["PS","EH","AE","NL","SY","MW","HU","LV","SD","GY","YE","EG","IQ","BS","KW","GH","PY","KE","SV","ST","BO","SS","KH","BY","LS","UZ","SL","TJ","NC","DM","MO","GM","HR","TM","MQ","ER"]},{"id":"JP","names":["Japan"],"tiles":[120],"codes":["JP"],"level":1,"near":["YT","BL","CY","VI","KR","gbeng","SM","JE","GG","NP","FO","GE","AR","LC","VA","FM","CQ","SG","QA","GI","FI","FJ","PW","ID","US","BW","IC","UY","TV","IL","GT","PL","GR","AW","RS"]},{"id":"KE","names":["Kenya"],"tiles":[121],"codes":["KE"],"level":1,"near":["MW","SS","NC","BD","BY","KH","AO","SA","ST","MA","ZM","MQ","DM","VU","DE","CC","GH","CW","BS","ME","NR","AX","AF","TG","GM","LI","GU","WS","IM","MN","JO","BR","AZ","GY","BF","KN"]},{"id":"KG","names":["Kyrgyzstan"],"tiles":[122],"codes":["KG"],"level":2,"near":["VN","CN","IM","MA","ME","HK","TN","TR","AL","TL","WF","ES","MK","BM","WS","TO","BY","TT","TW","LK","AO","MV","LV","PT","BT","RO","NO","GD","MN","PE","KP","GH"]},{"id":"KH","names":["Cambodia"],"tiles":[123],"codes":["KH"],"level":2,"near":["KP","NC","SZ","MW","XK","BY","BS","KE","AZ","NR","AX","MA","MN","CV","CW","GU","BD","IM","ER","SR","PN","AC","TC","SS","HT","KY","LI","VG","GS","EU","WS","IS","ST","AO","SH","MO"]},{"id":"KI","names":["Kiribati"],"tiles":[124],"codes":["KI"],"level":2,"near":["BY","BF","MA","LV","IM","ID","SX","SG","TV","GH","VN","KG","BO","AO","LU","NL","HK","US","HU","RS","PY","FJ","MU","CN","SC","ME","DG","ES","VU","MW","MN","KP"]},{"id":"KM","names":["Comoros"],"tiles":[125],"codes":["KM"],"level":2,"near":["CZ","BJ","BY","TV","IN","CL","FM","GW","PL","CO","LT","TM","BT","HU","FJ","IE","PY","ML","LK","MM","US","ZA","BO","SM","LV","GH","gbwls","SN","BF","CM","MA","NL","PW","BM","EC"]},{"id":"KN","names":["St. Kitts and Nevis"],"tiles":[126],"codes":["KN"],"level":2,"near":["ZM","LI","WS","MR","SA","ET","BJ","MA","MD","HT","PT","TZ","LK","ML","SN","BD","CG","BR","DM","RO","MQ","CC","MN","CW","CM","MW","TL","AL","MV","SS","GU","LT","KE","NR","TM"]},{"id":"KP","names":["North Korea"],"tiles":[127],"codes":["KP"],"level":1,"near":["KH","SZ","BY","MA","IM","ER","SR","CR","NC","KG","VN","CN","WS","BM","TG","TR","MW","ME","WF","MN","AZ","HK","ST","AX","LV","TV","LI","TT","AL","TL","XK","ZW","BD","AO","TO","GH"]},{"id":"KR","names":["South Korea"],"tiles":[128],"codes":["KR"],"level":1,"near":["YT","BL","VI","JP","CY","SM","JE","AR","FM","NP","LC","gbeng","FJ","GT","FO","VA","IL","UY","TV","GG","SG","GE","US","AW","PW","BW","ID","GI","QA","GR","SO","FI","IC","DG"]},{"id":"KW","names":["Kuwait"],"tiles":[129],"codes":["KW"],"level":2,"near":["GQ","AE","IR","PS","EH","SY","LV","SD","ET","JO","BS","AS","HT","BZ","CG","LI","MO","UZ","AT","SV","HU","SL","NL","SA","LA","XK","AG","BD","DM","LK","TK","AF","WS","TM","BM","TL"]},{"id":"KY","names":["Cayman Islands"],"tiles":[130],"codes":["KY"],"level":3,"near":["VG","GS","FK","AC","PN","MS","TA","NZ","SH","TC","AI","CK","AU","TF","EU","TV","XK","GU","NR","SA","CX","TM","CW","MO","SB","MP","BD","UN","SO","MQ","AW","GM","MN","IS","BY"]},{"id":"KZ","names":["Kazakhstan"],"tiles":[131],"codes":["KZ"],"level":2,"near":["UN","SO","MP","XK","FM","AW","MO","PW","TM","TV","LC","EU","CX","BW","GT","SA","HN","FJ","NI","AQ","SB","NR","GU","SV","PM","BZ","CV","MH","AR","SL","UZ","IS","BD","SE","gbsct","GR"]},{"id":"LA","names":["Laos"],"tiles":[132],"codes":["LA"],"level":2,"near":["MV","MR","IM","GU","MA","AM","GD","HK","ME","LT","GM","AO","VN","HT","VE","TL","LY","WS","XK","LV","MM","AF","KG","LI","MO","TN","BM","RO","LK","BY","CN","BZ","GP","NZ","NO"]},{"id":"LB","names":["Lebanon"],"tiles":[133],"codes":["LB"],"level":2,"near":["PF","AT","IR","TJ","HU","LV","NL","IN","ES","GI","PY","HR","BT","GQ","EG","IQ","US","YE","NO","NE","BM","WF","AR","PR","LR","IL","DK","LU","NU","JE","MA","HK"]},{"id":"LC","names":["St. Lucia"],"tiles":[134],"codes":["LC"],"level":2,"near":["FM","AR","GT","AW","SO","PW","SM","KZ","FJ","AQ","TV","UN","BW","YT","GR","MP","VI","DJ","BL","HN","XK","CY","NI","KR","UY","gbsct","IL","TM","SV","UZ","JP","DG","FI","RE","FO"]},{"id":"LI","names":["Liechtenstein"],"tiles":[135],"codes":["LI"],"level":2,"near":["HT","WS","MA","PH","CW","MQ","KN","MN","TW","IM","AL","UA","GU","ET","BM","XK","MR","MZ","MV","TK","NR","GP","ME","EU","BD","CV","AG","SB","CN","MW","TL","DE","LK","VN","KH","RW"]},{"id":"LK","names":["Sri Lanka"],"tiles":[136],"codes":["LK"],"level":2,"near":["MA","CN","ME","TL","VN","IM","BY","KG","HK","AL","WF","BM","ES","WS","MK","ML","TR","LT","AO","CG","LV","MR","CM","GH","PT","GD","TO","SN","BO","TN","MN","BT","RO","BF","TT"]},{"id":"LR","names":["Liberia"],"tiles":[137],"codes":["LR"],"level":2,"near":["US","WF","DG","TV","BY","FM","PF","MA","LV","KI","BM","SC","NU","IM","IE","MY","CL","FJ","LB","BT","KG","DK","GT","AT","AR","RS","VN","HK","KP","SG","WS","AW","CG","GG"]},{"id":"LS","names":["Lesotho"],"tiles":[138],"codes":["LS"],"level":2,"near":["SV","UZ","NI","HN","SL","SY","HU","AR","NL","TJ","IR","EH","PY","PS","IL","EG","FM","IN","IQ","TV","YE","AW","NC","LU","SO","UN","CV","IS","RW","DJ","JO","AQ","LV","XK","KZ","AZ"]},{"id":"LT","names":["Lithuania"],"tiles":[139],"codes":["LT"],"level":2,"near":["VE","MM","CO","EC","GD","BG","MV","MA","AM","RU","SI","MR","LK","AL","CN","AO","SK","GW","IM","ME","TL","VN","BM","LA","TM","BJ","GM","NO","HK","TH","ZM","MN","KG","BY"]},{"id":"LU","names":["Luxembourg"],"tiles":[140],"codes":["LU"],"level":2,"near":["PY","NL","HU","HR","IN","SL","TJ","AR","YE","EG","NE","IQ","SV","NI","HN","FJ","FM","AT","TV","LV","GH","BO","LS","KI","SD","AQ","UZ","SO","BY","PF","IL","SG","SM","PS","BF","SX"]},{"id":"LV","names":["Latvia"],"tiles":[141],"codes":["LV"],"level":2,"near":["AT","HU","NL","YE","EG","DK","DO","MA","IQ","IM","PY","VN","HK","HR","BY","BM","IR","KG","ES","GQ","WF","IN","CN","SD","LK","GH","PF","ME","TR","TJ","TL","BO","TN","MN","US"]},{"id":"LY","names":["Libya"],"tiles":[142],"codes":["LY"],"level":2,"near":["VU","AO","MR","BF","MV","MW","BY","GU","GM","LA","MA","ZM","AM","MU","GP","CC","SA","ME","NZ","AF","GS","LT","AL","BD","PN","VG","CK","EU","MS","MQ","AC","MN","IM","PG","KY","ZA"]},{"id":"MA","names":["Morocco"],"tiles":[143],"codes":["MA"],"level":1,"near":["IM","CN","ME","AL","KG","VN","TR","HK","TL","TN","WS","BY","BM","WF","AO","TT","LK","MK","ES","TO","MV","MN","TW","LV","LT","LI","PT","MW","GH","NO","GD","AM","SZ"]},{"id":"MD","names":["Moldova"],"tiles":[145],"codes":["MD"],"level":2,"near":["AD","RO","SN","ML","BB","BJ","MX","FR","PT","CG","WS","CM","TL","MA","VC","IT","BY","LK","KN","BA","GD","IM","TK","WF","VN","KG","MR","BZ","IE","BE","AO","CN","ME"]},{"id":"ME","names":["Montenegro"],"tiles":[146],"codes":["ME"],"level":2,"near":["MA","IM","VN","CN","KG","AL","HK","TR","TN","TL","MK","AO","ES","WS","LK","BY","WF","TT","MV","TO","BM","TW","PT","MN","MW","LV","LT","LA","RO","DE","LI","GH","AM","VU","AG"]},{"id":"MG","names":["Madagascar"],"tiles":[148],"codes":["MG"],"level":2,"near":["BH","SX","QA","BY","MT","IC","BF","DJ","TV","PK","GH","gbwls","IN","HU","BQ","SM","TM","BO","GW","GM","NE","FM","CO","MA","KI","LV","LK","LU","PY","WF","AO","FJ","NL","ZW","PW","MN"]},{"id":"MH","names":["Marshall Islands"],"tiles":[149],"codes":["MH"],"level":2,"near":["XK","CX","EU","SB","MO","NR","UN","SO","GU","MP","NA","TF","TM","SH","TV","AI","TC","PN","AC","AW","CW","SA","IS","MS","FK","KY","KZ","VG","TA","NZ","GS","BD","BS","SV","CK","CV"]},{"id":"MK","names":["North Macedonia"],"tiles":[150],"codes":["MK"],"level":2,"near":["CN","VN","KG","MA","ME","IM","HK","ES","AL","TR","TL","TN","LK","WF","BY","BM","LV","AO","BT","TO","WS","BO","PT","MV","GD","GH","NU","TT","TW","LT","MM","DE","ML","EC","GN"]},{"id":"ML","names":["Mali"],"tiles":[151],"codes":["ML"],"level":2,"near":["SN","RO","MD","AD","CG","BJ","PT","MX","IT","LK","TL","IE","CM","GD","BB","VN","MA","BY","ZM","FR","CN","BT","VC","HK","BE","KN","ES","KG","NU","IM","MM","WS"]},{"id":"MM","names":["Myanmar"],"tiles":[152],"codes":["MM"],"level":2,"near":["LT","VE","EC","CO","BT","HK","GD","ES","VN","LK","MA","LA","CN","LV","IM","CG","NU","ML","MV","BG","BI","AT","GW","KG","BJ","TL","NO","GN","BM","ME","SN","SK","TN"]},{"id":"MN","names":["Mongolia"],"tiles":[153],"codes":["MN"],"level":2,"near":["MA","AL","IM","MV","BY","ET","ME","WS","LI","CN","SZ","MQ","TT","TM","HK","VN","AO","BM","KG","KH","LK","GS","LV","PN","GM","HT","KY","VG","ZM","TR","TC","AG","MR","AC","VU","MW"]},{"id":"MO","names":["Macao"],"tiles":[154],"codes":["MO"],"level":3,"near":["SA","XK","GU","BD","TM","CX","UN","EU","MP","KZ","NR","SB","SO","CW","BZ","DM","BS","CC","BR","MR","CV","NZ","PN","MS","AC","GP","GS","TV","CK","MH","VG","AW","TA","KY","NG","BB"]},{"id":"MP","names":["Northern Mariana Islands"],"tiles":[155],"codes":["MP"],"level":3,"near":["UN","SO","XK","KZ","EU","MO","AW","FM","BZ","TV","GU","AQ","CX","PW","TM","GT","SA","NR","TF","FJ","BD","IS","SB","CV","MS","FK","AC","CK","NZ","KY","NG","TA","GS","BW","PN","VG"]},{"id":"MQ","names":["Martinique"],"tiles":[156],"codes":["MQ"],"level":3,"near":["SA","CC","TM","ZM","GU","LI","NR","MN","NZ","MS","GS","PN","BD","MR","CX","EU","VG","MO","AC","GY","SH","TC","DM","KY","CK","SB","CW","BR","MW","FK","ET","KE","ST","TA","HT","AO"]},{"id":"MR","names":["Mauritania"],"tiles":[157],"codes":["MR"],"level":2,"near":["SA","GU","ZM","TM","MV","MO","CC","LY","BD","LA","XK","LT","GP","VU","CX","SB","GD","BB","AO","EU","MA","MQ","LK","LI","CW","DM","NR","KN","AF","GS","PN","GM","NZ","AC","MS","BZ"]},{"id":"MS","names":["Montserrat"],"tiles":[158],"codes":["MS"],"level":3,"near":["GS","NZ","AC","FK","PN","SH","VG","KY","TC","TA","CK","AI","AU","EU","TF","GU","XK","TV","SA","NR","CX","TM","CW","MO","BD","SB","MP","MQ","UN","SO","MR","GM","AW","IS","MH"]},{"id":"MT","names":["Malta"],"tiles":[159],"codes":["MT"],"level":2,"near":["BH","QA","MG","BT","BY","IC","WF","DK","SG","AT","NO","LV","TO","SX","US","FM","MA","BM","ML","NU","PH","IM","RS","AR","TV","KG","KP","HK","DJ","VI","VN","LK","HU"]},{"id":"MU","names":["Mauritius"],"tiles":[160],"codes":["MU"],"level":2,"near":["BY","GH","BO","VU","MA","GM","BF","MW","LK","RW","TG","TM","LY","CV","CW","MR","MN","IM","AO","TV","VN","NC","XK","ME","MV","CN","AL","LV","KI","ST","BD","ES","WS","TL","UA"]},{"id":"MV","names":["Maldives"],"tiles":[161],"codes":["MV"],"level":2,"near":["MA","LA","AL","IM","ME","LT","VN","MN","MR","GD","CN","KG","AO","AM","HK","WS","BM","TL","TR","TT","VE","BY","LY","TN","GM","LI","ES","AG","VU","NO","LK","LV","HT"]},{"id":"MW","names":["Malawi"],"tiles":[162],"codes":["MW"],"level":2,"near":["KE","BY","SS","DE","NC","BD","MA","VU","DM","AO","KH","GH","ME","AF","ZM","SA","ST","BF","IM","AX","LY","WS","BS","JO","CN","NR","ER","MQ","EH","CC","BO","BR","LK","MU","LI","VN"]},{"id":"MX","names":["Mexico"],"tiles":[163],"codes":["MX"],"level":1,"near":["IT","FR","IE","SN","ML","RO","NG","PE","AD","MD","NF","GT","CG","BJ","BZ","BB","PT","TV","XK","BE","LK","BY","US","TL","MA","AQ","WS","GD","SC","CM","SZ","HK"]},{"id":"MY","names":["Malaysia"],"tiles":[164],"codes":["MY"],"level":1,"near":["WS","MA","BY","IM","CG","WF","LR","LK","BM","CM","SZ","US","TV","NU","KG","VN","AL","TL","CN","MN","HK","LI","NO","TW","RS","TT","ME","AM","HT","KP","KI","MD","SC"]},{"id":"MZ","names":["Mozambique"],"tiles":[165],"codes":["MZ"],"level":2,"near":["GF","DE","LI","UA","TM","MA","HT","MQ","AM","EE","MN","AL","GN","WS","BY","KN","MW","SR","TG","ET","MR","UG","TK","AG","ZM","LK","AZ","PH","GD","SA","KE","ME","MV","GY","IM","CW"]},{"id":"NA","names":["Namibia"],"tiles":[166],"codes":["NA"],"level":2,"near":["BD","XK","TM","SB","SA","MO","BY","MH","CX","GU","EU","NR","VU","MR","WS","CW","TV","LI","TK","GM","CD","MN","PN","MA","MW","DM","ZA","AO","BF","SS","GS","GY","BZ","BS","AC","VG"]},{"id":"NC","names":["New Caledonia"],"tiles":[167],"codes":["NC"],"level":3,"near":["AZ","MW","AX","SE","ST","KH","BS","BD","BY","KE","DM","SS","IS","XK","NR","GY","SA","TM","MO","GH","KP","BR","GA","BO","CV","RW","SR","SB","CW","UZ","SZ","AC","PN","ER","ZM","CC"]},{"id":"NE","names":["Niger"],"tiles":[168],"codes":["NE"],"level":2,"near":["IN","HU","PY","NL","LU","TJ","EG","HR","IQ","YE","BY","GH","BO","AT","LV","AR","PF","SL","UZ","LS","LB","DK","TV","GM","BF","SD","SV","SX","MG","SM","GA","IR","KM","FM","FJ","DJ"]},{"id":"NF","names":["Norfolk Island"],"tiles":[169],"codes":["NF"],"level":3,"near":["NG","MX","GT","IT","BZ","BB","TM","SA","MP","VC","MO","IE","CI","TV","XK","SN","UN","FR","BD","FM","KZ","AQ","AW","BR","SO","ML","PW","MR","SE","DM","BW","AF","BA","GN"]},{"id":"NG","names":["Nigeria"],"tiles":[170],"codes":["NG"],"level":1,"near":["NF","GT","IT","MX","IE","CI","FR","MO","BZ","MP","AQ","BB","SO","UN","FM","XK","TV","TM","KZ","AW","SN","PW","SA","BD","VC","FJ","ML","GN","BW","RO","AF","PE","SE","CX"]},{"id":"NI","names":["Nicaragua"],"tiles":[171],"codes":["NI"],"level":2,"near":["HN","SV","SL","UZ","AR","LS","SO","FM","UN","NL","SY","AQ","KZ","PY","IS","HU","LU","GA","IL","PW","MP","AW","XK","GR","TV","FJ","LC","SE","CV","GT","MH","IR","PS","DJ","EH","MO"]},{"id":"NL","names":["Netherlands"],"tiles":[172],"codes":["NL"],"level":1,"near":["PY","HU","LU","YE","HR","EG","IQ","TJ","IN","SL","SV","LV","AT","SD","NI","PS","SY","NE","HN","EH","LS","GH","UZ","BO","AR","PF","JO","IR","TV","AE","GM","GQ","BY","DO","LB","KI"]},{"id":"NP","names":["Nepal"],"tiles":[174],"codes":["NP"],"level":1,"near":["YT","VI","CY","BL","JP","SM","KR","gbeng","VA","AR","GG","FM","FO","GE","LC","CQ","GL","FJ","JE","GI","TV","US","PL","IL","BW","FI","UY","SK","PW","GT","SG","PF","AW","LB","ID"]},{"id":"NR","names":["Nauru"],"tiles":[175],"codes":["NR"],"level":2,"near":["EU","GU","XK","MO","SA","CX","SB","NZ","AC","CW","GS","MS","BD","PN","KY","TC","VG","SH","CV","CK","FK","TF","TA","UN","AU","MP","TM","AI","MH","SE","IS","MQ","BS","NC","HT"]},{"id":"NU","names":["Niue"],"tiles":[176],"codes":["NU"],"level":3,"near":["BT","ES","BM","CG","VN","LK","BY","HK","CN","CM","BN","WF","ML","MA","MM","KG","MK","US","SN","GD","IM","BJ","IE","ST","GF","AT","BO","LV","UA","GW","TL","ME","GN","TV"]},{"id":"NZ","names":["New Zealand"],"tiles":[177],"codes":["NZ"],"level":1,"near":["MS","GS","PN","AC","AU","CK","KY","VG","SH","TA","FK","TC","AI","EU","TF","GU","XK","TV","NR","SA","CX","MO","BD","TM","CW","SB","MP","MQ","UN","SO","MR","GM","AO","IS","AW"]},{"id":"OM","names":["Oman"],"tiles":[178],"codes":["OM"],"level":2,"near":["BY","GW","AZ","MA","SR","gbwls","CL","AO","PL","CZ","CN","BM","IM","BF","SK","VN","RU","KG","SZ","BG","GN","LK","MN","KP","KM","ME","GH","TM","GY","ST","NC","VU","BO","CO","TV","GL"]},{"id":"PA","names":["Panama"],"tiles":[179],"codes":["PA"],"level":2,"near":["FM","TV","AR","IE","LU","GT","SG","SM","BY","FJ","SO","AQ","HU","AW","KI","BW","PY","KR","NL","VI","IT","UY","FR","YT","RS","DG","SC","MX","LC","BL","US","PW"]},{"id":"PE","names":["Peru"],"tiles":[180],"codes":["PE"],"level":1,"near":["FR","MX","IT","HK","IE","TN","CI","IM","KG","VN","BT","MA","CA","SN","ME","CN","WF","MM","RO","BY","TR","MN","GN","AG","BM","LV","DK","ES","ML","NG","AD","US"]},{"id":"PF","names":["French Polynesia"],"tiles":[181],"codes":["PF"],"level":3,"near":["LB","AT","TJ","IR","HU","LV","NL","HR","PY","IN","ES","EG","IQ","GI","YE","GQ","US","NE","WF","LU","BM","BT","AR","IL","LR","DK","LS","PR","NO","MA","CF","BY"]},{"id":"PG","names":["Papua New Guinea"],"tiles":[182],"codes":["PG"],"level":2,"near":["AO","MA","BY","ME","LK","VU","IM","BF","AL","WS","GH","CN","BE","LY","TL","MV","CM","GM","MW","PT","VN","ZM","BJ","KG","MR","MN","LT","TT","BO","BM","GW","RO","TR","SX","KE","MD"]},{"id":"PH","names":["Philippines"],"tiles":[183],"codes":["PH"],"level":1,"near":["LI","HT","UA","RE","ET","RW","BH","MN","XK","WS","CV","MA","AW","SB","CW","LV","PK","AZ","GF","QA","IR","BM","DJ","NR","MZ","TM","TV","BY","MQ","IM","KN","NC","KP","CF","GS","AL"]},{"id":"PK","names":["Pakistan"],"tiles":[184],"codes":["PK"],"level":1,"near":["TM","SB","PH","MO","MG","BY","XK","SA","PN","GS","SX","AC","NZ","VG","GU","TV","MS","PM","CW","MQ","KY","CX","SH","CC","TC","BH","DJ","FK","MN","NR","CK","TA","EU","MR","AW","BD"]},{"id":"PL","names":["Poland"],"tiles":[185],"codes":["PL"],"level":1,"near":["CL","CZ","GL","GI","SK","SI","BG","RU","BT","KM","BM","WF","OM","SM","gbwls","CO","IR","AT","YT","FM","AR","US","DJ","LV","MM","BN","RE","EC","NU","NP","TO","MA","PF","GG","gbeng"]},{"id":"PM","names":["St. Pierre and Miquelon"],"tiles":[186],"codes":["PM"],"level":3,"near":["TM","TV","XK","AW","FM","KZ","SO","FJ","PW","GA","SB","MO","ER","CX","UN","BY","BW","GY","MP","AZ","AR","PN","SA","UZ","RW","NA","SV","DM","VG","TA","KY","MH","AC","TC","DJ","MS"]},{"id":"PN","names":["Pitcairn Islands"],"tiles":[187],"codes":["PN"],"level":3,"near":["AC","GS","VG","MS","NZ","KY","TA","SH","TC","FK","AI","CK","AU","TF","EU","TV","XK","GU","SA","CX","NR","TM","MO","BD","SB","CW","MP","MQ","GM","AO","UN","MR","MH","BY","BF"]},{"id":"PR","names":["Puerto Rico"],"tiles":[188],"codes":["PR"],"level":3,"near":["TH","PF","LB","AD","MD","RO","CM","US","GD","FR","SN","BJ","IE","BI","GM","MA","CZ","WF","BM","WS","BY","IM","SR","LA","MX","TV","BZ","TL","CG","CU","MV","ML"]},{"id":"PS","names":["Palestine"],"tiles":[189],"codes":["PS"],"level":2,"near":["EH","JO","AE","SY","NL","HU","SD","KW","YE","EG","IQ","SV","LV","PY","SL","LS","UZ","MW","TJ","BS","ST","NI","GH","HR","BO","MO","GY","SS","GQ","DM","KH","AS","KE","HN","NC","LU"]},{"id":"PT","names":["Portugal"],"tiles":[190],"codes":["PT"],"level":1,"near":["TL","ML","BJ","RO","SN","MA","WS","CN","CM","ME","VN","IM","MD","KG","HK","CG","LK","TR","AD","AO","AL","TW","ES","KN","MK","ZM","MW","TN","WF","BY","AF","BM","TO","TT"]},{"id":"PW","names":["Palau"],"tiles":[191],"codes":["PW"],"level":2,"near":["FM","SO","GT","LC","KZ","TV","AQ","XK","AR","AW","MP","UN","FJ","BW","TM","SE","SM","HN","NI","GA","BZ","DJ","IS","MO","SV","BD","UZ","gbsct","SL","GR","PM","AX","VC","DG","AZ"]},{"id":"PY","names":["Paraguay"],"tiles":[192],"codes":["PY"],"level":2,"near":["NL","HU","LU","HR","EG","YE","IQ","IN","TJ","SL","SV","LV","SD","AT","NE","GH","NI","BO","AR","HN","SY","PF","PS","LS","EH","TV","GM","SX","BY","UZ","JO","LB","KI","FJ","BF","IR"]},{"id":"QA","names":["Qatar"],"tiles":[193],"codes":["QA"],"level":1,"near":["BH","MG","MT","BY","IC","SX","PH","TV","LK","YT","VI","FM","BL","UY","JP","MA","DJ","WF","BW","RS","AW","SM","FJ","PK","gbeng","PM","KR","BQ","GG","PW","BM","gbwls","TO","LV","BT","AR"]},{"id":"RE","names":["Réunion"],"tiles":[194],"codes":["RE"],"level":3,"near":["XK","AW","PH","SO","HT","TV","FM","SB","SI","LI","RU","MP","LC","CZ","BG","SK","EU","UN","BZ","TM","NR","GU","BM","LV","TA","IR","FK","CK","GS","PW","AC","KY","TK","CL","NZ","GQ"]},{"id":"RO","names":["Romania","Chad"],"tiles":[195,222],"codes":["RO","TD"],"level":2,"near":["AD","MD","SN","ML","BB","MX","BJ","FR","PT","CG","IT","TL","MA","WS","CM","VN","BE","KG","GD","IE","IM","LK","BY","ME","VC","HK","CN","TK","AO","BA","WF","AF","BZ"]},{"id":"RS","names":["Serbia"],"tiles":[196],"codes":["RS"],"level":2,"near":["SG","ID","AM","TV","FJ","FM","TH","BY","KI","EE","US","FI","AW","BW","VI","GT","FO","CQ","DG","TM","SO","GD","PW","LR","MA","LT","UY","YT","MZ","BL","QA","BI","LK"]},{"id":"RU","names":["Russia"],"tiles":[197],"codes":["RU"],"level":1,"near":["SI","BG","SK","VE","LT","CZ","PL","CL","TH","AW","RE","GL","GI","TV","CO","FM","OM","FI","MM","gbwls","BM","BW","TM","GD","BQ","EC","XK","AM","MV","SO","MA","NO","SM","CK"]},{"id":"RW","names":["Rwanda"],"tiles":[198],"codes":["RW"],"level":2,"near":["UA","CV","AZ","CW","TM","XK","MO","AW","UZ","SB","HT","MU","SA","LI","NC","UN","KZ","SO","MP","PH","PW","DJ","TV","FM","BR","SE","BD","NR","LS","BS","PM","SV","ST","NI","CX","IS"]},{"id":"SA","names":["Saudi Arabia"],"tiles":[199],"codes":["SA"],"level":1,"near":["MO","BD","TM","CC","GU","EU","BR","CX","SB","ZM","NR","XK","MR","DM","MQ","PN","MS","GS","NZ","CW","AC","VG","SH","TC","KY","MP","BS","FK","CK","TA","AI","BZ","UN","KZ","SS","GP"]},{"id":"SB","names":["Solomon Islands"],"tiles":[200],"codes":["SB"],"level":2,"near":["XK","SA","MO","EU","GU","CX","NR","TM","BD","CW","MH","PN","NZ","GS","MS","VG","NA","UN","MP","AC","KY","SH","MR","TC","CK","TK","FK","TA","KZ","TV","AW","SO","AI","DM","MQ","TF"]},{"id":"SC","names":["Seychelles"],"tiles":[201],"codes":["SC"],"level":2,"near":["BY","LK","LV","MA","WF","KI","GH","ML","NA","DO","TV","HU","ZA","MD","US","SN","RO","MU","BM","AD","SR","BO","CM","BF","LR","WS","VC","BZ","TM","BD","GM","PW","NL","AX"]},{"id":"SD","names":["Sudan"],"tiles":[202],"codes":["SD"],"level":2,"near":["YE","EG","IQ","HU","NL","PY","IN","LV","HR","TJ","PS","EH","GH","BO","SY","GM","AE","JO","KW","AT","GQ","LU","BF","AO","LA","ZA","SV","AS","BY","BZ","TL","VU","LK","NE","MA","DO"]},{"id":"SE","names":["Sweden"],"tiles":[203],"codes":["SE"],"level":1,"near":["IS","AX","NC","NR","XK","MO","GA","PW","TM","BD","BS","AZ","SA","MP","BR","DM","TV","UN","CX","SO","BZ","SV","KZ","GY","NI","CV","EU","SB","BB","AC","HN","TC","PN","FM","TA","RW"]},{"id":"SG","names":["Singapore"],"tiles":[204],"codes":["SG"],"level":1,"near":["ID","RS","KI","VI","BL","CY","CQ","YT","JE","US","FJ","LU","gbeng","GG","JP","KR","BY","AR","FM","MT","PA","LR","TV","GE","AT","NU","FO","VA","PF","HU","BH","SC","LB","GT"]},{"id":"SH","names":["St. Helena"],"tiles":[205],"codes":["SH"],"level":3,"near":["TC","AI","MS","AC","VG","GS","PN","KY","FK","NZ","TA","CK","AU","EU","TF","TV","GU","XK","SA","NR","CX","TM","MO","SB","BD","MP","CW","MQ","MH","UN","SO","GM","AO","IS","MR"]},{"id":"SI","names":["Slovenia"],"tiles":[206],"codes":["SI"],"level":2,"near":["RU","BG","SK","LT","CZ","VE","PL","CL","RE","AW","GI","TH","GL","MM","TV","CO","FM","BM","FI","EC","BW","TM","gbwls","GD","NO","MV","OM","US","MA","BQ","AM","GT","SO"]},{"id":"SK","names":["Slovakia"],"tiles":[208],"codes":["SK"],"level":2,"near":["SI","RU","BG","PL","LT","VE","CZ","GL","CL","GI","CO","MM","TH","BM","TV","RE","EC","OM","AW","FM","gbwls","MA","WF","BT","BQ","BW","GD","LK","TM","US","FI","NO","SM"]},{"id":"SL","names":["Sierra Leone"],"tiles":[209],"codes":["SL"],"level":2,"near":["NI","HN","SV","UZ","NL","AR","PY","SY","LU","HU","LS","FM","SO","GA","AQ","IN","UN","IR","TV","FJ","KZ","PS","PW","IS","HR","EH","MP","IL","GQ","YE","GR","EG","TJ","TM","MO","IQ"]},{"id":"SM","names":["San Marino"],"tiles":[210],"codes":["SM"],"level":2,"near":["FM","YT","AR","CY","BL","LC","VI","KR","JP","FJ","GT","PW","TV","SO","gbeng","UY","BW","NP","DJ","AW","JE","FO","IL","AQ","GR","GG","gbwls","FI","KM","PL","VA","LU","DG","KZ","gbsct"]},{"id":"SN","names":["Senegal"],"tiles":[211],"codes":["SN"],"level":2,"near":["ML","RO","MD","AD","MX","IT","BJ","IE","CG","FR","PT","BB","TL","LK","CM","BE","GD","MA","ZM","KN","BY","VC","VN","WS","HK","NF","NG","LT","PE","NU","CN","IM","BT"]},{"id":"SO","names":["Somalia"],"tiles":[212],"codes":["SO"],"level":2,"near":["UN","FM","MP","AW","KZ","XK","TV","AQ","GT","FJ","PW","HN","LC","NI","AR","BW","MO","SV","gbsct","EU","GR","TM","IS","CX","BZ","SL","GU","CV","MH","TF","DJ","DG","CK","TA","UZ"]},{"id":"SR","names":["Suriname"],"tiles":[213],"codes":["SR"],"level":2,"near":["CR","BY","AZ","TG","MA","KP","SZ","TH","ZW","ER","CU","KH","TM","XK","NC","MW","GY","IM","TV","BD","ST","UG","VN","OM","US","CN","MN","LK","AX","BF","KG","WS","AO","ME","BM"]},{"id":"SS","names":["South Sudan"],"tiles":[214],"codes":["SS"],"level":2,"near":["KE","MW","BD","SA","NC","BY","MO","NR","GU","DM","CX","XK","BS","CW","TK","EU","SB","KH","ZM","AX","CV","GM","ST","PN","VU","AC","TC","NA","MH","BR","GS","MR","VG","CC","KY","AO"]},{"id":"ST","names":["São Tomé and Príncipe"],"tiles":[215],"codes":["ST"],"level":2,"near":["GY","NC","BO","TG","GH","AZ","BS","BY","MW","GA","TM","CC","DM","KE","BR","ZM","MQ","SA","ER","AX","BD","GW","GN","KH","ET","SR","SS","EH","LK","KP","JO","GF","ES","JM","PS"]},{"id":"SV","names":["El Salvador"],"tiles":[216],"codes":["SV"],"level":2,"near":["NI","HN","SL","LS","UZ","AR","NL","SY","PY","SO","HU","FM","UN","IS","LU","AQ","XK","TV","GA","IR","AW","EG","KZ","MP","IL","PS","YE","EH","IQ","PW","HR","CV","GR","MH","FJ","SE"]},{"id":"SX","names":["Sint Maarten"],"tiles":[217],"codes":["SX"],"level":3,"near":["BY","MG","BF","AO","GH","MA","GM","KI","BH","MN","VU","PY","LV","PN","NZ","BO","SH","TV","TC","GS","BQ","IM","NL","KY","VG","CK","AC","GW","HR","MS","HU","CO","TT","FK","AI","TA"]},{"id":"SY","names":["Syria"],"tiles":[218],"codes":["SY"],"level":2,"near":["SV","UZ","SL","EG","IR","YE","EH","IQ","LS","NI","PS","NL","AE","HU","HN","JO","GQ","PY","SD","KW","IN","DM","LV","MO","IS","ET","TJ","SA","HR","NC","ST","XK","TM","AZ","BD","RW"]},{"id":"SZ","names":["Eswatini"],"tiles":[219],"codes":["SZ"],"level":2,"near":["KP","MA","BY","KH","MN","TG","IM","SR","TV","TM","ME","AO","LK","VN","WS","XK","CN","ER","HK","GY","BM","MW","KG","LI","AL","NC","PN","TT","KY","VU","MQ","BD","VG","GS","BF","AC"]},{"id":"TA","names":["Tristan da Cunha"],"tiles":[220],"codes":["TA"],"level":3,"near":["AC","KY","PN","GS","FK","VG","MS","NZ","SH","CK","AI","TC","AU","TF","TV","EU","XK","GU","NR","SA","CX","TM","CW","MO","MP","BD","UN","SB","SO","AW","GM","IS","FJ","MQ","MH"]},{"id":"TC","names":["Turks and Caicos Islands"],"tiles":[221],"codes":["TC"],"level":3,"near":["SH","AI","AC","GS","VG","FK","MS","KY","PN","NZ","TA","CK","AU","EU","TF","TV","GU","XK","NR","SA","CX","TM","SB","MO","BD","CW","MP","MQ","MH","AO","IS","UN","MN","GM","MR"]},{"id":"TF","names":["French Southern Territories"],"tiles":[223],"codes":["TF"],"level":3,"near":["EU","AC","KY","FK","MS","TA","NZ","GS","PN","VG","SH","CK","TC","AI","XK","AU","GU","NR","CW","UN","MP","CX","MO","SO","TV","SA","MH","TM","AW","SB","CV","BD","BZ","IS","KZ"]},{"id":"TG","names":["Togo"],"tiles":[224],"codes":["TG"],"level":2,"near":["ST","BY","SZ","SR","TM","MA","ZW","GM","ES","KP","MU","CU","GN","GY","GW","GH","MN","AO","CW","BF","KE","BO","UG","VN","CN","TV","IM","MQ","MW","BD","ER","KH","GD","ME","SA"]},{"id":"TH","names":["Thailand"],"tiles":[225],"codes":["TH"],"level":1,"near":["CR","SR","LT","RU","GD","VE","RS","PR","SI","AM","BG","SK","FI","MA","TV","MV","BY","BW","UG","BM","MM","IM","BI","FO","US","CU","AL","MZ","CO","FM","TM","MN","WF","CN","AW"]},{"id":"TJ","names":["Tajikistan"],"tiles":[226],"codes":["TJ"],"level":2,"near":["HU","NL","YE","EG","IQ","PY","IN","HR","LU","PF","AT","NE","LS","SD","LB","LV","GH","BO","IR","PS","EH","SY","SL","GM","SV","JO","UZ","BY","GQ","AE","ES","NI","BF","AR","KI"]},{"id":"TK","names":["Tokelau"],"tiles":[227],"codes":["TK"],"level":3,"near":["XK","GP","MO","SB","BD","SA","BB","HT","LI","CW","BZ","GU","EU","BA","MR","BS","MP","SS","RO","NR","TM","NA","WS","MD","CX","AD","MW","AF","VC","CV","MH","DM","CG","PN","GD"]},{"id":"TL","names":["Timor-Leste"],"tiles":[228],"codes":["TL"],"level":2,"near":["MA","CN","VN","IM","KG","ME","HK","TR","AL","PT","LK","WS","WF","TN","MK","ES","AO","BM","TW","RO","BY","TO","ML","MV","GD","CM","TT","CG","MD","LV","SN","LT","AD","BJ"]},{"id":"TM","names":["Turkmenistan"],"tiles":[229],"codes":["TM"],"level":2,"near":["SA","MO","TV","XK","BR","CC","SB","CX","AW","KZ","MP","MR","BD","PN","SO","UN","MS","DM","MQ","AC","EU","FM","VG","GY","GS","PM","TA","KY","NZ","NR","CK","FK","GU","SH","NA","PW"]},{"id":"TN","names":["Tunisia"],"tiles":[230],"codes":["TN"],"level":2,"near":["HK","KG","IM","VN","ME","CN","MA","TR","AL","TL","ES","WF","MK","BM","WS","TT","PE","MV","AO","TW","LV","TO","BY","LK","AG","MN","LA","BT","NO","PT","AT","RO","MM"]},{"id":"TO","names":["Tonga"],"tiles":[231],"codes":["TO"],"level":2,"near":["MA","CN","IM","KG","VN","BM","ME","AL","TR","WS","HK","WF","TL","BY","TW","LK","AO","TN","ES","BH","MK","TT","MV","LV","MN","PT","LT","KP","LI","VE","NO","DK","CO"]},{"id":"TR","names":["Türkiye"],"tiles":[232],"codes":["TR"],"level":1,"near":["CN","KG","IM","MA","VN","ME","AL","HK","TN","TL","WF","ES","MK","WS","TO","BM","TW","BY","TT","LK","AO","MV","LV","PT","NO","MN","BT","KP","BH","GD","AM","GH","DK"]},{"id":"TT","names":["Trinidad and Tobago"],"tiles":[233],"codes":["TT"],"level":2,"near":["MA","AL","IM","CN","ME","KG","VN","WS","HK","BY","TR","BM","WF","MV","TN","TL","MN","AO","LK","TW","ES","TO","LV","LI","MW","SZ","MK","GH","AG","NO","KP","LT","VU"]},{"id":"TV","names":["Tuvalu"],"tiles":[234],"codes":["TV"],"level":2,"near":["FJ","FM","SO","AW","TM","DG","TA","FK","PN","CK","AC","XK","KY","MS","VG","GS","NZ","SH","BW","AI","MP","TC","UN","PW","GT","KZ","BY","LC","AR","AQ","AU","MO","DJ","CX"]},{"id":"TW","names":["Taiwan"],"tiles":[235],"codes":["TW"],"level":3,"near":["WS","MA","IM","AL","WF","CN","KG","TR","ME","VN","TL","BM","LI","HK","TO","TN","TT","HT","PT","LK","MK","ES","MV","DE","MN","CG","BY","RO","NO","CM","MD","KN"]},{"id":"TZ","names":["Tanzania"],"tiles":[236],"codes":["TZ"],"level":2,"near":["TM","SA","BD","MO","CC","EU","DM","XK","MR","KN","BR","CX","GU","AC","PN","NZ","NR","KY","ZM","NA","VG","TA","SH","GS","CW","KZ","MQ","MS","TC","CK","ZA","FK","MP","TF","AI","PM"]},{"id":"UA","names":["Ukraine"],"tiles":[237],"codes":["UA"],"level":1,"near":["RW","HT","LI","MZ","GF","PH","AZ","TK","TM","AW","MU","NU","ET","CV","DE","WS","CG","CF","CW","NC","SB","XK","US","MO","TV","LK","KN","MR","UZ","EE","RE","IR","BR","FM","BD"]},{"id":"UG","names":["Uganda"],"tiles":[238],"codes":["UG"],"level":2,"near":["MA","CN","VN","HK","ME","IM","GD","KG","ES","SR","TG","TL","AO","DE","TR","AL","ZW","LT","SZ","AG","TN","AM","MV","VE","BY","MZ","MM","WS","MK","LK","BM","MW","CG","PT","CO"]},{"id":"US","names":["United States","U.S. Outlying Islands"],"tiles":[241,239],"codes":["US","UM"],"level":1,"near":["TV","FM","LV","BY","NO","LR","FJ","AW","IE","SR","WF","NU","MA","AR","BM","GT","KI","CG","PF","SO","CL","RS","AQ","BW","SG","VI","IM","BT","KM","AT","PW","SC","DO"]},{"id":"UN","names":["United Nations"],"tiles":[240],"codes":["UN"],"level":3,"near":["SO","KZ","MP","XK","AW","FM","MO","EU","TV","AQ","HN","GU","NI","PW","CX","GT","TM","NR","CV","FJ","TF","SV","BZ","LC","BW","SA","SB","MH","IS","CK","gbsct","MS","NZ","AC","TA","FK"]},{"id":"UY","names":["Uruguay"],"tiles":[242],"codes":["UY"],"level":2,"near":["FM","IL","SM","SO","FJ","TV","GT","AW","LC","YT","AR","VI","PW","AQ","BL","KR","QA","FO","UN","CY","DJ","DG","RS","TM","KZ","FI","JE","BW","MP","XK","US","gbsct","JP","PA"]},{"id":"UZ","names":["Uzbekistan"],"tiles":[243],"codes":["UZ"],"level":2,"near":["NI","HN","SV","LS","SL","AR","SY","HU","FM","IR","NL","AZ","SO","IN","DJ","AQ","AW","RW","UN","PW","KZ","PS","TV","IS","TM","GA","EH","NC","MO","PY","LV","MP","IL","LC","YE","GR"]},{"id":"VA","names":["Vatican City"],"tiles":[244],"codes":["VA"],"level":2,"near":["CY","VI","YT","BL","NP","JP","JE","KR","GG","gbeng","FO","SM","AR","CQ","BT","NU","GE","SG","FM","ID","FJ","PW","US","DZ","NE","GT","LC","PL","TV","UY","IE","KM","GL","FI","LR"]},{"id":"VC","names":["St. Vincent and Grenadines"],"tiles":[245],"codes":["VC"],"level":2,"near":["BB","MD","TM","AD","BA","NF","BZ","ML","RO","GN","BR","SN","PW","MP","GD","TV","LK","BD","SA","TK","NG","MR","GT","MO","BY","XK","SE","CG","LT","CM","BJ","AF","AX","FM","SC"]},{"id":"VE","names":["Venezuela"],"tiles":[246],"codes":["VE"],"level":2,"near":["LT","MM","CO","EC","AM","RU","MA","SI","GD","MV","BG","SK","CN","AL","IM","LA","LK","BM","ME","TL","AO","VN","MR","NO","HK","GM","GW","TH","KG","BJ","WS","MN","TR","WF"]},{"id":"VG","names":["British Virgin Islands"],"tiles":[247],"codes":["VG"],"level":3,"near":["KY","GS","PN","AC","MS","SH","FK","NZ","TC","TA","AI","CK","AU","TF","EU","TV","GU","XK","SA","CX","NR","TM","CW","MO","SB","BD","MP","MQ","UN","GM","MR","SO","AO","AW","MN"]},{"id":"VI","names":["U.S. Virgin Islands"],"tiles":[248],"codes":["VI"],"level":3,"near":["YT","BL","CY","JP","KR","SM","JE","gbeng","FM","VA","GG","AR","NP","FO","LC","FJ","SG","GE","GT","UY","ID","CQ","TV","PW","FI","US","RS","BW","AW","QA","IL","IC","NU","DG"]},{"id":"VN","names":["Vietnam"],"tiles":[249],"codes":["VN"],"level":1,"near":["KG","CN","IM","MA","ME","HK","TR","TN","AL","ES","MK","TL","WF","BM","BY","LK","WS","AO","TO","TT","MV","LV","TW","PT","BT","RO","GD","MN","BO","NO","GH","ML"]},{"id":"VU","names":["Vanuatu"],"tiles":[250],"codes":["VU"],"level":2,"near":["BF","AO","LY","BY","MW","GM","GH","MA","MR","BO","GW","MU","SA","MV","ME","ZA","ZM","BD","TL","CC","NA","MN","KE","TM","IM","LK","AF","GU","PN","PG","GS","NR","CN","SX","AL","VN"]},{"id":"WF","names":["Wallis and Futuna"],"tiles":[251],"codes":["WF"],"level":3,"near":["MA","KG","CN","IM","VN","BM","TR","HK","TL","AL","WS","ME","TW","TN","LK","ES","BY","TO","LV","MK","TT","BT","BH","AT","NO","MV","NU","KP","CM","LI","GD","RO"]},{"id":"WS","names":["Samoa"],"tiles":[252],"codes":["WS"],"level":2,"near":["TW","MA","LI","IM","AL","HT","BM","ME","CN","TL","KG","WF","VN","TR","TT","PT","TO","HK","MV","LK","MN","KN","TN","BY","CG","MD","RO","MW","CM","BJ","AD","AO","LV","MR","LA"]},{"id":"XK","names":["Kosovo"],"tiles":[253],"codes":["XK"],"level":3,"near":["UN","EU","MP","GU","SO","MO","CX","NR","KZ","BD","AW","NZ","SB","AC","BZ","CK","TV","CW","MS","CV","TF","TA","GS","PN","SA","TM","FK","KY","VG","SH","MH","TC","PW","BB","IS","AI"]},{"id":"YE","names":["Yemen"],"tiles":[254],"codes":["YE"],"level":2,"near":["EG","IQ","HU","NL","PY","HR","TJ","IN","SD","LV","AT","SY","LU","GH","BO","PS","AE","EH","SV","NE","JO","GM","IR","PF","SL","LS","UZ","GQ","DO","LB","BY","NI","BF","ES","AO"]},{"id":"YT","names":["Mayotte"],"tiles":[255],"codes":["YT"],"level":3,"near":["BL","VI","CY","JP","KR","SM","gbeng","AR","FM","JE","FO","LC","GG","NP","VA","GE","UY","FJ","GT","FI","IL","SG","CQ","TV","BW","US","PW","AW","QA","IC","GI","ID","PL","GR","RS"]},{"id":"ZA","names":["South Africa"],"tiles":[256],"codes":["ZA"],"level":1,"near":["GM","VU","MR","TM","BF","SA","XK","AO","CX","BY","GU","TV","MO","NA","LT","EU","PN","GH","BW","MV","BD","GS","TA","GW","AC","MA","MS","SZ","FK","NZ","TC","CK","BA","SH","VG","MN"]},{"id":"ZM","names":["Zambia"],"tiles":[257],"codes":["ZM"],"level":2,"near":["CC","SA","MR","KN","BR","MQ","TM","MO","MW","DM","BD","JM","ML","VU","GP","BJ","ST","AO","KE","MN","ET","LY","LT","BS","LK","SN","SS","SB","CG","CX","GU","PT","MA","MV","NR","LI"]},{"id":"ZW","names":["Zimbabwe"],"tiles":[258],"codes":["ZW"],"level":2,"near":["BY","TG","SR","MA","CN","KP","UG","SZ","AL","LT","VN","GD","IM","MW","BH","ME","CR","LK","AO","ZM","WS","MZ","SX","ST","MN","ML","KG","TR","BD","VE","BM","TO","TM","GM","BF","GF"]},{"id":"gbeng","names":["England"],"tiles":[259],"codes":["gbeng"],"level":3,"near":["GE","GG","CQ","YT","BL","JP","CY","VI","FO","SM","BW","NP","KR","FM","FI","VA","SG","JE","GB","AR","LC","FJ","GT","TV","RS","QA","US","ID","PW","PL","NU","CR","LR","GL","TH"]},{"id":"gbsct","names":["Scotland"],"tiles":[260],"codes":["gbsct"],"level":3,"near":["SO","FM","UN","AW","AQ","TV","FJ","PW","BW","KZ","LC","MP","AR","XK","GT","BI","GR","GB","DJ","TM","SM","HN","MO","BZ","NI","DG","SB","FI","SV","CD","SL","MH","UY","UZ","US"]},{"id":"gbwls","names":["Wales"],"tiles":[261],"codes":["gbwls"],"level":3,"near":["BY","TV","BF","OM","DJ","SM","TM","KM","AZ","BG","PW","FM","IN","RU","BW","GL","PL","SK","MG","CZ","AW","XK","AO","PN","GI","GH","FJ","CO","SI","GW","SB","BD","FK","GS","MS","CK"]}];
+const byId=new Map(FLAGS.map(g=>[g.id,g]));
+const $=id=>document.getElementById(id);
+const ui={start:$('fq-start'),question:$('fq-question'),result:$('fq-result'),progress:$('fq-progress'),fill:$('fq-fill'),progressText:$('fq-progress-text'),scoreText:$('fq-score-text'),level:$('fq-level'),length:$('fq-length'),desc:$('fq-mode-description'),begin:$('fq-begin'),error:$('fq-load-error'),flag:$('fq-flag'),title:$('fq-question-title'),answers:$('fq-answers'),feedback:$('fq-feedback'),verdict:$('fq-verdict'),explanation:$('fq-explanation'),next:$('fq-next')};
+let round=[], history=[], cursor=0, locked=false, level=1, previousFirst=null, choices=[], tile=0, ready=false, completed=false;
+const rand=n=>Math.floor(Math.random()*n);
+function shuffled(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=rand(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;}
+const name=g=>g.names.join(' / ');
+function getPool(l){return FLAGS.filter(g=>g.level<=Math.min(l,3));}
+function describe(){
+ const l=Number(ui.level.value), pool=getPool(l);
+ if(l===4){ui.length.value='all';ui.length.disabled=true;}
+ else ui.length.disabled=false;
+ const msg=['','Familiar national flags','National flags from around the world','Countries, territories, regions and organizations','Every distinct geographic flag group'][l];
+ ui.desc.textContent=msg+' · '+pool.length+' possible questions.'+(l===4?' Full collection.':'');
+}
+function newQuestions(pool,n){
+ const a=shuffled(pool).slice(0,n);
+ if(a.length>1&&a[0].id===previousFirst){const j=1+rand(a.length-1);[a[0],a[j]]=[a[j],a[0]];}
+ return a;
+}
+function optionsFor(g,l){
+ const pool=getPool(l), allowed=new Set(pool.map(x=>x.id));
+ const near=g.near.filter(id=>allowed.has(id)&&id!==g.id).map(id=>byId.get(id));
+ const others=pool.filter(x=>x.id!==g.id);
+ const opts=[];
+ function pick(a){const available=a.filter(x=>x.id!==g.id&&!opts.some(y=>y.id===x.id));if(available.length)opts.push(available[rand(available.length)]);}
+ if(l>=2){pick(near.slice(0,6));pick(near.slice(0,18));}
+ else{pick(near.slice(0,10));pick(others);}
+ pick(others);while(opts.length<3)pick(others);
+ return shuffled([g,...opts]);
+}
+function setFlag(el,i){el.style.backgroundPosition=(i%16*100/15)+'% '+(Math.floor(i/16)*100/16)+'%';}
+function screen(s){for(const [k,el] of Object.entries({start:ui.start,question:ui.question,result:ui.result}))el.hidden=k!==s;}
+function progress(n,total){
+ const pct=total?Math.round(n/total*100):0;ui.fill.style.width=pct+'%';ui.progress.setAttribute('aria-valuenow',String(pct));
+}
+function start(pool=null){
+ if(!ready)return;
+ level=Number(ui.level.value);
+ const p=getPool(level), n=level===4||ui.length.value==='all'?p.length:Math.min(Number(ui.length.value),p.length);
+ round=newQuestions(pool||p,pool?pool.length:n);if(!round.length)return;
+ previousFirst=round[0].id;history=[];cursor=0;locked=false;completed=false;
+ screen('question');ui.scoreText.hidden=false;renderQuestion(true);
+}
+function focusAt(el){
+ el.focus({preventScroll:true});
+ const rect=el.getBoundingClientRect();
+ if(rect.top<85||rect.top>window.innerHeight*0.7)el.scrollIntoView({block:'start',behavior:'auto'});
+}
+function renderQuestion(focus){
+ locked=false;const g=round[cursor];tile=g.tiles[rand(g.tiles.length)];choices=optionsFor(g,level);
+ setFlag(ui.flag,tile);ui.flag.setAttribute('aria-label','Flag to identify');ui.progressText.textContent='FLAG '+(cursor+1)+' OF '+round.length;
+ ui.scoreText.textContent=history.filter(x=>x.correct).length+' CORRECT';progress(history.length,round.length);
+ ui.feedback.hidden=true;ui.next.hidden=true;ui.next.textContent=cursor===round.length-1?'SEE MY RESULTS':'NEXT FLAG';
+ ui.answers.replaceChildren();
+ for(const [i,opt] of choices.entries()){
+  const b=document.createElement('button');b.type='button';b.className='fq-answer';
+  const letter=document.createElement('span');letter.className='fq-letter';letter.textContent=String.fromCharCode(65+i);letter.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');label.className='fq-answer-name';label.textContent=name(opt);
+  b.append(letter,label);b.addEventListener('click',()=>answer(opt.id));ui.answers.append(b);
+ }
+ if(focus)focusAt(ui.title);
+}
+function answer(id){
+ if(locked||completed||!choices.some(x=>x.id===id))return;
+ locked=true;
+ const g=round[cursor], correct=id===g.id;
+ history.push({id:g.id,tile,choice:id,correct});
+ for(const [i,b] of Array.from(ui.answers.children).entries()){
+  const opt=choices[i];b.setAttribute('aria-disabled','true');
+  if(opt.id===g.id){b.classList.add('fq-correct');b.querySelector('.fq-letter').textContent='✓';b.setAttribute('aria-label',name(opt)+' — correct answer');}
+  else if(opt.id===id){b.classList.add('fq-wrong');b.querySelector('.fq-letter').textContent='×';b.setAttribute('aria-label',name(opt)+' — your incorrect answer');}
+ }
+ ui.feedback.dataset.state=correct?'correct':'wrong';
+ ui.verdict.textContent=correct?'Correct!':'Not quite.';
+ ui.explanation.textContent=(correct?'This flag represents ':'The correct answer is ')+name(g)+'.'+(g.names.length>1?' These entries share an identical or nearly indistinguishable flag design.':'');
+ ui.feedback.hidden=false;ui.next.hidden=false;ui.scoreText.textContent=history.filter(x=>x.correct).length+' CORRECT';progress(history.length,round.length);
+}
+function finish(partial=false){
+ if(completed)return;completed=true;screen('result');ui.scoreText.hidden=true;
+ const count=history.length, right=history.filter(h=>h.correct).length, wrong=history.filter(h=>!h.correct), pct=count?Math.round(right/count*100):0;
+ ui.progressText.textContent=partial?'ROUND ENDED':'ROUND COMPLETE';progress(count,round.length);
+ $('fq-final-score').textContent=count?pct+'%':'—';
+ $('fq-final-text').textContent=count?right+' of '+count+' answered correctly'+(partial?' · '+round.length+' scheduled':''):'No flags answered';
+ $('fq-correct').textContent=right;$('fq-incorrect').textContent=wrong.length;
+ $('fq-result-description').textContent=count?(pct===100?'Excellent work! Try a longer round or a harder difficulty.':pct>=75?'Well done. Review the flags you missed and see if you can improve.':'Every missed flag is a chance to learn. Review your answers and try again.'):'Choose a new round whenever you are ready.';
+ const review=$('fq-review');review.hidden=!wrong.length;review.open=false;$('fq-retry').hidden=!wrong.length;
+ $('fq-review-title').textContent='Review '+wrong.length+' missed flag'+(wrong.length===1?'':'s');
+ const list=$('fq-review-list');list.replaceChildren();
+ for(const h of wrong){
+  const item=document.createElement('div');item.className='fq-review-item';
+  const img=document.createElement('div');img.className='fq-flag';img.setAttribute('aria-hidden','true');setFlag(img,h.tile);
+  const text=document.createElement('div'), correct=document.createElement('strong'), guess=document.createElement('p');
+  correct.textContent=name(byId.get(h.id));guess.textContent='Your answer: '+name(byId.get(h.choice));text.append(correct,guess);item.append(img,text);list.append(item);
+ }
+ focusAt($('fq-result-title'));
+}
+ui.level.addEventListener('change',()=>{if(ui.length.disabled&&Number(ui.level.value)!==4)ui.length.value='25';describe();});
+ui.begin.addEventListener('click',()=>start());
+ui.next.addEventListener('click',()=>{if(!locked||completed)return;if(cursor===round.length-1)finish();else{cursor++;renderQuestion(true);}});
+$('fq-quit').addEventListener('click',()=>{if(!completed&&window.confirm('End this round and view your results?'))finish(true);});
+$('fq-replay').addEventListener('click',()=>start());
+$('fq-retry').addEventListener('click',()=>start(history.filter(x=>!x.correct).map(x=>byId.get(x.id))));
+$('fq-settings').addEventListener('click',()=>{screen('start');ui.progressText.textContent='WORLD FLAG QUIZ';ui.scoreText.hidden=true;progress(0,0);describe();ui.level.focus({preventScroll:true});});
+describe();
+const artwork=new Image();
+artwork.onload=()=>{ready=true;ui.begin.disabled=false;ui.begin.textContent='BEGIN THE QUIZ';};
+artwork.onerror=()=>{ui.error.hidden=false;ui.begin.textContent='FLAGS UNAVAILABLE';};
+artwork.src='../../assets/images/emoji-flag-quiz-flags.webp';
+})();
+
+</script>
+<!--
+Flag atlas derived from Google Noto Color Emoji bitmap glyphs, resized only by the browser.
+Source: https://github.com/googlefonts/noto-emoji
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: noto-emoji
+Source: https://github.com/googlefonts/noto-emoji
+Files-Excluded: fonts/*.ttf
+
+Files:     *
+Copyright: 2013-2017 Google Inc.
+           Arjen Nienhuis <a.g.nienhuis@gmail.com>
+License:   Apache-2.0
+
+Files:     fonts/*
+Copyright: 2013-2017 Google Inc.
+           Arjen Nienhuis <a.g.nienhuis@gmail.com>
+License:   SIL-1.1
+
+License:   Apache-2.0
+ Licensed under the Apache License, Version 2.0
+ https://www.apache.org/licenses/
+ .
+ On Debian systems, the complete text of the Apache License can be found in
+ /usr/share/common-licenses/Apache-2.0'.
+
+License:   SIL-1.1
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+ .
+ This license is copied below, and is also available with a FAQ at:
+ http://scripts.sil.org/OFL
+ .
+ —————————————————————————————-
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ —————————————————————————————-
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to,deleting,
+ or substituting — in part or in whole — any of the components of the
+ Original Version, by changing formats or by porting the Font Software
+ to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or in
+ the appropriate machine-readable metadata fields within text or binary
+ files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+-->
+</body>
+</html>

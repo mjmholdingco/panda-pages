@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Philosopher Are You? A Philosophy Personality Quiz | Panda Pages</title>
+<meta name="description" content="Discover which of 20 philosophers best matches your worldview. Take a thoughtful 36-question philosophy quiz on ethics, knowledge, purpose, freedom and the good life.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pandapages.org/blog/philosopher-quiz/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Panda Pages">
+<meta property="og:title" content="Which Philosopher Are You? A Philosophy Personality Quiz">
+<meta property="og:description" content="Discover which of 20 philosophers best matches your worldview. Take a thoughtful 36-question philosophy quiz on ethics, knowledge, purpose, freedom and the good life.">
+<meta property="og:image" content="https://pandapages.org/assets/images/philosopher-quiz-banner.webp">
+<meta property="og:url" content="https://pandapages.org/blog/philosopher-quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:section" content="Philosophy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/article.css">
+<style>
+  /* Keep the opening word together on this page instead of using a drop cap. */
+  .ar-introduction > .ar-opening::first-letter {
+    float: none;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+  }
+
+  /* Compact sidebar presentation when it stacks below the article. */
+  @media (max-width: 700px) {
+    .ar-right-sidebar .ar-sidebar-ad {
+      width: min(100%, 300px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .ar-left-sidebar .ar-related-card strong {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (max-width: 450px) {
+    /* Keep the third related story the same width as the other cards. */
+    .ar-left-sidebar > .ar-side-section:first-child
+    .ar-related-card:last-of-type {
+      grid-column: auto;
+    }
+  }
+
+/* Page-specific quiz styles. The shared article stylesheets remain unchanged. */
+.ar-article .pq {
+  --pq-paper:#f7f4ee; --pq-ink:#302f29; --pq-muted:#787369; --pq-accent:#988264; --pq-line:#d8d3c8;
+  box-sizing:border-box;
+  margin:28px 0 40px;
+  padding:clamp(17px,3vw,30px);
+  background:var(--pq-paper);
+  border:1px solid var(--pq-line);
+  color:var(--pq-ink);
+  font:400 13px/1.65 var(--ar-sans);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.pq *, .pq *::before, .pq *::after {box-sizing:border-box}
+.pq [hidden] {display:none!important}
+.pq button {font:600 11px/1.35 var(--ar-sans); letter-spacing:.045em; cursor:pointer; min-height:44px; border-radius:0; color:var(--pq-ink); background:none; border:1px solid var(--pq-line); padding:11px 17px; max-width:100%; overflow-wrap:anywhere}
+.pq button:hover {border-color:var(--pq-accent); background:#eee8dd}
+.pq button:focus-visible, .pq input:focus-visible + span, .pq summary:focus-visible {outline:2px solid var(--pq-accent); outline-offset:3px}
+.pq button:disabled {opacity:.42; cursor:not-allowed}
+.pq button.pq-primary {background:var(--pq-ink); color:#fff; border-color:var(--pq-ink)}
+.pq button.pq-primary:not(:disabled):hover {background:#4c493f}
+.pq .pq-top {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+.pq .pq-kicker {font:700 9px/1.5 var(--ar-sans); text-transform:uppercase; letter-spacing:.13em; color:var(--pq-accent); margin:0}
+.pq .pq-progress {height:3px;background:var(--pq-line);margin-bottom:25px;overflow:hidden}
+.pq .pq-progress span {display:block;height:100%;background:var(--pq-accent);width:0}
+.pq .pq-intro h3, .pq .pq-question-title, .pq .pq-result-title {font:500 clamp(29px,3vw,39px)/1.13 var(--ar-serif); letter-spacing:-.015em; margin:0 0 16px; color:var(--pq-ink); text-wrap:balance}
+.pq p {margin:0 0 15px}
+.pq .pq-note {font-size:11px; color:var(--pq-muted); line-height:1.7; margin-top:15px}
+.pq .pq-question {padding:0; border:0; margin:0; min-width:0}
+.pq .pq-question legend {width:100%; padding:0; margin-bottom:18px}
+.pq .pq-statements {display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:17px}
+.pq .pq-statement {border:1px solid var(--pq-line); padding:14px; min-width:0; background:#fffdf7}
+.pq .pq-letter {display:inline-block; color:var(--pq-accent); font:700 10px/1.2 var(--ar-sans); letter-spacing:.12em; margin-bottom:9px}
+.pq .pq-statement p {margin:0;color:var(--pq-ink); font-size:13px; line-height:1.65}
+.pq .pq-scale {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px; margin-bottom:10px}
+.pq .pq-choice {position:relative; cursor:pointer; min-width:0}
+.pq .pq-choice input {position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+.pq .pq-choice span {display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; min-height:61px; padding:7px 3px; border:1px solid var(--pq-line); background:transparent; color:var(--pq-muted); font-size:10px; line-height:1.25}
+.pq .pq-choice span b {font-size:12px; color:var(--pq-ink)}
+.pq .pq-choice:hover span {border-color:var(--pq-accent)}
+.pq .pq-choice input:checked + span {color:#fff; background:var(--pq-ink); border-color:var(--pq-ink)}
+.pq .pq-choice input:checked + span b {color:#fff}
+.pq .pq-nav {display:flex; justify-content:space-between; gap:9px; margin-top:20px}
+.pq .pq-result-top {display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;align-items:start; margin:10px 0 24px}
+.pq .pq-portrait {width:100%;aspect-ratio:1;position:relative;background-color:#d9c7aa;background-repeat:no-repeat;background-size:500% 200%; display:grid;place-items:center;overflow:hidden}
+.pq .pq-portrait span {font:500 30px/1.12 var(--ar-serif);text-align:center;padding:14px; color:#302f29}
+.pq .pq-result-top h3 {font:500 clamp(29px,3vw,42px)/1.05 var(--ar-serif);margin:4px 0 8px; text-wrap:balance}
+.pq .pq-result-top p {font-size:12px;line-height:1.65}
+.pq .pq-score {font:600 23px/1.15 var(--ar-serif); color:var(--pq-ink);margin-top:10px}
+.pq .pq-section-title {font:500 25px/1.2 var(--ar-serif);margin:24px 0 12px;padding-top:16px;border-top:1px solid var(--pq-line)}
+.pq .pq-ranked {list-style:none;padding:0;margin:0}
+.pq .pq-ranked li {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--pq-line)}
+.pq .pq-ranked li strong {font-weight:600;font-size:13px}
+.pq .pq-ranked li small {display:block;color:var(--pq-muted);font-size:10px}
+.pq .pq-ranked-meter {height:3px;grid-column:1/-1;background:var(--pq-line)}
+.pq .pq-ranked-meter i {display:block;height:100%;background:var(--pq-accent)}
+.pq .pq-dim {margin:13px 0}
+.pq .pq-dim-title {font:600 11px/1.4 var(--ar-sans);margin:0 0 6px}
+.pq .pq-dim-labels {display:flex;justify-content:space-between;gap:10px;color:var(--pq-muted);font-size:10px;line-height:1.4}
+.pq .pq-track {position:relative;height:5px;background:var(--pq-line);margin:8px 0}
+.pq .pq-track::after {content:"";position:absolute;left:50%;height:9px;top:-2px;width:1px;background:#a69f93}
+.pq .pq-marker {position:absolute;width:12px;height:12px;top:-3.5px;background:var(--pq-ink);border-radius:50%;transform:translateX(-50%);z-index:1}
+.pq details {margin-top:15px}
+.pq summary {cursor:pointer;font-weight:600;font-size:12px;padding:10px 0}
+.pq .pq-reading {background:#eee9df;padding:14px;margin-top:20px}
+.pq .pq-reading p:last-child {margin:0}
+.pq .pq-restart {margin-top:24px}
+.pq .pq-result-description {font-size:13px;line-height:1.8}
+.pq .pq-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pq .pq-alert {border-left:2px solid var(--pq-accent);padding:10px 12px;background:#eee9df;margin:15px 0}
+@media(max-width:480px){
+  .ar-article .pq {padding:14px}
+  .pq .pq-statements {grid-template-columns:1fr}
+  .pq .pq-statement {padding:11px}
+  .pq .pq-statement p {font-size:12px}
+  .pq .pq-choice span {font-size:9px; min-height:57px}
+  .pq .pq-choice span b {font-size:11px}
+  .pq .pq-result-top {grid-template-columns:1fr;gap:13px}
+  .pq .pq-portrait {width:min(100%,240px);margin:auto}
+}
+@media(prefers-reduced-motion:reduce){.pq *{scroll-behavior:auto}}
+</style>
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Which Philosopher Are You? A Philosophy Personality Quiz",
+  "description": "Discover which of 20 philosophers best matches your worldview. Take a thoughtful 36-question philosophy quiz on ethics, knowledge, purpose, freedom and the good life.",
+  "mainEntityOfPage": "https://pandapages.org/blog/philosopher-quiz/",
+  "image": [
+    "https://pandapages.org/assets/images/philosopher-quiz-banner.webp"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Panda Pages"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Panda Pages",
+    "url": "https://pandapages.org/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<!-- SHARED SITE HEADER -->
+<header class="site-header">
+  <a href="../../" class="brand" aria-label="Panda Pages Home">
+    <img src="../../assets/images/logo.webp" alt="Panda Pages">
+  </a>
+
+  <button class="menu-toggle" type="button"
+    aria-label="Open navigation menu"
+    aria-controls="main-nav" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+    <a href="../../">HOME</a>
+    <a href="../../reading-challenges/">READING CHALLENGES</a>
+    <a href="../../free-stuff/">FREE STUFF</a>
+    <a href="../../games/">GAMES</a>
+    <a href="../" class="active" aria-current="page">BLOG</a>
+    <a href="../../about/">ABOUT</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- JOURNAL HERO -->
+  <section class="ar-hero" aria-label="Panda Pages Journal">
+    <div class="ar-hero-content">
+      <p class="ar-hero-kicker">THE JOURNAL</p>
+      <h2>Panda Pages</h2>
+      <p class="ar-hero-subtitle">
+        Exploring books, history, ideas, and the
+        endless pursuit of knowledge.
+      </p>
+    </div>
+
+    <div class="ar-hero-bottom">
+      <span>READ</span>
+      <span class="ar-hero-line"></span>
+      <span>EXPLORE</span>
+      <span class="ar-hero-line"></span>
+      <span>DISCOVER</span>
+    </div>
+  </section>
+
+  <!-- ARTICLE HEADER -->
+  <section class="ar-header">
+    <div class="ar-wide">
+      <nav class="ar-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">HOME</a>
+        <span>/</span>
+        <a href="../">THE JOURNAL</a>
+        <span>/</span>
+        <span>PHILOSOPHY</span>
+      </nav>
+
+      <div class="ar-heading">
+        <p class="ar-kicker">PHILOSOPHY · INTERACTIVE QUIZ</p>
+
+        <h1>
+          Which Philosopher Are You?
+          <em>A Philosophy Personality Quiz</em>
+        </h1>
+
+        <p class="ar-deck">
+          Explore how you think about knowledge, morality, freedom and meaning, and discover the philosophers whose ideas most closely resemble your own.
+        </p>
+
+        <div class="ar-byline">
+          <span>BY PANDA PAGES</span>
+          <span class="ar-byline-mark">✳</span>
+          <span>THE JOURNAL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD IMAGE -->
+  <figure class="ar-lead-image ar-wide">
+    <img
+      src="../../assets/images/philosopher-quiz-banner.webp"
+      alt="Editorial illustration for the Which Philosopher Are You quiz"
+      width="2000"
+      height="500"
+      fetchpriority="high"
+    >
+  </figure>
+
+  <!-- THREE-COLUMN ARTICLE LAYOUT -->
+  <div class="ar-page-grid">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="ar-left-sidebar"
+      aria-label="Explore more from Panda Pages">
+
+      <section class="ar-side-section">
+        <div class="ar-side-heading">
+          <span>FROM THE JOURNAL</span>
+          <span>✳</span>
+        </div>
+
+        <a class="ar-related-card" href="../philosophy-overview/">
+          <img src="../../assets/images/philosophy-overview.webp" alt="Illustration for A Bird’s-Eye View of Philosophy"
+            width="1600" height="1000" loading="lazy">
+          <span class="ar-related-category">PHILOSOPHY</span>
+          <strong>A Bird’s-Eye View of Philosophy</strong>
+          <span class="ar-related-action">READ STORY ↗</span>
+        </a>
+
+        <a class="ar-related-card" href="../the-righteous-mind/">
+          <img src="../../assets/images/the-righteous-mind.webp" alt="Illustration for The Righteous Mind"
+            width="1600" height="1000" loading="lazy">
+          <span class="ar-related-category">10-MINUTE SUMMARY</span>
+          <strong>The Righteous Mind</strong>
+          <span class="ar-related-action">READ STORY ↗</span>
+        </a>
+
+        <a class="ar-related-card" href="../as-a-man-thinketh/">
+          <img src="../../assets/images/as-a-man-thinketh.webp" alt="Illustration for As a Man Thinketh"
+            width="1600" height="1000" loading="lazy">
+          <span class="ar-related-category">10-MINUTE SUMMARY</span>
+          <strong>As a Man Thinketh</strong>
+          <span class="ar-related-action">READ STORY ↗</span>
+        </a>
+
+        <a class="ar-side-all" href="../">
+          VIEW ALL ARTICLES <span>↗</span>
+        </a>
+      </section>
+
+      <section class="ar-side-promo">
+        <p class="ar-promo-eyebrow">PANDA PAGES</p>
+        <span class="ar-promo-ornament">✳</span>
+
+        <h2>Make room for <em>new perspectives.</em></h2>
+
+        <p>
+          Explore books and ideas that challenge
+          the way you see the world.
+        </p>
+
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+          EXPLORE BOOKS <span>↗</span>
+        </a>
+      </section>
+
+      <section class="ar-side-section ar-side-links">
+        <div class="ar-side-heading">
+          <span>EXPLORE PANDA PAGES</span>
+          <span>↗</span>
+        </div>
+
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+          Book Finder <span>↗</span>
+        </a>
+
+        <a href="../../free-stuff/">
+          Free Resources <span>↗</span>
+        </a>
+
+        <a href="../../games/">
+          Games & Quizzes <span>↗</span>
+        </a>
+
+        <a href="../../about/">
+          About Panda Pages <span>↗</span>
+        </a>
+      </section>
+    </aside>
+
+    <!-- MAIN ARTICLE -->
+    <article class="ar-article" id="article">
+
+      <div class="ar-prose ar-introduction">
+        <p class="ar-opening">Find out which philosopher comes closest to your way of seeing the world.</p>
+        <p>Answer 36 questions about life, morality, freedom and what you believe to be true. Your answers will be compared with the ideas of 20 philosophers from different eras and traditions.</p>
+        <p>No knowledge of philosophy is needed, and there are no right or wrong answers.</p>
+      </div>
+
+      <section class="ar-chapter" id="quiz">
+        <p class="ar-chapter-kicker">THE QUESTIONNAIRE</p>
+        <h2>Find Your Philosopher</h2>
+        <div class="pq" id="philosophy-quiz" aria-label="Interactive philosophy questionnaire">
+          <div class="pq-top">
+            <p class="pq-kicker" id="pq-progress-text">36 QUESTIONS</p>
+            <p class="pq-kicker">PANDA PAGES JOURNAL</p>
+          </div>
+          <div class="pq-progress" id="pq-progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><span id="pq-progress-fill"></span></div>
+          <div class="pq-intro" id="pq-start">
+            <h3>Every answer has a reason.</h3>
+            <p>Choose the perspective that feels closer to your own. Each question offers two different ways of approaching a real philosophical problem, with five levels of preference.</p>
+            <p>Allow about 7–10 minutes. You can go back and change answers at any point before seeing your results.</p>
+            <button class="pq-primary" type="button" id="pq-begin">BEGIN THE QUIZ <span aria-hidden="true">↗</span></button>
+            <p class="pq-note">Your responses remain in this page while you take the quiz. Nothing is submitted to a server.</p>
+          </div>
+          <div id="pq-question-screen" hidden>
+            <fieldset class="pq-question">
+              <legend class="pq-question-title" id="pq-question-title" tabindex="-1"></legend>
+              <div class="pq-statements">
+                <div class="pq-statement"><span class="pq-letter">PERSPECTIVE A</span><p id="pq-a"></p></div>
+                <div class="pq-statement"><span class="pq-letter">PERSPECTIVE B</span><p id="pq-b"></p></div>
+              </div>
+              <p class="pq-note">Which perspective is closer to yours?</p>
+              <div class="pq-scale">
+                <label class="pq-choice"><input name="pq-answer" type="radio" value="-2" aria-label="Strongly prefer A"><span><b>A</b>Strongly</span></label>
+                <label class="pq-choice"><input name="pq-answer" type="radio" value="-1" aria-label="Lean toward A"><span><b>A</b>Lean</span></label>
+                <label class="pq-choice"><input name="pq-answer" type="radio" value="0" aria-label="Both, mixed or unsure"><span><b>Both</b>Mixed</span></label>
+                <label class="pq-choice"><input name="pq-answer" type="radio" value="1" aria-label="Lean toward B"><span><b>B</b>Lean</span></label>
+                <label class="pq-choice"><input name="pq-answer" type="radio" value="2" aria-label="Strongly prefer B"><span><b>B</b>Strongly</span></label>
+              </div>
+            </fieldset>
+            <div class="pq-nav">
+              <button type="button" id="pq-back" disabled>BACK</button>
+              <button type="button" class="pq-primary" id="pq-next" disabled>NEXT QUESTION</button>
+            </div>
+          </div>
+          <div id="pq-result" hidden>
+            <h3 class="pq-result-title" id="pq-result-header" tabindex="-1"></h3>
+            <p class="pq-alert" id="pq-mixed-notice" hidden></p>
+            <div id="pq-specific-result">
+            <div class="pq-result-top">
+              <div class="pq-portrait" id="pq-portrait" role="img"><span aria-hidden="true"></span></div>
+              <div>
+                <p class="pq-kicker">CLOSEST PROFILE</p>
+                <h3 id="pq-name"></h3>
+                <p id="pq-school"></p>
+                <div class="pq-score" id="pq-fit"></div>
+                <p class="pq-note">Editorial similarity score</p>
+              </div>
+            </div>
+            <p class="pq-result-description" id="pq-description"></p>
+            <h4 class="pq-section-title">Where your views overlap</h4>
+            <p id="pq-overlap"></p>
+            <p id="pq-tension"></p>
+            <h4 class="pq-section-title">Your closest thinkers</h4>
+            <ol class="pq-ranked" id="pq-near"></ol>
+            <details><summary>Compare all 20 philosophers</summary><ol class="pq-ranked" id="pq-all" start="5"></ol></details>
+            </div>
+            <h4 class="pq-section-title">Your philosophical tendencies</h4>
+            <p class="pq-note">Each marker shows your average preference across three contrasting questions. Neither end of a scale is inherently better.</p>
+            <div id="pq-dimensions"></div>
+            <div class="pq-reading" id="pq-reading">
+              <p class="pq-kicker">A PLACE TO BEGIN READING</p><p id="pq-reading-title"></p>
+            </div>
+            <p class="pq-note">These scores are comparisons with interpretive profiles, not probabilities, diagnoses, or measurements of how accurately a philosopher would agree with you. The portraits are original artistic interpretations; some ancient figures have no reliable contemporary likeness.</p>
+            <button type="button" id="pq-restart" class="pq-restart">TAKE THE QUIZ AGAIN</button>
+          </div>
+          <noscript><p>This questionnaire needs JavaScript enabled. The article below remains available without it.</p></noscript>
+        </div>
+      </section>
+
+      <figure class="ar-inline-image">
+        <img src="../../assets/images/philosopher-quiz-worldview.webp"
+          alt="Editorial illustration accompanying the philosophy quiz article"
+          width="1500" height="1000" loading="lazy" decoding="async">
+      </figure>
+
+      <section class="ar-chapter" id="how-it-works">
+        <p class="ar-chapter-kicker">THE IDEAS BEHIND THE QUIZ</p>
+        <h2>How the Philosophy Quiz Works</h2>
+        <p>One answer rarely reveals an entire worldview. A person can be skeptical about ultimate reality while holding firm ethical convictions, or value personal autonomy while making their relationships a central part of life. This questionnaire therefore considers twelve separate dimensions of philosophical outlook.</p>
+        <p>Three questions investigate each dimension. The perspectives are presented in alternating orientations so that repeatedly choosing the same side does not automatically produce a particular philosopher. Your responses are averaged into twelve scores, and the resulting pattern is compared with all twenty philosopher profiles.</p>
+        <aside class="ar-inline-ad" aria-label="Explore the Panda Pages Reading Challenges">
+          <a href="../../reading-challenges/">
+            <img src="../../assets/images/readingchallengesbanner.webp"
+              alt="Explore the Panda Pages Reading Challenges"
+              width="1200" height="300" loading="lazy">
+          </a>
+        </aside>
+        <p>The comparison weighs the direction of your preferences most heavily and also considers the distance between your answers and each profile. This helps prevent an unexpressive middle-of-the-road profile from automatically winning. A mixed response is legitimate, and a close result is identified as such rather than treated as a definitive answer.</p>
+        <p>Questions touch on <strong>knowledge and certainty, identity and reality, ethical principles and human flourishing, desire and agency, meaning and relationships, social ideals and philosophical practice.</strong> They are designed to distinguish competing approaches without presenting one as the obvious good choice.</p>
+      </section>
+
+      <section class="ar-chapter" id="thinkers">
+        <p class="ar-chapter-kicker">PHILOSOPHICAL TRADITIONS</p>
+        <h2>Who Could You Match With?</h2>
+        <p>The twenty possible results span ancient Greece, Rome, China and India, the European Enlightenment, nineteenth-century philosophy and twentieth-century existential thought. Some thinkers share a tradition while emphasizing different aspects of it.</p>
+        <p><strong>Ancient Greek and Roman philosophy:</strong> Socrates, Plato, Aristotle, Epicurus, Epictetus and Marcus Aurelius. Their approaches range from ethical inquiry and virtue to pleasure, knowledge and Stoic self-discipline.</p>
+        <p><strong>Asian philosophical traditions:</strong> Confucius, Laozi, Gautama Buddha and Adi Shankara. These profiles distinguish relational ethics, Daoist naturalness, Buddhist teachings on non-self and suffering, and Advaita Vedanta’s nondual understanding of reality.</p>
+        <figure class="ar-inline-image">
+          <img src="../../assets/images/philosopher-quiz-thinkers.webp"
+            alt="Editorial illustration accompanying the philosophy quiz article"
+            width="1500" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <p><strong>Early modern and Enlightenment thought:</strong> René Descartes, Baruch Spinoza, David Hume, Immanuel Kant and Mary Wollstonecraft. Among their central concerns are the foundations of knowledge, nature, moral obligation, individual freedom and equality.</p>
+        <p><strong>Modern philosophy:</strong> John Stuart Mill, Søren Kierkegaard, Friedrich Nietzsche, Jean-Paul Sartre and Simone de Beauvoir. Their writings raise questions about wellbeing, faith, inherited values, responsibility, freedom and social conditions.</p>
+      </section>
+
+      <aside class="ar-inline-ad" aria-label="Advertisement">
+        <span class="ar-ad-label">ADVERTISEMENT</span>
+        <a href="https://liveultimate.com/discount/9h?afmc=9h&amp;redirect=%2F%3Fafmc%3D9h"
+          target="_blank" rel="sponsored noopener noreferrer">
+          <img src="../../assets/images/liveultimatebanner.webp" alt="Live Ultimate advertisement"
+            width="1200" height="300" loading="lazy">
+        </a>
+      </aside>
+
+      <section class="ar-conclusion" id="interpret">
+        <p class="ar-chapter-kicker">A FINAL REFLECTION</p>
+        <h2>What Your Result Really Means</h2>
+        <p>A closest match is a recommendation for further inquiry, not a fixed identity. Two philosophers can agree on some questions and disagree sharply on others. Your comparison may contain a mixture of Stoic, existentialist, rationalist, empiricist or religious perspectives, and your views may change over time.</p>
+        <p>The profiles are informed by historical texts and scholarly accounts, including the Stanford Encyclopedia of Philosophy’s entries on the individual thinkers and traditions. The weighting and questionnaire are original editorial interpretations designed for exploration, not a scientifically validated psychological instrument. Some historical positions do not map neatly onto modern questions.</p>
+        <p>The most interesting result may be the philosopher with whom you disagree. Reading beyond your own convictions is one of the rewards of philosophy.</p>
+      </section>
+
+      <div class="ar-article-end">
+        <span></span>
+        <span>✳</span>
+        <span></span>
+      </div>
+
+      <div class="ar-author">
+        <p>FROM THE PANDA PAGES JOURNAL</p>
+        <h2>For the endlessly curious.</h2>
+        <span>
+          Panda Pages celebrates books,
+          meaningful ideas, and the
+          lifelong pursuit of knowledge.
+        </span>
+      </div>
+
+    </article>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="ar-right-sidebar"
+      aria-label="Featured resources and advertisements">
+
+      <div class="ar-right-sticky">
+
+        <section class="ar-side-section" aria-label="Panda Pages">
+          <div class="ar-sidebar-ad">
+            <a href="../../" aria-label="Panda Pages Home">
+              <img src="../../assets/images/logosquare.webp" alt="Panda Pages logo"
+                width="600" height="600" loading="lazy" style="background: transparent;">
+            </a>
+          </div>
+        </section>
+
+        <section class="ar-book-promo">
+          <p class="ar-promo-eyebrow">THE BOOK COLLECTION</p>
+
+          <h2>
+            Looking for your
+            <em>next great read?</em>
+          </h2>
+
+          <p>
+            Explore books across genres
+            and discover something
+            worth opening.
+          </p>
+
+          <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+            EXPLORE BOOKS <span>↗</span>
+          </a>
+        </section>
+
+        <section class="ar-side-section" aria-label="Panda Pages publication">
+          <span class="ar-ad-label">FROM PANDA PAGES</span>
+          <div class="ar-sidebar-ad">
+            <a href="https://www.amazon.com/dp/B0HSK9B6W9" target="_blank" rel="noopener noreferrer">
+              <img src="../../assets/images/dailyreflectionjournal.webp" alt="Daily Reflection Journal" loading="lazy">
+            </a>
+          </div>
+        </section>
+
+        <section class="ar-side-section ar-side-contents">
+          <div class="ar-side-heading">
+            <span>IN THIS ARTICLE</span>
+            <span>↗</span>
+          </div>
+
+          <nav aria-label="Article contents">
+            <a href="#quiz">Find Your Philosopher</a>
+            <a href="#how-it-works">How the Quiz Works</a>
+            <a href="#thinkers">Who Could You Match With?</a>
+            <a href="#interpret">What Your Result Means</a>
+          </nav>
+        </section>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- BOTTOM PROMOTION -->
+  <section class="ar-bottom-promo">
+    <div class="ar-wide ar-bottom-grid">
+
+      <div>
+        <p class="ar-kicker">BEYOND THE ARTICLE</p>
+
+        <h2>
+          Keep your curiosity
+          <em>alive.</em>
+        </h2>
+
+        <p>
+          Discover more thoughtful articles
+          and find books that inspire
+          your next adventure.
+        </p>
+      </div>
+
+      <div class="ar-bottom-links">
+        <a href="../">
+          EXPLORE THE JOURNAL <span>↗</span>
+        </a>
+
+        <a href="https://thoughtwatching.com" target="_blank" rel="noopener">
+          FIND YOUR NEXT BOOK <span>↗</span>
+        </a>
+
+        <a href="../../reading-challenges/">
+          READING CHALLENGES <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- SHARED FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <a href="../../" class="footer-brand"
+      aria-label="Book Collection Home">
+      <img src="../../assets/images/logo.webp" alt="Book Collection">
+    </a>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../../">HOME</a>
+      <a href="https://thoughtwatching.com" target="_blank" rel="noopener">BOOK FINDER</a>
+      <a href="../../reading-challenges/">READING CHALLENGES</a>
+      <a href="../../about/">ABOUT</a>
+    </nav>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      © <span id="current-year"></span>
+      BOOK COLLECTION. ALL RIGHTS RESERVED.
+    </p>
+
+    <p class="affiliate-disclosure">
+      As an Amazon Associate I earn from qualifying purchases.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // MOBILE NAVIGATION
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // COPYRIGHT YEAR
+  document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+</script>
+
+<script>
+const dimensions = [
+  {name:"How you seek knowledge",low:"Experience",high:"Reason and first principles"},
+  {name:"How you approach certainty",low:"Provisional skepticism",high:"Foundational understanding"},
+  {name:"The nature of the self",low:"Changing, situated self",high:"Enduring inner self"},
+  {name:"The nature of reality",low:"Immanent or natural",high:"Transcendent or spiritual"},
+  {name:"Moral judgment",low:"Consequences and context",high:"Principles and duties"},
+  {name:"The good life",low:"Wellbeing and enjoyment",high:"Virtue and character"},
+  {name:"Attitude to desire",low:"Simplicity and restraint",high:"Ambition and expression"},
+  {name:"Response to circumstances",low:"Acceptance and understanding",high:"Transformation and agency"},
+  {name:"The source of meaning",low:"Created or chosen",high:"Discovered or given"},
+  {name:"Relationship to others",low:"Independence and autonomy",high:"Relational responsibility"},
+  {name:"Social ideals",low:"Preserving inherited order",high:"Equality and reform"},
+  {name:"Philosophy in practice",low:"Contemplation and inner work",high:"Engagement and action"}
+];
+// Each item compares two defensible perspectives, not two moral caricatures.
+// flip: true means that the high pole appears as option A.
+const items = [
+[0,false,"When you encounter a convincing new theory, where do you begin?","Look for observations and examples that support or challenge it.","Examine whether its underlying principles are logically sound."],
+[4,true,"A promise is becoming inconvenient, but breaking it could help several people. What matters more?","Whether keeping the promise is a duty that should not depend on convenience.","Whether the actual effects of keeping or breaking it justify an exception."],
+[2,false,"What best describes the person you have become?","A developing combination of experiences, relationships, and ways of acting.","An underlying self that remains even as experiences and roles change."],
+[7,true,"A carefully planned project fails because of circumstances outside your control. What is your instinct?","Find a new way to act and reshape the situation.","Understand what happened and adjust my expectations to the situation."],
+[10,false,"A long-standing social custom works for many people but restricts opportunities for some. Where should change begin?","Preserve the continuity of the institution while improving its practice.","Reconsider the institution itself if it prevents equal opportunity."],
+[6,true,"You have enough resources for a comfortable life. What seems most worthwhile next?","Pursue larger creative or personal ambitions.","Reduce unnecessary wants and appreciate what is already sufficient."],
+[1,true,"What makes a philosophical explanation especially satisfying?","It reveals an underlying structure that makes many things intelligible.","It leaves room for revision when new information or objections arise."],
+[9,false,"When choosing a major life direction, which deserves more weight?","The freedom to choose a direction that is genuinely my own.","The responsibilities I have within the relationships that sustain my life."],
+[5,true,"Looking back on a successful year, what would make you most proud?","Having acted with integrity even when it cost me something.","Having experienced greater wellbeing and helped others live well."],
+[3,false,"How would you approach the question of ultimate reality?","Start with the natural world and its intelligible patterns.","Remain open to a spiritual or transcendent reality beyond immediate appearances."],
+[8,true,"Which thought about life's purpose resonates more?","Meaning is something to uncover in the order of reality or a deeper calling.","Meaning emerges through the commitments and choices we make."],
+[11,false,"If you had a free afternoon to explore a difficult philosophical idea, what would you prefer?","Solitude, sustained reading, and reflection.","Discussion or a practical project that puts the idea into action."],
+[6,false,"Two equally secure lives are available to you. Which is more inviting?","A modest life with fewer dependencies and distractions.","A life rich in challenges, projects, and opportunities for self-expression."],
+[0,true,"If two arguments are equally persuasive but disagree, what is your next step?","Clarify their concepts and examine which conclusions follow necessarily.","Investigate how each position holds up against experience."],
+[8,false,"When you feel uncertain about your direction, what do you look for?","A choice that I can commit to and make meaningful.","A purpose or truth that exists independently of what I happen to choose."],
+[3,true,"What would a complete understanding of human life need to include?","A dimension of reality not reducible to ordinary physical description.","An account rooted in nature and the relationships we can investigate."],
+[11,true,"What is a strong test of a philosophy of life?","The way it changes how we participate in the world.","The clarity and understanding it brings to our inner life."],
+[5,false,"Someone lives comfortably, enjoys friendships, and rarely experiences distress. How would you assess that life?","Its wellbeing is itself an important measure of success.","Its value depends above all on the character expressed in its choices."],
+[9,true,"A personal opportunity competes with an established family or community commitment. Which consideration naturally comes first?","What I owe to the people with whom my life is connected.","Whether the commitment is still one I freely and independently endorse."],
+[1,false,"What is your relationship with difficult questions that have no obvious answer?","I am comfortable suspending judgment and revising my views.","I seek the principles that could give the question a more definite answer."],
+[4,false,"A public policy follows a consistent rule but produces avoidable hardship. Which consideration should guide revision?","The real benefits and harms created by the policy.","The need to protect principles people can rely on, even when results are imperfect."],
+[10,true,"What should be a primary goal of education?","Give people the tools to question inherited barriers and participate as equals.","Transmit shared practices and cultivate the responsibilities that maintain social continuity."],
+[7,false,"A friend is frustrated by a situation that cannot be solved quickly. Which approach appeals more?","Learn to respond with greater composure and perspective.","Identify a concrete avenue of change, however small, and pursue it."],
+[2,true,"Which view of identity is closer to yours?","Something fundamental about the self is not exhausted by its changing thoughts and circumstances.","Identity arises from an evolving life, not from an unchanging core."],
+[11,false,"You encounter a disagreement about how to live well. What feels most illuminating?","Reflect deeply on the assumptions and motivations behind the disagreement.","Test the competing ideas in real relationships and social practice."],
+[8,true,"Which kind of commitment feels most meaningful to you?","One through which I discover a purpose larger than my individual preferences.","One through which I give my own life direction and take responsibility for it."],
+[3,false,"Which explanation would you regard as a more promising starting point for understanding existence?","The patterns and processes within nature itself.","The possibility that appearances depend on a deeper spiritual order."],
+[5,true,"If a difficult choice requires giving up something enjoyable, what is your strongest reason for accepting the sacrifice?","To uphold the virtues I want my life to embody.","Because the choice is likely to improve overall wellbeing in the longer run."],
+[10,false,"A community is considering a fundamental reform. What concern weighs more heavily for you?","The wisdom accumulated in existing practices and institutions.","Whether people have a genuinely fair chance to shape the new arrangement."],
+[2,false,"When you observe your thoughts and feelings changing, what conclusion seems more plausible?","The sense of self develops alongside these changing processes.","There is a deeper subject of experience distinct from those changes."],
+[9,false,"What makes a relationship especially valuable?","It supports each person's freedom to develop an independent life.","It is a setting in which people develop obligations and virtues together."],
+[0,true,"Which would you choose as your starting method for exploring a difficult question?","Reason carefully from a few clear assumptions.","Collect concrete examples, compare them, and let patterns guide my thinking."],
+[1,true,"If a philosophical system makes sense of many experiences but leaves some questions open, what is more important?","Develop a coherent account that explains its underlying principles.","Retain a willingness to suspend judgment rather than complete the system."],
+[4,true,"When a decision affects other people, what makes a justification stronger?","A principle I could reasonably apply to everyone, not only this case.","A careful comparison of the specific likely consequences for everyone affected."],
+[7,true,"What does freedom mean to you in a period of difficulty?","The possibility of shaping a new course through choices and commitments.","The capacity to understand and respond wisely to what cannot be changed."],
+[6,true,"Which approach to desire feels closer to your ideal?","Develop desires that inspire creativity, growth, and ambitious possibilities.","Examine desires carefully and loosen the grip of those that are unnecessary."]
+];
+// -2 = strong low pole; +2 = strong high pole. 0 = mixed, uncertain, or not a defining position.
+// Editorial interpretations, not psychological measurements or literal answers from historical figures.
+// Each record: name, tradition, era, portrait index, profile vector, summary, reading title, reference.
+// Portrait sheets: first ten historical/ancient, second ten modern.
+const profiles = [
+["Socrates","Socratic philosophy","Ancient Greece",0,[1,-2,0,0,2,2,-1,0,1,1,0,1],"You may share the Socratic impulse to question assumptions and examine how your beliefs shape your conduct. Socrates, known principally through the accounts of others, treated conversation and ethical inquiry as a lifelong practice rather than a finished system.","Apology (Plato)","plato-ethics"],
+["Plato","Platonism","Ancient Greece",1,[2,2,2,2,1,2,-1,0,2,1,-1,-1],"Your answers suggest an interest in intelligible principles, the cultivation of character, and realities beyond immediate appearances. Plato’s dialogues investigate knowledge, justice, the soul, and the relationship between the good life and the organization of society.","Republic","plato"],
+["Aristotle","Virtue ethics","Ancient Greece",2,[-1,1,0,-1,1,2,0,1,2,2,-1,1],"You may resonate with Aristotle’s emphasis on developing capacities through practice and reasoning about concrete circumstances. His account of flourishing gives a central place to excellent activity and character, while recognizing the importance of friendship and external goods.","Nicomachean Ethics","aristotle-ethics"],
+["Epicurus","Epicureanism","Ancient Greece",3,[-2,1,-2,-2,-1,-2,-2,-1,0,-1,0,-1],"Your answers lean toward a measured, satisfying life grounded in experience rather than endless acquisition. Epicurus understood pleasure in terms of freedom from disturbance and pain, valued friendship, and distinguished necessary desires from unnecessary ones.","Letter to Menoeceus","epicurus"],
+["Epictetus","Stoicism","Roman Empire",4,[1,1,1,1,2,2,-2,-2,2,0,0,-1],"You may be drawn to Epictetus’s distinction between what depends on our judgment and choice and what does not. His Stoic philosophy puts virtue ahead of external success and emphasizes the continual examination of our responses.","Enchiridion","epictetus"],
+["Marcus Aurelius","Stoicism and public duty","Roman Empire",5,[1,1,0,1,2,2,-2,-2,2,2,0,1],"Your outlook may combine Stoic self-discipline with concern for your responsibilities to other people. Marcus’s private reflections repeatedly connect composure, mortality, ethical conduct, and participation in a larger human community.","Meditations","marcus-aurelius"],
+["Confucius","Confucian ethics","Ancient China",6,[-1,0,0,0,1,2,-1,0,1,2,-2,2],"You may see self-development as something practiced through relationships, education, and responsibilities rather than in isolation. The Analects emphasize humaneness, righteousness, ritual propriety, and the cultivation of trustworthy conduct.","Analects","confucius"],
+["Laozi","Daoism","Ancient China",7,[-1,-1,-1,1,-1,0,-2,-2,2,0,-1,-2],"You may be drawn to simplicity, flexibility, and acting without unnecessary force. The Daodejing, traditionally associated with Laozi, questions artificial striving and explores a life attuned to the Dao; its nonaction does not simply mean inactivity.","Daodejing","laozi"],
+["Gautama Buddha","Early Buddhist philosophy","Ancient India",8,[-1,0,-2,0,0,1,-2,-2,1,1,0,-2],"Your responses may reflect an interest in impermanence, attachment, and the careful examination of experience. Early Buddhist teachings concern suffering, its causes and cessation, ethical conduct, and disciplined understanding rather than the discovery of an unchanging personal self.","Dhammapada; the early discourses","buddha"],
+["Adi Shankara","Advaita Vedanta","Classical India",9,[2,2,2,2,0,1,-2,-1,2,-1,0,-2],"You may share Advaita Vedanta’s interest in self-knowledge beyond changing appearances. Shankara’s nondual philosophy identifies the ultimate self with brahman, while treating knowledge and discrimination as central to liberation.","Upadeshasahasri","shankara"],
+["René Descartes","Rationalism","17th-century France",10,[2,2,2,2,0,0,0,1,1,-1,0,-1],"You may be attracted to systematic doubt and the search for secure foundations of knowledge. Descartes begins his Meditations by questioning what can be known and argues from the certainty of thinking existence, developing a distinctive account of mind and body.","Meditations on First Philosophy","descartes"],
+["Baruch Spinoza","Rationalism and naturalism","17th-century Dutch Republic",11,[2,2,-1,-2,0,1,0,-2,2,1,1,-1],"Your answers may align with Spinoza’s effort to understand our emotions and choices within the necessary order of nature. His philosophy connects freedom with understanding causes rather than exemption from causality, and regards reason as a route to a richer life.","Ethics","spinoza"],
+["David Hume","Empiricism and moral sentiment","Scottish Enlightenment",12,[-2,-2,-2,-2,-1,-1,0,0,-1,1,0,0],"You may prefer examining actual experience, human feelings, and the limits of certainty before accepting sweeping claims. Hume’s philosophy investigates the foundations of belief and morality, emphasizes sentiment, and questions familiar assumptions about personal identity.","An Enquiry Concerning Human Understanding","hume"],
+["Immanuel Kant","Deontological ethics","German Enlightenment",13,[2,2,1,1,2,2,0,1,2,-1,1,0],"You may prioritize universal moral principles and the dignity of rational agents. Kant’s moral philosophy is concerned with duties that do not simply depend on desired outcomes, and with autonomy understood as acting according to rational moral law.","Groundwork of the Metaphysics of Morals","kant-moral"],
+["Mary Wollstonecraft","Enlightenment feminism","18th-century Britain",14,[1,0,0,0,2,2,0,2,1,-1,2,2],"Your responses may share Wollstonecraft’s emphasis on reason, moral independence, education, and equality. Her criticism of social arrangements that denied women opportunities for intellectual and ethical development connects personal freedom with reform.","A Vindication of the Rights of Woman","wollstonecraft"],
+["John Stuart Mill","Utilitarianism and liberalism","19th-century Britain",15,[-2,-1,-1,-2,-2,-2,1,2,-1,-1,2,2],"You may judge ideas through their consequences for wellbeing while valuing liberty and individuality. Mill combines empiricism, a nuanced account of happiness, and political arguments for freedom and social reform.","On Liberty; Utilitarianism","mill"],
+["Søren Kierkegaard","Religious existential thought","19th-century Denmark",16,[-1,-2,1,2,0,1,0,1,2,-2,0,-1],"You may be drawn to inward commitment, responsibility, and the difficulty of living a truth rather than simply knowing it. Kierkegaard explores faith, anxiety, decision, and individual existence through a distinctively Christian and often indirect philosophical approach.","Fear and Trembling","kierkegaard"],
+["Friedrich Nietzsche","Critique of morality","19th-century Germany",17,[-1,-1,-1,-2,-1,0,2,2,-2,-2,-1,1],"You may share Nietzsche’s interest in questioning inherited values, developing creative capacities, and confronting the demands of self-overcoming. His writings resist simple reduction to a system and critically examine morality and its psychological origins.","Beyond Good and Evil","nietzsche"],
+["Jean-Paul Sartre","Atheistic existentialism","20th-century France",18,[-1,-1,-2,-2,0,0,1,2,-2,-2,1,2],"You may understand identity and meaning as emerging through choices rather than a predetermined essence. Sartre emphasizes freedom within concrete circumstances, responsibility for our projects, and the temptation to evade awareness of that freedom.","Existentialism Is a Humanism","sartre"],
+["Simone de Beauvoir","Existential ethics and feminism","20th-century France",19,[-1,-2,-2,-2,-1,1,1,2,-2,2,2,2],"Your outlook may combine freedom and self-authorship with attention to the freedom of others. Beauvoir’s ethics of ambiguity examines how situated choices and social conditions shape human possibilities, refusing both rigid absolutes and indifference to other people.","The Ethics of Ambiguity","beauvoir"]
+].map(([name,school,era,portrait,vector,summary,reading,source])=>({name,school,era,portrait,vector,summary,reading,source}));
+// Equal influence per dimension because each dimension has exactly three items.
+// A direction-sensitive similarity term avoids automatically favoring middle-of-the-road profiles.
+function evaluate(answers) {
+  if (answers.length !== items.length || answers.some(v => !Number.isInteger(v) || v < -2 || v > 2)) throw new Error("Incomplete answers");
+  const sums=Array(dimensions.length).fill(0), counts=Array(dimensions.length).fill(0);
+  items.forEach(([axis,flip],i)=>{sums[axis]+=answers[i]*(flip?-1:1); counts[axis]++});
+  const values=sums.map((v,i)=>v/counts[i]);
+  const norm = arr=>Math.sqrt(arr.reduce((sum,x)=>sum+x*x,0));
+  const length=norm(values), strength=length/Math.sqrt(values.length);
+  const ranks=profiles.map(p=>{
+    const dot=values.reduce((sum,x,i)=>sum+x*p.vector[i],0);
+    const cosine=length>0?dot/(length*norm(p.vector)):0;
+    const distance=norm(values.map((x,i)=>x-p.vector[i]))/(4*Math.sqrt(values.length));
+    const score=0.8*(50+50*Math.max(-1,Math.min(1,cosine)))+0.2*(100*(1-distance));
+    return {profile:p,score:Math.max(0,Math.min(100,score))};
+  }).sort((a,b)=>b.score-a.score);
+  return {values,strength,ranks};
+}
+
+(function(){
+ const root=document.getElementById("philosophy-quiz");
+ if(!root)return;
+ const get=id=>document.getElementById(id);
+ const q=(s)=>root.querySelector(s);
+ const total=items.length;
+ let answers=Array(total).fill(null), index=0;
+ const start=get("pq-start"), question=get("pq-question-screen"), result=get("pq-result");
+ const title=get("pq-question-title"), progress=get("pq-progress-fill"), progressText=get("pq-progress-text");
+ const back=get("pq-back"), next=get("pq-next");
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function setView(view){
+   start.hidden=view!=="start";question.hidden=view!=="question";result.hidden=view!=="result";
+ }
+ function scrollToQuiz(){
+   root.scrollIntoView({block:"start",behavior:"auto"});
+ }
+ function renderQuestion(shouldFocus=true){
+   setView("question");
+   const [axis,flip,prompt,a,b]=items[index];
+   title.textContent=prompt;
+   get("pq-a").textContent=a;get("pq-b").textContent=b;
+   progressText.textContent="QUESTION "+(index+1)+" OF "+total;
+   const count=answers.filter(x=>x!==null).length;
+   progress.style.width=(count/total*100)+"%";
+   get("pq-progress").setAttribute("aria-valuenow",String(count));
+   root.querySelectorAll('input[name="pq-answer"]').forEach(r=>r.checked=answers[index]!==null && Number(r.value)===answers[index]);
+   back.disabled=index===0;next.disabled=answers[index]===null;
+   next.textContent=index===total-1?"SEE MY RESULTS":"NEXT QUESTION";
+   if(shouldFocus){scrollToQuiz();title.focus({preventScroll:true});}
+ }
+ function startQuiz(){
+   answers=Array(total).fill(null);index=0;renderQuestion();
+ }
+ function scoreLabel(score){return Math.round(score)+" / 100";}
+ function renderPortrait(p){
+   const el=get("pq-portrait"), placeholder=el.querySelector("span");
+   placeholder.hidden=false;placeholder.textContent=p.name;
+   el.style.backgroundImage="none";
+   const sheet=p.portrait<10?"ancient":"modern";
+   const tile=p.portrait%10, col=tile%5,row=Math.floor(tile/5);
+   const url="../../assets/images/philosopher-quiz-portraits-"+sheet+".webp";
+   el.setAttribute("aria-label","Original stylized poster illustration of "+p.name);
+   const img=new Image();
+   img.onload=()=>{
+     // Avoid stale artwork if someone has restarted or switched results.
+     if(el.dataset.index!==String(p.portrait))return;
+     el.style.backgroundImage='url("'+url+'")';
+     el.style.backgroundPosition=(col*25)+"% "+(row*100)+"%";
+     placeholder.hidden=true;
+   };
+   el.dataset.index=String(p.portrait);
+   img.src=url;
+ }
+ function renderResults(){
+   const data=evaluate(answers), top=data.ranks[0], p=top.profile;
+   const flat=data.strength<0.10, shallow=data.strength<0.32, tied=top.score-data.ranks[1].score<3.5;
+   setView("result");
+   progress.style.width="100%";progressText.textContent="YOUR PHILOSOPHICAL PROFILE";
+   get("pq-progress").setAttribute("aria-valuenow",String(total));
+   get("pq-specific-result").hidden=flat;get("pq-reading").hidden=flat;
+   get("pq-result-header").textContent=flat?"No clear philosophical match":shallow?"Your perspectives are still open":tied?"Your closest philosophical matches":"Your closest philosophical match";
+   get("pq-name").textContent=p.name;
+   get("pq-school").textContent=p.school+" · "+p.era;
+   get("pq-fit").textContent=scoreLabel(top.score);
+   get("pq-description").textContent=p.summary;
+   const notice=get("pq-mixed-notice");
+   notice.hidden=!(shallow||tied);
+   notice.textContent=flat?"Your responses do not show enough directional preference to distinguish a philosopher meaningfully. You can still explore your balanced philosophical tendencies below, or retake the quiz when you feel ready.":shallow?"Your answers contain many mixed or offsetting preferences, so no single thinker should be treated as a firm result. Explore the comparison below.":tied?"Your leading scores are close. Treat the first result and its alternatives as a group of thinkers worth exploring, rather than a definitive classification.":"";
+   if(!flat)renderPortrait(p);
+   const aligned=dimensions.map((d,i)=>({d,i,overlap:Math.abs(data.values[i])*Math.abs(p.vector[i])*(data.values[i]*p.vector[i]>0?1:0),gap:Math.abs(data.values[i]-p.vector[i])})).sort((a,b)=>b.overlap-a.overlap).filter(x=>x.overlap>.25);
+   const strongest=aligned.slice(0,3).map(x=>data.values[x.i]<0?x.d.low:x.d.high);
+   get("pq-overlap").textContent=strongest.length?"Your strongest shared tendencies include "+strongest.map(v=>v.toLowerCase()).join(", ")+".":"Your answers have few strongly expressed shared tendencies. The results are a starting point for exploration.";
+   const gap=dimensions.map((d,i)=>({d,i,gap:Math.abs(data.values[i]-p.vector[i])})).sort((a,b)=>b.gap-a.gap)[0];
+   get("pq-tension").textContent=gap.gap>=1.4?"A possible difference is "+gap.d.name.toLowerCase()+". Your answers lean toward "+(data.values[gap.i]<-.3?gap.d.low.toLowerCase():data.values[gap.i]>.3?gap.d.high.toLowerCase():"a mixed position")+", while this profile tends more toward "+(p.vector[gap.i]<0?gap.d.low.toLowerCase():p.vector[gap.i]>0?gap.d.high.toLowerCase():"a mixed or less defining position")+".":"Your recorded preferences are relatively close to this profile, though a short questionnaire cannot capture all of a philosopher’s views.";
+   function rankHTML(rows){return rows.map((r)=>'<li><div><strong>'+esc(r.profile.name)+'</strong><small>'+esc(r.profile.school)+'</small></div><strong>'+scoreLabel(r.score)+'</strong><div class="pq-ranked-meter" aria-hidden="true"><i style="width:'+r.score.toFixed(2)+'%"></i></div></li>').join("");}
+   get("pq-near").innerHTML=rankHTML(data.ranks.slice(0,4));
+   get("pq-all").innerHTML=rankHTML(data.ranks.slice(4));
+   get("pq-dimensions").innerHTML=dimensions.map((d,i)=>{
+     const pos=Math.max(5,Math.min(95,50+data.values[i]*22.5));
+     const label=data.values[i]<-.25?d.low:data.values[i]>.25?d.high:"Mixed or balanced";
+     return '<div class="pq-dim"><p class="pq-dim-title">'+esc(d.name)+'</p><div class="pq-track" role="img" aria-label="'+esc(label)+'"><span class="pq-marker" style="left:'+pos+'%"></span></div><div class="pq-dim-labels"><span>'+esc(d.low)+'</span><span>'+esc(d.high)+'</span></div></div>';
+   }).join("");
+   get("pq-reading-title").textContent=p.reading;
+   get("pq-result-header").focus({preventScroll:true});scrollToQuiz();
+ }
+ get("pq-begin").addEventListener("click",startQuiz);
+ get("pq-restart").addEventListener("click",()=>{answers=Array(total).fill(null);index=0;get("pq-portrait").dataset.index="";progress.style.width="0%";get("pq-progress").setAttribute("aria-valuenow","0");progressText.textContent="36 QUESTIONS";setView("start");scrollToQuiz();get("pq-begin").focus({preventScroll:true});});
+ root.querySelectorAll('input[name="pq-answer"]').forEach(r=>r.addEventListener("change",()=>{
+   answers[index]=Number(r.value);next.disabled=false;
+   const count=answers.filter(x=>x!==null).length;
+   progress.style.width=(count/total*100)+"%";get("pq-progress").setAttribute("aria-valuenow",String(count));
+ }));
+ back.addEventListener("click",()=>{if(index>0){index--;renderQuestion();}});
+ next.addEventListener("click",()=>{
+   if(answers[index]===null)return;
+   if(index<total-1){index++;renderQuestion();}
+   else if(answers.every(x=>x!==null)){renderResults();}
+ });
+})();
+
+</script>
+</body>
+</html>
