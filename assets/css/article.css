@@ -462,6 +462,9 @@ figure.ar-lead-image::after {
   font-weight: 500;
   line-height: 1.08;
   text-wrap: balance;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .ar-side-promo h2 em,
@@ -600,6 +603,7 @@ figure.ar-lead-image::after {
 
 .ar-inline-image {
   margin: 38px 0 45px;
+  background: transparent;
 }
 
 .ar-inline-image img {
@@ -608,7 +612,7 @@ figure.ar-lead-image::after {
   height: auto;
   aspect-ratio: 1.5 / 1;
   object-fit: cover;
-  background: var(--ar-soft);
+  background: transparent;
 }
 
 .ar-inline-image figcaption {
@@ -952,6 +956,11 @@ figure.ar-lead-image::after {
   .ar-book-promo {
     padding: 22px 15px;
   }
+
+  .ar-side-promo h2,
+  .ar-book-promo h2 {
+    font-size: 25px;
+  }
 }
 
 /* ==============================================
@@ -1004,6 +1013,15 @@ figure.ar-lead-image::after {
 
   .ar-side-promo {
     max-width: none;
+  }
+
+  /* The left promotion spans the full grid at tablet widths. */
+  .ar-side-promo h2 {
+    font-size: 33px;
+  }
+
+  .ar-book-promo h2 {
+    font-size: 28px;
   }
 
   .ar-heading {
@@ -1107,6 +1125,11 @@ figure.ar-lead-image::after {
 
   .ar-right-sticky {
     position: static;
+  }
+
+  /* Both promotions occupy full-width panels on mobile. */
+  .ar-book-promo h2 {
+    font-size: 32px;
   }
 
   .ar-article > section > p,
