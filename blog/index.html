@@ -101,34 +101,6 @@
       }
     }
 
-    /* The quotation itself forms a subtle subtitle beneath Journal, without a rule. */
-    .jr-masthead h2 {
-      margin-bottom: 8px !important;
-    }
-    .jr-masthead .jr-journal-word {
-      white-space: nowrap;
-    }
-    .jr-masthead .jr-masthead-subtitle {
-      display: block;
-      position: relative;
-      left: var(--jr-subtitle-shift, 0px);
-      width: fit-content;
-      max-width: 94%;
-      margin: 9px auto 0 !important;
-      padding: 0;
-      border: 0 !important;
-      color: #77736a;
-      font: 400 clamp(10px, 1.05vw, 12px)/1.4 'Manrope', sans-serif !important;
-      letter-spacing: .015em !important;
-      text-transform: none !important;
-      text-align: center;
-      text-wrap: balance;
-    }
-    .jr-masthead-subtitle cite {
-      font-style: normal;
-      white-space: nowrap;
-    }
-
     /* Balanced feature headline, preserving the original heading typography. */
     .jr-cover-story h2,
     .jr-cover-story h2 a {
@@ -188,7 +160,6 @@
       text-transform: uppercase;
     }
     @media (max-width: 700px) {
-      .jr-masthead .jr-masthead-subtitle { margin-top: 7px !important; }
       .jr-cover-story .jr-cover-logo {
         width: min(60%, 185px);
         max-height: 185px;
